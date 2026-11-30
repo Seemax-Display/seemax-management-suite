@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a3570">
+  <title>Manutenzione · Seemax Management Suite</title>
+  <link rel="icon" href="assets/icons/icon.svg">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pixel-lab-launch.css">
+  <link rel="stylesheet" href="assets/css/maintenance.css">
+</head>
+<body class="maintenance-page">
+  <main>
+    <section id="maintenanceCard" aria-labelledby="maintenanceTitle">
+      <div class="maintenance-brand"><img src="assets/icons/icon.svg" alt="" width="34" height="34"> Seemax Management Suite</div>
+      <div class="maintenance-symbol" aria-hidden="true">
+        <div class="maintenance-globe"><div class="meridians"><i></i><i></i><i></i><i></i></div></div><b>×</b>
+      </div>
+      <h1 id="maintenanceTitle" tabindex="-1">Verifica disponibilità del gestionale…</h1>
+      <p id="maintenanceMessage" aria-live="polite"></p>
+      <div class="maintenance-actions">
+        <button id="openCalculator" class="btn primary" hidden>Apri il calcolatore offline</button>
+        <button id="checkAgain" class="btn soft">Verifica disponibilità</button>
+      </div>
+      <p id="checkMessage" role="status"></p>
+      <details><summary>Accesso amministratore</summary><div id="recovery"></div></details>
+    </section>
+    <section id="localWorkspace" hidden aria-label="Calcolatore offline">
+      <header><strong id="localTitle">Quotation Planner offline</strong><button id="leaveCalculator" class="btn soft">Torna all’avviso</button></header>
+      <div id="localPlanner"></div>
+    </section>
+  </main>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/p391-layout.js"></script>
+  <script src="assets/js/pixel-lab.js"></script>
+  <script src="assets/js/planner-native.js"></script>
+  <script src="assets/js/maintenance.js"></script>
+</body></html>

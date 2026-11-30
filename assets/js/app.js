@@ -763,7 +763,7 @@
   }
 
   function scheduleConnectionRetry(delayOverride) {
-    if (!api.getSession() || state.offlinePlannerOnly || config.demoMode) return;
+    if (window.SeemaxMaintenance.blocking() || !api.getSession() || state.offlinePlannerOnly || config.demoMode) return;
     clearConnectionRetry();
     const index = Math.min(resumeRetryAttempt, CONNECTION_RETRY_DELAYS_MS.length - 1);
     const delay = Math.max(250, Number(delayOverride || CONNECTION_RETRY_DELAYS_MS[index]));
@@ -780,7 +780,7 @@
 
   async function refreshSharedData(options = {}) {
     const interactive = options.interactive === true;
-    if (!api.getSession() || state.offlinePlannerOnly || config.demoMode) return false;
+    if (window.SeemaxMaintenance.blocking() || !api.getSession() || state.offlinePlannerOnly || config.demoMode) return false;
     if (!interactive && (document.hidden || hasActiveUploads() || hasActiveDatabaseOperations())) {
       scheduleConnectionRetry(1800);
       return false;
@@ -823,7 +823,7 @@
 
   let inventoryPollTimer = 0, inventoryLastFullRead = 0, inventoryChannel = null;
   async function syncInventory(force = false) {
-    if (!state.data || !api.getSession() || config.demoMode || state.offlinePlannerOnly || document.hidden || navigator.onLine === false || !api.inventory) return;
+    if (window.SeemaxMaintenance.blocking() || !state.data || !api.getSession() || config.demoMode || state.offlinePlannerOnly || document.hidden || navigator.onLine === false || !api.inventory) return;
     try {
       if (force && Date.now() - inventoryLastFullRead < 2500) return;
       const full = force || Date.now() - inventoryLastFullRead > 60000;
@@ -2422,6 +2422,7 @@
       ["practices", "📋", "Pratiche", "Campi obbligatori"],
       ["welcome", "👋", "Benvenuto Beta", "Finestra iniziale"],
       ["patch", "🚀", "Patch notes", "Novità e release"],
+      ["maintenance", "🌐", "Manutenzione", "Accesso al gestionale"],
       ["system", "⚙️", "Sistema", "Database e diagnostica"]
     ];
     return `<nav class="admin-settings-tabs" role="tablist" aria-label="Sezioni impostazioni amministrative">${tabs.map(([id, icon, label, sub]) => `<button type="button" role="tab" aria-selected="${state.settingsTab === id ? "true" : "false"}" class="admin-settings-tab ${state.settingsTab === id ? "active" : ""}" data-action="settings-tab" data-id="${id}"><span>${icon}</span><div><strong>${label}</strong><small>${sub}</small></div></button>`).join("")}</nav>`;
@@ -2457,13 +2458,14 @@
   }
 
   function renderSettings() {
-    const allowed = ["general", "practices", "welcome", "patch", "system"];
+    const allowed = ["general", "practices", "welcome", "patch", "maintenance", "system"];
     if (!allowed.includes(state.settingsTab)) state.settingsTab = "general";
     const content = {
       general: renderGeneralSettingsTab,
       practices: renderPracticeSettingsTab,
       welcome: renderWelcomeSettingsTab,
       patch: renderPatchNotesSettingsTab,
+      maintenance: () => api.isAdmin() ? window.SeemaxMaintenance.settingsMarkup() : "",
       system: renderSystemSettingsTab
     }[state.settingsTab]();
     return `<div class="admin-settings-shell">${settingsTabsMarkup()}<section class="admin-settings-content" role="tabpanel">${content}</section></div>`;
@@ -4288,7 +4290,7 @@
       "open-ranking-profile": () => openRankingProfile(id),
       "toggle-user-credential": toggleUserCredential,
       "new-user": () => openUser(), "edit-user": () => openUser(id), "delete-user": () => removeEntity("users", id),
-      "settings-tab": () => { state.settingsTab = ["general", "practices", "welcome", "patch", "system"].includes(id) ? id : "general"; renderRoute(); },
+      "settings-tab": () => { state.settingsTab = ["general", "practices", "welcome", "patch", "maintenance", "system"].includes(id) ? id : "general"; renderRoute(); },
       "preview-welcome-message": previewWelcomeMessage,
       "preview-patch-message": previewPatchNotesMessage,
       "add-patch-item": addPatchItemEditor,
@@ -4591,6 +4593,12 @@
       await saveAdminCommunicationForm(event.target, "PATCH_NOTES", String(event.submitter && event.submitter.value || "save") === "republish");
       return;
     }
+    if (event.target.id === "maintenanceSettings") {
+      event.preventDefault();
+      if (!api.isAdmin()) return;
+      await window.SeemaxMaintenance.submit(event.target);
+      return;
+    }
     if (event.target.id === "settingsForm") {
       event.preventDefault();
       try {
@@ -4705,6 +4713,8 @@
 
   async function boot() {
     if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+    const ready = await window.SeemaxMaintenance.enterSuite();
+    if (!ready) return;
     window.SeemaxSuite = { requestPracticeImport };
     if (isInstalledApp() && typeof navigator !== "undefined" && navigator.onLine === false) { openOfflinePlanner(); return; }
     const navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];

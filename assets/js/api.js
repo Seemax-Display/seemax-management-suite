@@ -106,6 +106,7 @@
     clearTimeout(entry.timer);
     const payload = data.payload && typeof data.payload === "object" ? data.payload : { ok: true, value: data.payload };
     if (payload.ok === false) {
+      window.SeemaxMaintenance?.noticeBlockedResponse(payload);
       const failure = bridgeFailure(payload.error || "Operazione non riuscita.", "BRIDGE_SERVER_ERROR", true);
       failure.payload = payload;
       entry.reject(failure);
@@ -365,6 +366,7 @@
       window[callback] = (response) => {
         cleanup();
         markConnectionSuccess();
+        window.SeemaxMaintenance?.noticeBlockedResponse(response);
         if (response && response.ok !== false) resolve(response);
         else reject(new Error((response && response.error) || "Operazione non riuscita."));
       };
@@ -1394,5 +1396,16 @@ async function getAdminContent() {
     };
   }
 
-  window.SeemaxApi = { inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, getUserCredential, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
+  async function setMaintenance(mode, revision, credentials) {
+    if (config.demoMode) {
+      const actor = credentials ? demo.login(credentials.agent_username, credentials.agent_key) : session;
+      if (!actor || String(actor.role).toUpperCase() !== "ADMIN") throw new Error("Sono necessarie credenziali amministrative.");
+      return window.SeemaxMaintenance.saveDemo(mode, revision);
+    }
+    const result = await callManagementBridge("management_set_maintenance",
+      { ...credentials, mode, expected_revision: revision }, uid("maintenance"), 60000);
+    return result.maintenance;
+  }
+
+  window.SeemaxApi = { setMaintenance, inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, getUserCredential, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
 })();

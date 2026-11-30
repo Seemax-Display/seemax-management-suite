@@ -1,0 +1,33 @@
+#maintenanceCheck {display:none}
+.checking-maintenance > :not(#maintenanceCheck) {display:none!important}
+.checking-maintenance #maintenanceCheck {min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:1rem;text-align:center;padding:1.5rem;color:#183654}
+.maintenance-page {margin:0;background:#eef3f9;color:#102943}
+.maintenance-page main {min-height:100vh;min-height:100dvh;display:grid;align-content:safe center}
+.maintenance-page [hidden] {display:none!important}
+#maintenanceCard {box-sizing:border-box;width:min(36rem,calc(100% - 2rem));margin:2rem auto;padding:clamp(1.25rem,5vw,2.6rem);background:white;border:1px solid #d8e2ef;border-radius:1.5rem;box-shadow:0 1rem 3rem #0c315810}
+.maintenance-brand {display:flex;align-items:center;gap:.6rem;font-size:.94rem;font-weight:750;color:#21486e}
+#maintenanceTitle {font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.1;letter-spacing:-.035em;margin:1.4rem 0 .7rem}
+#maintenanceMessage,.maintenance-form p {color:#4b6178;line-height:1.6}
+.maintenance-actions {display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 .5rem}
+#checkMessage {color:#425a73;font-size:.87rem;min-height:1.3em}
+#maintenanceCard details {margin-top:1.25rem;border-top:1px solid #dce5ef;padding-top:1rem}
+#maintenanceCard summary {cursor:pointer;font-weight:650;color:#254d75}
+.maintenance-form {display:grid;gap:1rem;justify-items:start}
+.maintenance-form h2,.maintenance-form p {margin:0}
+.maintenance-form label {width:100%;display:grid;gap:.4rem}
+.maintenance-form select,.maintenance-form input {box-sizing:border-box;width:100%;min-width:0;padding:.7rem;border:1px solid #bccbd9;border-radius:.6rem;font:inherit}
+#recovery .panel {padding:1.25rem 0 0;border:0;box-shadow:none}
+#localWorkspace {min-width:0;align-self:start;width:100%}
+#localWorkspace > header {display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem 1rem;color:white;background:#103563}
+.maintenance-symbol {position:relative;width:84px;height:84px;margin:2rem 0 .5rem}
+.maintenance-globe {width:100%;height:100%;border:2px solid #1a65ad;border-radius:50%;overflow:hidden;position:relative;background:radial-gradient(circle at 30% 25%,#effaff 5%,#b4e4ff 50%,#4a9bd7 100%)}
+.maintenance-globe::after {content:"";position:absolute;inset:25% -8%;border-block:1px solid #286da9;border-radius:40%}
+.meridians {position:absolute;inset:0;transform-style:preserve-3d;animation:seemax-spin 7s linear infinite}
+.meridians i {position:absolute;inset:0;border:1px solid #347ab6;border-radius:50%}
+.meridians i:nth-child(2){transform:rotateY(45deg)}
+.meridians i:nth-child(3){transform:rotateY(90deg)}
+.meridians i:nth-child(4){transform:rotateY(135deg)}
+.maintenance-symbol b {position:absolute;bottom:-2px;right:-5px;width:32px;height:32px;display:grid;place-items:center;color:white;background:#b83236;border:3px solid #fff;border-radius:50%;font:700 24px/1 sans-serif;animation:seemax-cross .4s ease-out both}
+@keyframes seemax-spin {to{transform:rotateY(360deg)}}
+@keyframes seemax-cross {from{opacity:0;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.meridians,.maintenance-symbol b{animation:none}}

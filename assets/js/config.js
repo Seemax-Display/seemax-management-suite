@@ -6,8 +6,8 @@
  */
 window.SEEMAX_APP_CONFIG = {
   appName: "Seemax Management Suite",
-  version: "2.26.0",
-  uiVersion: "2.26.0",
+  version: "2.27.0",
+  uiVersion: "2.27.0",
   demoMode: false,
   performanceDiagnostics: true,
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbxNBdyg27CBYRu9M1FRFCw3Sm701hUZ5UQTyHPI3cE3AuoW8LaBRx_E6TLOoAxzHQCf/exec",
@@ -31,3 +31,13 @@ window.SEEMAX_APP_CONFIG = {
     { username: "agente.demo", key: "DEMO-AGENTE", displayName: "Agente Dimostrativo", role: "AGENTE", email: "agente@example.com", phone: "" }
   ]
 };
+
+if (/\/quotation-planner\/(?:index\.html)?$/.test(location.pathname)) {
+  document.documentElement.inert = true;
+  document.documentElement.style.visibility = "hidden";
+  const guard = document.createElement("script");
+  guard.src = new URL("maintenance.js", document.currentScript.src).href;
+  guard.onload = () => window.SeemaxMaintenance.enterStandalone();
+  guard.onerror = () => location.replace("../index.html");
+  document.head.appendChild(guard);
+}

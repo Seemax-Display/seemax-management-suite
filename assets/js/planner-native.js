@@ -148,6 +148,7 @@
         sourcePromise = null;
         throw error;
       }
+      if (!container.isConnected) return;
       const parsed = new DOMParser().parseFromString(source, "text/html");
       const styles = Array.from(parsed.querySelectorAll("style")).map((node) => node.textContent).join("\n");
       const applicationScript = Array.from(parsed.querySelectorAll("script:not([src])")).map((node) => node.textContent).join("\n");
@@ -198,7 +199,7 @@
           context.clients = data.suiteClients || context.clients || [];
           installClientImporter(shadow, context.clients);
         },
-        createPracticeFromQuote: (payload) => window.SeemaxSuite && window.SeemaxSuite.requestPracticeImport ? window.SeemaxSuite.requestPracticeImport(payload) : window.SeemaxApi.createPracticeFromQuote(payload),
+        createPracticeFromQuote: (payload) => context.offlineOnly ? Promise.reject(new Error("Inserimento pratica disponibile al ripristino del gestionale.")) : window.SeemaxSuite && window.SeemaxSuite.requestPracticeImport ? window.SeemaxSuite.requestPracticeImport(payload) : window.SeemaxApi.createPracticeFromQuote(payload),
         nextQuoteNumber: (scope) => context.offlineOnly ? Promise.resolve({ ok: true, next_num: "OFFLINE", next_id: `OFFLINE-${new Date().toISOString().slice(0, 10)}` }) : window.SeemaxApi.nextQuoteNumber(scope),
         saveQuotation: (fields) => context.offlineOnly ? Promise.reject(new Error("Archivio online non disponibile senza connessione.")) : window.SeemaxApi.saveQuotation(fields),
         listQuotations: () => context.offlineOnly ? Promise.reject(new Error("Archivio online non disponibile senza connessione.")) : window.SeemaxApi.listQuotations(),

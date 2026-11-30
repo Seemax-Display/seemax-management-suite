@@ -10,7 +10,7 @@
  * 5. Copia l'URL /exec in assets/js/config.js soltanto se il deployment è cambiato.
  */
 
-var SEEMAX_VERSION = "seemax-management-suite-2.26.0";
+var SEEMAX_VERSION = "seemax-management-suite-2.27.0";
 var SEEMAX_PERFORMANCE_OPTIONS_ = {
   diagnostics: true,
   routineUpsertLogs: false,
@@ -32,6 +32,7 @@ var SEEMAX_BRIDGE_ACTIONS_ = {
   management_save_admin_content: true,
   management_mark_message_seen: true,
   management_save_profile: true,
+  management_set_maintenance: true,
   management_user_credential: true,
   management_create_from_quote: true,
   management_mark_notifications_read: true,
@@ -844,7 +845,10 @@ function doGet(e) {
   if (String(p.action || "") === "management_bridge") return managementBridgeOutput_(p);
   var callback = sanitizeCallback_(p.callback);
   try {
-    var result = routeGet_(String(p.action || "ping"), p);
+    var action = String(p.action || "ping");
+    var policy = maintenanceStatus_();
+    var result = action === "maintenance_status" ? { ok: true, maintenance: policy } :
+        policy.mode !== "off" ? maintenanceBlocked_(policy) : routeGet_(action, p);
     if (result.ok === undefined) result.ok = true;
     return output_(result, callback);
   } catch (error) {
@@ -861,7 +865,39 @@ function doPost(e) {
   return postResponseOutput_(requestId, result, p.response_origin);
 }
 
+function maintenanceStatus_() {
+  var raw = PropertiesService.getScriptProperties().getProperty("SEEMAX_MAINTENANCE");
+  return raw ? JSON.parse(raw) : { mode: "off", revision: 0 };
+}
+
+function maintenanceBlocked_(status) {
+  return { ok: false, error: "Seemax Management Suite è in manutenzione.", maintenance: status };
+}
+
+function setMaintenance_(p) {
+  var mode = String(p.mode || "");
+  if (["off", "calculator", "closed"].indexOf(mode) < 0) throw new Error("Modalità non valida.");
+  return withMutationLock_(function () {
+    var actor = findRowObject_("AGENTI", "username", String(p.agent_username || "").trim());
+    if (!actor || !p.agent_key || String(actor.chiave_id_agente || "") !== String(p.agent_key) ||
+        String(actor.stato || "ATTIVO").toUpperCase() !== "ATTIVO" || !isAdmin_(actor)) {
+      throw new Error("Sono necessarie credenziali di un amministratore attivo.");
+    }
+    var current = maintenanceStatus_();
+    if (current.mode === mode) return { ok: true, maintenance: current };
+    if (String(current.revision) !== String(p.expected_revision)) throw new Error("La modalità è cambiata. Verifica lo stato aggiornato e riprova.");
+    var next = { mode: mode, revision: current.revision + 1 };
+    PropertiesService.getScriptProperties().setProperty("SEEMAX_MAINTENANCE", JSON.stringify(next));
+    return { ok: true, maintenance: next };
+  }, true);
+}
+
 function executeManagementRequest_(action, p, requestId) {
+  try {
+    if (action === "management_set_maintenance") return setMaintenance_(p);
+    var policy = maintenanceStatus_();
+    if (policy.mode !== "off") return maintenanceBlocked_(policy);
+  } catch (error) { return { ok: false, error: String(error.message || error) }; }
   /* La chiave non entra nella cache esiti né nel recupero delle mutazioni.
      Questa lettura è disponibile nel ponte/POST, mai nel router GET/JSONP. */
   if (action === "management_user_credential") {
@@ -3931,7 +3967,7 @@ function resetRuntimeCaches_() {
   RUNTIME_PERFORMANCE_ = null;
 }
 
-function withMutationLock_(callback) {
+function withMutationLock_(callback, allowMaintenance) {
   var lock = LockService.getScriptLock();
   var waitStarted = new Date().getTime();
   lock.waitLock(45000);
@@ -3945,6 +3981,7 @@ function withMutationLock_(callback) {
     /* Le letture eseguite prima del lock, per esempio l'autenticazione, non
        possono diventare lo snapshot usato dalla mutazione. */
     resetRequestDataCaches_();
+    if (!allowMaintenance && maintenanceStatus_().mode !== "off") throw new Error("Seemax Management Suite è in manutenzione.");
     result = callback();
     if (Object.keys(RUNTIME_INVENTORY_CHANGED_).length) {
       var inventoryProperties = PropertiesService.getScriptProperties();

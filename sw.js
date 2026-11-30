@@ -1,5 +1,6 @@
-const CACHE = "seemax-management-v2-26-0-mobile";
+const CACHE = "seemax-management-v2-27-0-maintenance";
 const CORE = [
+  "./maintenance.html", "./assets/css/maintenance.css", "./assets/js/maintenance.js",
   "./", "./index.html", "./assets/css/app.css", "./assets/js/config.js",
   "./assets/css/responsive.css", "./assets/js/viewport.js",
   "./assets/js/seed.js", "./assets/js/store.js", "./assets/js/api.js",
@@ -40,7 +41,7 @@ self.addEventListener("fetch", (event) => {
     /* Ogni documento HTML ha una chiave propria: una navigazione dell'iframe
        Pixel Lab non deve mai sovrascrivere la shell offline del gestionale. */
     const shellUrl = new URL("./index.html", self.registration.scope);
-    const moduleUrl = ["./pixel-lab/index.html", "./quotation-planner/index.html"]
+    const moduleUrl = ["./maintenance.html", "./pixel-lab/index.html", "./quotation-planner/index.html"]
       .map((path) => new URL(path, self.registration.scope))
       .find((candidate) => candidate.pathname === url.pathname);
     const cacheKey = (moduleUrl || shellUrl).href;
