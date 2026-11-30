@@ -6,8 +6,8 @@
  */
 window.SEEMAX_APP_CONFIG = {
   appName: "Seemax Management Suite",
-  version: "2.27.0",
-  uiVersion: "2.27.0",
+  version: "2.27.1",
+  uiVersion: "2.27.1",
   demoMode: false,
   performanceDiagnostics: true,
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbxNBdyg27CBYRu9M1FRFCw3Sm701hUZ5UQTyHPI3cE3AuoW8LaBRx_E6TLOoAxzHQCf/exec",

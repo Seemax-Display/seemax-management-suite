@@ -10,7 +10,7 @@
  * 5. Copia l'URL /exec in assets/js/config.js soltanto se il deployment è cambiato.
  */
 
-var SEEMAX_VERSION = "seemax-management-suite-2.27.0";
+var SEEMAX_VERSION = "seemax-management-suite-2.27.1";
 var SEEMAX_PERFORMANCE_OPTIONS_ = {
   diagnostics: true,
   routineUpsertLogs: false,
@@ -846,6 +846,11 @@ function doGet(e) {
   var callback = sanitizeCallback_(p.callback);
   try {
     var action = String(p.action || "ping");
+    if (action === "maintenance_receipt") {
+      var receiptKey = maintenanceReceiptKey_(p.receipt);
+      var saved = receiptKey && CacheService.getScriptCache().get(receiptKey);
+      return output_({ ok: true, result: saved ? JSON.parse(saved) : null }, callback);
+    }
     var policy = maintenanceStatus_();
     var result = action === "maintenance_status" ? { ok: true, maintenance: policy } :
         policy.mode !== "off" ? maintenanceBlocked_(policy) : routeGet_(action, p);
@@ -862,7 +867,18 @@ function doPost(e) {
   var action = String(p.action || "");
   var requestId = String(p.requestId || "").slice(0, 180);
   var result = executeManagementRequest_(action, p, requestId);
+  if (action === "management_set_maintenance" && maintenanceReceiptKey_(p.receipt)) {
+    // La ricevuta contiene soltanto esito e modalità. Nessun dato dell'account.
+    var receipt = result.ok ? { ok: true, maintenance: result.maintenance } :
+      { ok: false, error: result.error };
+    CacheService.getScriptCache().put(maintenanceReceiptKey_(p.receipt), JSON.stringify(receipt), 300);
+    return output_({ ok: true }, "");
+  }
   return postResponseOutput_(requestId, result, p.response_origin);
+}
+
+function maintenanceReceiptKey_(receipt) {
+  return /^[a-f0-9]{32}$/.test(String(receipt || "")) ? "maintenance_receipt_" + receipt : "";
 }
 
 function maintenanceStatus_() {
@@ -964,9 +980,11 @@ function managementBridgeOutput_(p) {
   var versionJson = inlineJsonForScript_(SEEMAX_VERSION);
   var html = "<!doctype html><html><head><meta charset='utf-8'><title>Seemax Bridge</title></head><body><script>" +
     "(function(){'use strict';var C='seemax-management-rpc-v1',O=" + originJson + ",N=" + nonceJson + ",V=" + versionJson + ";" +
-    "function send(m){try{window.parent.postMessage(Object.assign({channel:C,nonce:N},m),O);}catch(e){}}" +
-    "window.addEventListener('message',function(e){var d=e.data||{};if(e.source!==window.parent||e.origin!==O||d.channel!==C||d.nonce!==N||d.type!=='request')return;" +
-    "var id=String(d.id||''),r=d.request||{};google.script.run.withSuccessHandler(function(x){send({type:'response',id:id,payload:x||{ok:true}});}).withFailureHandler(function(err){send({type:'response',id:id,payload:{ok:false,error:String(err&&err.message||err||'Errore ponte nativo.')}});}).managementBridgeRpc(r);});" +
+    "function eachParent(fn){for(var w=window;w.parent!==w;){w=w.parent;fn(w);}}" +
+    "function send(m,recipient){var msg=Object.assign({channel:C,nonce:N},m);function post(w){try{w.postMessage(msg,O);}catch(e){}}if(recipient)post(recipient);else eachParent(post);}" +
+    "window.addEventListener('message',function(e){var d=e.data||{};if(e.origin!==O||d.channel!==C||d.nonce!==N||d.type!=='request')return;" +
+    "var owner=false;eachParent(function(w){if(w===e.source)owner=true;});if(!owner)return;var recipient=e.source;" +
+    "var id=String(d.id||''),r=d.request||{};google.script.run.withSuccessHandler(function(x){send({type:'response',id:id,payload:x||{ok:true}},recipient);}).withFailureHandler(function(err){send({type:'response',id:id,payload:{ok:false,error:String(err&&err.message||err||'Errore ponte nativo.')}},recipient);}).managementBridgeRpc(r);});" +
     "send({type:'ready',version:V});setTimeout(function(){send({type:'ready',version:V});},250);" +
     "})();</script></body></html>";
   return HtmlService.createHtmlOutput(html)

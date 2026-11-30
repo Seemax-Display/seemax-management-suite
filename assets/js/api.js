@@ -26,6 +26,7 @@
   let lastPerformance = null;
   const managementBridge = {
     iframe: null,
+    peer: null,
     nonce: "",
     origin: "",
     ready: false,
@@ -71,6 +72,7 @@
     rejectBridgePending(error || bridgeFailure("Ponte nativo reimpostato.", "BRIDGE_RESET"));
     if (managementBridge.iframe) managementBridge.iframe.remove();
     managementBridge.iframe = null;
+    managementBridge.peer = null;
     managementBridge.nonce = "";
     managementBridge.origin = "";
     managementBridge.ready = false;
@@ -81,16 +83,29 @@
     if (disable) managementBridge.disabledUntil = Date.now() + MANAGEMENT_BRIDGE_RETRY_DELAY_MS;
   }
 
+  function insideBridge(source, outer) {
+    // HtmlService può eseguire lo script in un secondo iframe Google.
+    try {
+      for (let frame = source; frame; frame = frame.parent) {
+        if (frame === outer) return true;
+        if (frame.parent === frame) break;
+      }
+    } catch (_) { /* finestra rimossa durante il caricamento */ }
+    return false;
+  }
+
   function handleManagementBridgeMessage(event) {
     const data = event.data || {};
-    if (!managementBridge.iframe || event.source !== managementBridge.iframe.contentWindow) return;
+    if (!managementBridge.iframe || !event.source) return;
     if (data.channel !== MANAGEMENT_BRIDGE_CHANNEL || data.nonce !== managementBridge.nonce) return;
     if (data.type === "ready") {
-      if (!isGoogleBridgeOrigin(event.origin)) return;
+      if (managementBridge.ready || !isGoogleBridgeOrigin(event.origin) ||
+          !insideBridge(event.source, managementBridge.iframe.contentWindow)) return;
       if (String(data.version || "").indexOf(String(config.version || "")) < 0) {
         resetManagementBridge(bridgeFailure("Il ponte Apps Script non è aggiornato alla versione del frontend.", "BRIDGE_VERSION_MISMATCH"));
         return;
       }
+      managementBridge.peer = event.source;
       managementBridge.origin = event.origin;
       managementBridge.ready = true;
       clearTimeout(managementBridge.readyTimer);
@@ -99,7 +114,7 @@
       managementBridge.readyReject = null;
       return;
     }
-    if (data.type !== "response" || !managementBridge.ready || event.origin !== managementBridge.origin) return;
+    if (data.type !== "response" || !managementBridge.ready || event.source !== managementBridge.peer || event.origin !== managementBridge.origin) return;
     const entry = managementBridge.pending.get(String(data.id || ""));
     if (!entry) return;
     managementBridge.pending.delete(String(data.id || ""));
@@ -183,7 +198,7 @@
         reject
       });
       try {
-        managementBridge.iframe.contentWindow.postMessage({
+        managementBridge.peer.postMessage({
           channel: MANAGEMENT_BRIDGE_CHANNEL,
           nonce: managementBridge.nonce,
           type: "request",
@@ -1402,9 +1417,36 @@ async function getAdminContent() {
       if (!actor || String(actor.role).toUpperCase() !== "ADMIN") throw new Error("Sono necessarie credenziali amministrative.");
       return window.SeemaxMaintenance.saveDemo(mode, revision);
     }
-    const result = await callManagementBridge("management_set_maintenance",
-      { ...credentials, mode, expected_revision: revision }, uid("maintenance"), 60000);
-    return result.maintenance;
+    if (!isConfigured() || navigator.onLine === false) throw new Error("Ricollegati alla rete per cambiare la manutenzione.");
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    const receipt = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+    const body = new URLSearchParams({ ...authParams(), ...credentials, action: "management_set_maintenance",
+      mode, expected_revision: String(revision), receipt });
+    // Il POST parte una sola volta. La lettura della ricevuta funziona anche
+    // quando il browser non può leggere la risposta al POST tra domini.
+    const controller = new AbortController();
+    const deadline = Date.now() + 65000;
+    const sent = fetch(config.appsScriptUrl, { method: "POST", mode: "no-cors", credentials: "omit",
+      referrerPolicy: "no-referrer", body, signal: controller.signal }).catch(() => {});
+    try {
+      await Promise.race([sent, wait(2500)]);
+      while (Date.now() < deadline) {
+        let reply;
+        try {
+          reply = await jsonp("maintenance_receipt", { receipt }, Math.min(12000, deadline - Date.now()));
+        } catch (error) {
+          if (!error.transient) throw error;
+        }
+        if (reply?.result) {
+          if (reply.result.ok === false) throw new Error(reply.result.error || "Cambio modalità rifiutato.");
+          if (reply.result.ok === true && reply.result.maintenance?.mode === mode &&
+              Number.isSafeInteger(reply.result.maintenance.revision)) return reply.result.maintenance;
+          throw new Error("Conferma non valida. Verifica lo stato del gestionale.");
+        }
+        await wait(2000);
+      }
+      throw new Error("Conferma non ricevuta. Verifica la modalità attiva prima di riprovare.");
+    } finally { controller.abort(); }
   }
 
   window.SeemaxApi = { setMaintenance, inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, getUserCredential, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
