@@ -1245,13 +1245,15 @@
             <div id="ledAlert"></div><div class="cards-grid" id="ledResults"></div>
           </section>
           <section id="wizardManagement" class="card pad wizard-section" hidden>
-            <div class="card-head"><div><div class="section-kicker">03 · GESTIONE PRODOTTO</div><h2>Come prepariamo il tuo ordine?</h2><p>Staffaggio, consegna e installazione per ciascun prodotto.</p></div><span class="placeholder-badge">Prezzi provvisori · IVA esclusa</span></div>
+            <div class="card-head"><div><div class="section-kicker">03 · GESTIONE PRODOTTO</div><h2>Come prepariamo il tuo ordine?</h2><p>Staffaggio, consegna e installazione per ciascun prodotto.</p></div><span class="placeholder-badge" id="orderPricingLabel">Servizi · IVA esclusa</span></div>
             <div class="wizard-management-grid">
               <div><button class="btn soft staff-toggle" id="btnStaffaggio" type="button" aria-expanded="false" aria-controls="staffaggioPanel">▱ STAFFAGGIO <span id="staffaggioCurrent">Nessuno</span></button>
-                <div id="staffaggioPanel" class="staff-panel" hidden><label class="label" for="ledStaffaggio">Seleziona staffaggio</label><select id="ledStaffaggio"><option value="parete">Per parete</option><option value="bandiera">Per bandiera</option><option value="totem">Per totem</option><option value="palo">Su palo</option><option value="nessuno" selected>Nessuno</option></select><p class="help" id="staffaggioPrice"></p></div>
+                <div id="staffaggioPanel" class="staff-panel" hidden><label class="label" for="ledStaffaggio">Seleziona staffaggio</label><select id="ledStaffaggio"><option value="parete">Per parete</option><option value="bandiera">Per bandiera</option><option value="totem">Totem (a vetrina)</option><option value="palo">Su pali esistenti</option><option value="nessuno" selected>Nessuno</option></select><p class="help" id="staffaggioPrice"></p></div>
               </div>
               <div><div class="label">Gestione ordine</div><div class="order-choices" role="group" aria-label="Gestione ordine"><button type="button" data-order-mode="shipping"><span aria-hidden="true">▰</span><strong>SPEDIZIONE</strong><small>Consegna in tutta Italia</small></button><button type="button" data-order-mode="installation"><span aria-hidden="true">⚒</span><strong>INSTALLAZIONE</strong><small>Installazione e trasferta</small></button><button type="button" data-order-mode="pickup"><span aria-hidden="true">▣</span><strong>RITIRO CLIENTE</strong><small>Nessun costo di consegna</small></button></div></div>
               <div id="wizardProvinceField" hidden><label class="label" for="ledProvince" id="wizardProvinceLabel">Provincia di consegna</label><select id="ledProvince"></select><div class="help" id="provinceHelp"></div></div>
+              <label id="mountTypeField" hidden>Tipo di posa senza fornitura dello staffaggio<select id="mountType"><option value="">Seleziona il tipo di posa</option><option value="parete">A parete</option><option value="bandiera">A bandiera</option><option value="palo">Su pali esistenti</option><option value="totem">Totem (a vetrina)</option></select></label>
+              <div id="serviceWarning" class="notice warn" hidden><p role="alert" id="serviceWarningText"></p><button class="btn soft" type="button" id="confirmServiceWarning">Conferma</button></div>
               <div id="wizardOrderCosts" class="wizard-costs" aria-live="polite"></div>
             </div>
             <div hidden><div id="productInstallField"><select id="ledInstall"><option value="personalizza">Da personalizzare</option></select><span id="productInstallHelp"></span></div><div id="ledInstallCustomField"><input id="ledInstallCustom" type="number" value="0" /></div></div>
@@ -1873,7 +1875,7 @@
       quickFinance:false,
       activeLedQuoteIndex:0,
       ledQuotes:[{
-        productFamily:'LEDWALL', productId:'', quantity:'1', base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.25.0',staffType:'nessuno',orderMode:'',manualClientPrices:{},
+        productFamily:'LEDWALL', productId:'', quantity:'1', base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.28.0',staffType:'nessuno',orderMode:'',manualClientPrices:{},
         ledResults:[], allLedResults:[], showPotentialSolutions:false, selectedLedIndex:null
       }],
       ledResults:[],
@@ -2609,15 +2611,16 @@
           cabinet_da_sottrarre: (item.unified || item.stockPlan) ? ('P3.91 0.50x1.00: ' + archiveNumber(item.rectCab || 0) + ' | P3.91 0.50x0.50: ' + archiveNumber(item.sqCab || 0)) : archiveNumber(item.totalCab || 0),
           costo_cina: archiveNumber(item.costoCinaBase || 0),
           provvigione: archiveNumber(item.provvigione || 0),
-          installazione: archiveNumber(item.margineInstallazione || 0),
+          installazione: item.installPending ? null : archiveNumber(item.margineInstallazione || 0),
           staffaggio_tipo:archiveText(item.staffaggioType),
-          staffaggio:archiveNumber(item.staffaggioCost || 0),
+          staffaggio:item.bracketPending ? null : archiveNumber(item.staffaggioCost || 0),
           gestione_ordine:archiveText(item.orderMode),
           provincia_ordine:archiveText(item.orderProvince),
           prezzi_servizi_versione:archiveText(item.pricingVersion),
-          installazione_tipo: archiveText(item.installLabel),
+          installazione_tipo: archiveText(item.installLabel), tipo_posa: archiveText(item.mountLabel),
+          staffaggio_da_definire:!!item.bracketPending, installazione_da_definire:!!item.installPending, trasferta_da_definire:!!item.travelPending,
           installazione_autonoma: item.installAutonoma ? 'SI' : 'NO',
-          trasferta: archiveNumber(item.margineKm || 0),
+          trasferta: item.travelPending ? null : archiveNumber(item.margineKm || 0),
           margine_cliente: archiveNumber(item.margineCliente || 0),
           margine_agente: archiveNumber(item.margineAgente || 0),
           compatibile_perfetto: item.perfectMatch ? 'SI' : 'NO'
@@ -4123,7 +4126,7 @@
       productFamily = normalizeProductFamily(productFamily);
       return {
         productFamily, productId:'', quickProductId:'', quantity:'1', familyDrafts:{},
-        base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.25.0',staffType:'nessuno',orderMode:'',manualClientPrices:{},
+        base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.28.0',staffType:'nessuno',orderMode:'',manualClientPrices:{},
         ledResults:[], allLedResults:[], showPotentialSolutions:false, selectedLedIndex:null
       };
     }
@@ -4182,7 +4185,7 @@
       if($('ledBif')) $('ledBif').checked = !!q.bif;
       if($('ledInstall')) $('ledInstall').value = q.install || 'personalizza';
       if($('ledInstallCustom')) $('ledInstallCustom').value = q.installCustom || '0';
-      if($('ledProvince')) $('ledProvince').value = q.province || (q.pricingVersion ? '' : 'Catania');
+      populateProvinces(q);
       if($('ledCommission')) $('ledCommission').value = q.commission || '0';
       state.ledResults = q.ledResults || [];
       state.allLedResults = q.allLedResults || [];
@@ -4563,7 +4566,10 @@
       const q = activeLedQuote();
       if(!$('provinceHelp')) return;
       const costs = orderCosts(q,wizardSelected(q));
-      $('provinceHelp').textContent = q.orderMode === 'pickup' ? 'Ritiro cliente: nessun costo di consegna.' : !q.province ? 'Seleziona la provincia per calcolare il costo provvisorio.' : (q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta') + ': ' + fmtEuro(costs.delivery) + ' · prezzo provvisorio.';
+      const province = eligibleProvinces(q).find(p => p.name === q.province);
+      $('provinceHelp').textContent = q.orderMode === 'pickup' ? 'Ritiro cliente: nessun costo di consegna.' : !province ? 'Seleziona la provincia.' :
+        (q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta') + ': ' + serviceAmount(costs.delivery,costs.travelPending) +
+        (q.orderMode === 'installation' && costs.rate ? ' · ' + province.distance + ' km × ' + fmtEuro(costs.rate) + '/km' : '');
     }
 
     function calcLedwall(){
@@ -5007,8 +5013,8 @@
         ? `<div class="pm"><span>${isUnit ? 'Misura prodotto' : 'Misura realizzabile'}</span><strong>${r.displayWidth} × ${r.displayHeight} cm</strong></div>`
         : `<div class="pm"><span>Formato</span><strong>${safe(r.formatoLabel || 'Predefinito')}</strong></div>`;
       const pixelMetric = r.pixelBase && r.pixelHeight ? `<div class="pm"><span>Resa in pixel</span><strong>${r.pixelBase.toLocaleString('it-IT')} × ${r.pixelHeight.toLocaleString('it-IT')}</strong></div>` : '';
-      const staffMetric = '<div class="pm"><span>Staffaggio</span><strong>' + fmtEuro(r.staffaggioCost || 0) + '</strong><small>' + safe(r.staffaggioLabel || 'Nessuno') + '</small></div>';
-      const installationMetric = `<div class="pm"><span>Installazione</span><strong>${fmtEuro0(r.margineInstallazione)}</strong><small>${r.installationFixed ? safe(r.installLabel) + ' · costo fisso' : (r.installAutonoma ? 'Valore autonomo inserito manualmente · nessun impatto applicato' : `Base ${fmtEuro0(r.installazioneBase)} · impatto ${r.installImpactLabel}`)}</small></div>`;
+      const staffMetric = '<div class="pm"><span>Staffaggio</span><strong>' + serviceAmount(r.staffaggioCost,r.bracketPending) + '</strong><small>' + safe(r.staffaggioLabel || 'Nessuno') + '</small></div>';
+      const installationMetric = `<div class="pm"><span>Installazione</span><strong>${r.installPending ? 'DA DEFINIRE' : fmtEuro0(r.margineInstallazione)}</strong><small>${r.installationFixed ? safe(r.installLabel) + ' · costo fisso' : (r.installAutonoma ? 'Valore autonomo inserito manualmente · nessun impatto applicato' : `Base ${fmtEuro0(r.installazioneBase)} · impatto ${r.installImpactLabel}`)}</small></div>`;
       const layoutDetails = r.layout ? `<details class="schema"><summary>Visualizza schema moduli</summary><div class="layout-box" data-stock-layout="${i}">${layoutHtml(r)}</div></details>` : '';
       return `
         <article style="--card-index:${i}" class="product-card ${selected ? 'selected' : ''} ${r.unified ? 'unified' : ''} ${promoVisible ? 'has-promo' : ''}">
@@ -5029,7 +5035,7 @@
             ${pixelMetric}
             ${staffMetric}
             ${installationMetric}
-            <div class="pm"><span>${r.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta'}</span><strong>${fmtEuro(r.margineKm)}</strong></div>
+            <div class="pm"><span>${r.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta'}</span><strong>${serviceAmount(r.margineKm,r.travelPending)}</strong></div>
             <div class="pm"><span>Provvigione</span><strong>${fmtEuro0(r.provvigione || 0)}</strong></div>
             ${detailsAdmin}
           </div>
@@ -5948,7 +5954,7 @@
         cliente_email:val('clientEmail'),
         cliente_telefono:val('clientPhone'),
         cliente_localita:val('clientCity'),
-        note:val('projectNotes'),
+        note:[val('projectNotes'), ...led.items.filter(row => row.staffaggio_da_definire || row.installazione_da_definire).map(row => (row.installazione_da_definire ? 'Installazione' : 'Staffaggio') + ' DA DEFINIRE · importi da quotare esclusi dal totale.')].filter(Boolean).join('\n'),
         valore:archiveNumber(practiceValue),
         valore_provvigione:archiveNumber(led.totals.totale_provvigione || 0),
         numero_rate:type === 'NOLEGGIO' ? grenke.grenke_durata : type === 'LEASING' ? ifis.ifis_durata : '',
@@ -6154,6 +6160,12 @@
     }
 
     function waitForQuoteImagesThenPrint(){
+      const incomplete = state.ledQuotes.findIndex(q => q.pricingVersion === PLANNER_ORDER_PRICING.version && !managedProduct(q));
+      if(incomplete >= 0){
+        setView('ledwall'); setActiveLedQuote(incomplete); setWizardStage(2);
+        wizardError('Completa la gestione ordine e conferma gli eventuali servizi da definire prima della stampa.');
+        return;
+      }
       const source = document.getElementById('quotePrint');
       if(!source) return;
       /* Safari iOS tende a ignorare la stampa dell'iframe e stampa la pagina
@@ -6385,23 +6397,25 @@
           item.displayWidth && item.displayHeight ? `Misura: <strong>${item.displayWidth} × ${item.displayHeight} cm</strong>` : `Formato: <strong>${safe(item.formatoLabel || 'Predefinito')}</strong>`,
           `${item.tipoCalcolo === 'UNITA' ? 'Quantità' : 'Cabinet'}: <strong>${item.totalCab.toLocaleString('it-IT')}</strong>`,
           family === 'LEDWALL' || item.bifacciale ? (item.bifacciale ? '<strong>Bifacciale</strong>' : 'Monofacciale') : '',
-          item.pricingVersion ? 'Staffaggio: ' + safe(item.staffaggioLabel || 'Nessuno') + '<br>Gestione ordine: ' + safe(ORDER_LABELS[item.orderMode] || '—') + (item.orderMode !== 'pickup' ? '<br>Provincia: ' + safe(item.orderProvince || '—') : '') : item.installAutonoma ? '<strong>Installazione Personalizzata</strong>' : `Installazione: ${safe(item.installLabel || '—')}`
+          item.mountLabel ? 'Tipo di posa: ' + safe(item.mountLabel) : '',
+          item.pricingVersion ? 'Staffaggio: ' + safe(item.staffaggioLabel || 'Nessuno') + (item.bracketPending ? ' · DA DEFINIRE' : '') + (item.installPending ? '<br><strong>Installazione: DA DEFINIRE</strong>' : '') + (item.travelPending ? '<br>Trasferta: DA DEFINIRE' : '') + '<br>Gestione ordine: ' + safe(ORDER_LABELS[item.orderMode] || '—') + (item.orderMode !== 'pickup' ? '<br>Provincia: ' + safe(item.orderProvince || '—') : '') : item.installAutonoma ? '<strong>Installazione Personalizzata</strong>' : `Installazione: ${safe(item.installLabel || '—')}`
         ].filter(Boolean).join('<br>');
         return quoteRow(`Prodotto ${item.quoteNumber} - ${details}`, fmtEuro(amount));
       }).join('');
 
       const installRows = selectedItems.map(item => {
         const bits = [];
-        if(showBracketCost) bits.push('staffaggio ' + fmtEuro(item.staffaggioCost || 0));
-        if(showInstallCost) bits.push(`${safe(item.installLabel || 'Installazione')} ${fmtEuro(item.margineInstallazione)}`);
-        if(showTransferCost) bits.push(`${item.orderMode === 'shipping' ? 'spedizione' : 'trasferta'} ${fmtEuro(item.margineKm)}`);
+        if(showBracketCost) bits.push('staffaggio ' + serviceAmount(item.staffaggioCost,item.bracketPending));
+        if(showInstallCost) bits.push(item.installPending ? 'Installazione: DA DEFINIRE' : `${safe(item.installLabel || 'Installazione')} ${fmtEuro(item.margineInstallazione)}`);
+        if(showTransferCost) bits.push(`${item.orderMode === 'shipping' ? 'spedizione' : 'trasferta'} ${serviceAmount(item.margineKm,item.travelPending)}`);
         if(showCommissionCost) bits.push(`provvigione ${fmtEuro(item.provvigione || 0)}`);
         if(!bits.length) return '';
-        return quoteRow(`Dettagli prodotto ${item.quoteNumber}: ${bits.join(' · ')}`, 'Incluso nel totale');
+        return quoteRow(`Dettagli prodotto ${item.quoteNumber}: ${bits.join(' · ')}`, item.bracketPending || item.installPending ? 'Inclusi i soli importi determinati' : 'Incluso nel totale');
       }).filter(Boolean).join('');
 
       const notes = val('projectNotes');
-      const provisionalNotice = selectedItems.some(item => item.pricingVersion) ? '<div class="quote-note"><strong>Servizi quotati con prezzi provvisori:</strong> staffaggio, spedizione, installazione e trasferta da confermare.</div>' : '';
+      const partial = selectedItems.some(item => item.bracketPending || item.installPending);
+      const provisionalNotice = partial ? '<div class="quote-note"><strong>Totale parziale.</strong> Gli importi dei servizi indicati come DA DEFINIRE sono esclusi dal totale e saranno quotati separatamente.</div>' : selectedItems.some(item => item.pricingVersion && item.pricingVersion !== PLANNER_ORDER_PRICING.version) ? '<div class="quote-note"><strong>Servizi quotati con prezzi provvisori:</strong> staffaggio, spedizione, installazione e trasferta da confermare.</div>' : '';
       const quotePage = `<section class="print-page quote-page">
         <div class="quote-band"><img src="${BRAND_ASSETS.aifilLogo}" alt="AIFIL"><div class="brand-center"><img class="quote-logo-main" src="${BRAND_ASSETS.seemaxLogo}" alt="Seemax"><small>Display your vision</small></div><div style="text-align:center;font-weight:950">LED LAB<br/>COMPANY</div></div>
         <div class="quote-top-grid">
@@ -6419,13 +6433,13 @@
             ${installRows}
             ${financeSummaryRow}
             ${quoteRow('IVA', ivaPct + '%')}
-            <tr class="grand-total"><td>Totale prodotti cliente IVA inclusa</td><td class="amount">${fmtEuro(ledTotalVatIncluded)}</td></tr>
+            <tr class="grand-total"><td>${partial ? 'Totale parziale IVA inclusa' : 'Totale prodotti cliente IVA inclusa'}</td><td class="amount">${fmtEuro(ledTotalVatIncluded)}</td></tr>
           </tbody>
         </table>
         ${provisionalNotice}
         ${notes ? `<div class="quote-note"><strong>Note:</strong><br>${safe(notes).replace(/\n/g,'<br>')}</div>` : ''}
         <div class="purchase-terms">
-          <p>In caso di acquisto, si richiede il <strong>${depositPct}% di acconto sul totale IVA inclusa</strong> (${fmtEuro(depositAmount)}). Saldo all'installazione.</p>
+          <p>In caso di acquisto, si richiede il <strong>${depositPct}% di acconto sul ${partial ? 'totale parziale' : 'totale'} IVA inclusa</strong> (${fmtEuro(depositAmount)}). Saldo all'installazione.</p>
           <p>Questo preventivo ha validità di <strong>${quoteValidityDays} giorni</strong>, allo scadere dei quali viene automaticamente reso nullo. Per maggiori informazioni contattare il <strong>${safe(commercialPhone)}</strong>.</p>
         </div>
         <div class="quote-thanks">Grazie per aver scelto Seemax</div>
@@ -6502,7 +6516,7 @@
         const picked = item.selectedLedIndex !== null && item.ledResults && item.ledResults[item.selectedLedIndex] ? item.ledResults[item.selectedLedIndex] : null;
         familyDrafts[family] = {productId:item.productId || '', quickProductId:item.quickProductId || '', quantity:item.quantity || '1', base:item.base || '', altezza:item.altezza || '', bif:!!item.bif, install:item.install || 'personalizza', installCustom:item.installCustom || '0', province:item.province || 'Catania', commission:item.commission || '0', selectedResultKey:picked ? ledResultKey(picked) : (item.selectedResultKey || null)};
       });
-      return {pricingVersion:q.pricingVersion || '', staffType:q.staffType || 'nessuno', orderMode:q.orderMode || '', manualClientPrices:q.manualClientPrices || {}, selectedIdentity:selected ? resultIdentity(selected) : (q.selectedIdentity || ''), productFamily:normalizeProductFamily(q.productFamily), productId:q.productId || '', quickProductId:q.quickProductId || '', quantity:q.quantity || '1', base:q.base || '', altezza:q.altezza || '', bif:!!q.bif, install:q.install || 'personalizza', installCustom:q.installCustom || '0', province:q.province || (q.pricingVersion ? '' : 'Catania'), commission:q.commission || '0', showPotentialSolutions:!!q.showPotentialSolutions, selectedResultKey:selected ? ledResultKey(selected) : null, familyDrafts};
+      return {pricingVersion:q.pricingVersion || '', staffType:q.staffType || 'nessuno', orderMode:q.orderMode || '', mountType:q.mountType || '', serviceConsent:q.serviceConsent || '', manualClientPrices:q.manualClientPrices || {}, selectedIdentity:selected ? resultIdentity(selected) : (q.selectedIdentity || ''), productFamily:normalizeProductFamily(q.productFamily), productId:q.productId || '', quickProductId:q.quickProductId || '', quantity:q.quantity || '1', base:q.base || '', altezza:q.altezza || '', bif:!!q.bif, install:q.install || 'personalizza', installCustom:q.installCustom || '0', province:q.province || (q.pricingVersion ? '' : 'Catania'), commission:q.commission || '0', showPotentialSolutions:!!q.showPotentialSolutions, selectedResultKey:selected ? ledResultKey(selected) : null, familyDrafts};
     }
 
     function collectDraftPayload(name, existingId){
@@ -6536,7 +6550,7 @@
       const base = createLedQuote(family);
       const familyDrafts = {};
       Object.keys(q && q.familyDrafts || {}).forEach(key => { familyDrafts[key] = {...(q.familyDrafts[key] || {})}; });
-      return {...base, pricingVersion:q && q.pricingVersion || '', staffType:q && q.staffType || 'nessuno', orderMode:q && q.orderMode || '', manualClientPrices:q && q.manualClientPrices || {},selectedIdentity:q && q.selectedIdentity || '',productFamily:family, productId:(q && q.productId) || base.productId, quickProductId:(q && q.quickProductId) || '', quantity:String(q && q.quantity || '1'), base:String(q && q.base || ''), altezza:String(q && q.altezza || ''), bif:!!(q && q.bif), install:(q && q.install) || 'personalizza', installCustom:String(q && q.installCustom || '0'), province:q && q.pricingVersion ? String(q.province || '') : ((q && q.province) || 'Catania'), commission:String(q && q.commission || '0'), showPotentialSolutions:!!(q && q.showPotentialSolutions), selectedResultKey:(q && q.selectedResultKey) || null, familyDrafts};
+      return {...base, pricingVersion:q && q.pricingVersion || '', staffType:q && q.staffType || 'nessuno', orderMode:q && q.orderMode || '', mountType:q && q.mountType || '', serviceConsent:q && q.serviceConsent || '', manualClientPrices:q && q.manualClientPrices || {},selectedIdentity:q && q.selectedIdentity || '',productFamily:family, productId:(q && q.productId) || base.productId, quickProductId:(q && q.quickProductId) || '', quantity:String(q && q.quantity || '1'), base:String(q && q.base || ''), altezza:String(q && q.altezza || ''), bif:!!(q && q.bif), install:(q && q.install) || 'personalizza', installCustom:String(q && q.installCustom || '0'), province:q && q.pricingVersion ? String(q.province || '') : ((q && q.province) || 'Catania'), commission:String(q && q.commission || '0'), showPotentialSolutions:!!(q && q.showPotentialSolutions), selectedResultKey:(q && q.selectedResultKey) || null, familyDrafts};
     }
 
     function applyDraftPayload(draft, options={}){
@@ -6809,9 +6823,9 @@
         {selector:'#ledConfiguration',title:'Configurazione',text:'Scegli Monofacciale o Bifacciale. Il display animato mostra la configurazione selezionata.'},
         {selector:'#productQuantity',title:'Quantità',text:'Per i prodotti a formato fisso indica il numero di pezzi.'},
         {selector:'#ledResults',title:'Soluzioni e confronto',text:'Seleziona la soluzione desiderata. L’icona COMPARA consente di scegliere due Ledwall e aprire Pixel Lab con le misure configurate.'},
-        {selector:'#btnStaffaggio',title:'Staffaggio',text:'Apri la scelta tra parete, bandiera, totem, palo o nessuno. I prezzi sono provvisori.'},
+        {selector:'#btnStaffaggio',title:'Staffaggio',text:'Apri la scelta tra parete, bandiera, totem, palo o nessuno. Lo staffaggio si calcola sulla superficie effettiva.'},
         {selector:'.order-choices',title:'Gestione ordine',text:'Scegli Spedizione, Installazione o Ritiro cliente. Le prime due richiedono una provincia.'},
-        {selector:'#ledProvince',title:'Provincia',text:'Seleziona la provincia di consegna o installazione. Il costo provvisorio cresce con la distanza convenzionale da Catania.'},
+        {selector:'#ledProvince',title:'Provincia',text:'Seleziona la provincia. Per le installazioni in Sicilia la trasferta dipende dalla fascia di superficie e dalla distanza convenzionale da Catania.'},
         {selector:'#ledCommission',title:'Provvigione',text:'Aggiungi il valore provvigionale del prodotto. Puoi lasciare zero.'},
         {selector:'#wizardReviewProducts',title:'Riepilogo prodotti',text:'Controlla tutte le configurazioni e i costi. Puoi modificare ciascun prodotto o scegliere noleggio, leasing o vendita.'},
         {selector:'#btnWizardNext',title:'Prosegui',text:'Completa la fase corrente per ogni prodotto, poi passa a quella successiva.'}
@@ -7170,11 +7184,11 @@
 
     // Tariffe provvisorie, concentrate qui per la successiva sostituzione.
     const PLANNER_ORDER_PRICING = {
-      version:'2.25.0',
+      version:'2.28.0',
       brackets:{parete:200,bandiera:350,totem:450,palo:300,nessuno:0},
       shippingBase:45, shippingPerKm:0.18, installationBase:300, installationPerMq:75, travelPerKm:1
     };
-    const BRACKET_LABELS = {parete:'Per parete',bandiera:'Per bandiera',totem:'Per totem',palo:'Su palo',nessuno:'Nessuno'};
+    const BRACKET_LABELS = {parete:'Per parete',bandiera:'Per bandiera',totem:'Totem (a vetrina)',palo:'Su pali esistenti',nessuno:'Nessuno'};
     const ORDER_LABELS = {shipping:'Spedizione',installation:'Installazione',pickup:'Ritiro cliente'};
     const DELIVERY_PROVINCES = [{"code":"AG","name":"Agrigento","distance":135},{"code":"AL","name":"Alessandria","distance":984},{"code":"AN","name":"Ancona","distance":692},{"code":"AR","name":"Arezzo","distance":715},{"code":"AP","name":"Ascoli Piceno","distance":608},{"code":"AT","name":"Asti","distance":1002},{"code":"AV","name":"Avellino","distance":379},{"code":"BA","name":"Bari","distance":430},{"code":"BT","name":"Barletta-Andria-Trani","distance":427},{"code":"BL","name":"Belluno","distance":989},{"code":"BN","name":"Benevento","distance":404},{"code":"BG","name":"Bergamo","distance":1015},{"code":"BI","name":"Biella","distance":1069},{"code":"BO","name":"Bologna","distance":837},{"code":"BZ","name":"Bolzano/Bozen","distance":1046},{"code":"BS","name":"Brescia","distance":980},{"code":"BR","name":"Brindisi","distance":426},{"code":"CA","name":"Cagliari","distance":554},{"code":"CL","name":"Caltanissetta","distance":90},{"code":"CB","name":"Campobasso","distance":452},{"code":"CE","name":"Caserta","distance":401},{"code":"CT","name":"Catania","distance":0},{"code":"CZ","name":"Catanzaro","distance":204},{"code":"CH","name":"Chieti","distance":544},{"code":"CO","name":"Como","distance":1048},{"code":"CS","name":"Cosenza","distance":224},{"code":"CR","name":"Cremona","distance":947},{"code":"KR","name":"Crotone","distance":250},{"code":"CN","name":"Cuneo","distance":992},{"code":"EN","name":"Enna","distance":71},{"code":"FM","name":"Fermo","distance":639},{"code":"FE","name":"Ferrara","distance":865},{"code":"FI","name":"Firenze","distance":768},{"code":"FG","name":"Foggia","distance":441},{"code":"FC","name":"Forlì-Cesena","distance":789},{"code":"FR","name":"Frosinone","distance":483},{"code":"OT","name":"Gallura Nord-Est Sardegna","distance":612},{"code":"GE","name":"Genova","distance":925},{"code":"GO","name":"Gorizia","distance":945},{"code":"GR","name":"Grosseto","distance":674},{"code":"IM","name":"Imperia","distance":925},{"code":"IS","name":"Isernia","distance":461},{"code":"AQ","name":"L'Aquila","distance":557},{"code":"SP","name":"La Spezia","distance":857},{"code":"LT","name":"Latina","distance":479},{"code":"LE","name":"Lecce","distance":414},{"code":"LC","name":"Lecco","distance":1041},{"code":"LI","name":"Livorno","distance":783},{"code":"LO","name":"Lodi","distance":984},{"code":"LU","name":"Lucca","distance":803},{"code":"MC","name":"Macerata","distance":659},{"code":"MN","name":"Mantova","distance":923},{"code":"MS","name":"Massa-Carrara","distance":837},{"code":"MT","name":"Matera","distance":375},{"code":"VS","name":"Medio Campidano","distance":584},{"code":"ME","name":"Messina","distance":86},{"code":"MI","name":"Milano","distance":1011},{"code":"MO","name":"Modena","distance":867},{"code":"MB","name":"Monza e della Brianza","distance":1019},{"code":"NA","name":"Napoli","distance":378},{"code":"NO","name":"Novara","distance":1033},{"code":"NU","name":"Nuoro","distance":588},{"code":"OG","name":"Ogliastra","distance":542},{"code":"OR","name":"Oristano","distance":623},{"code":"PD","name":"Padova","distance":918},{"code":"PA","name":"Palermo","distance":166},{"code":"PR","name":"Parma","distance":903},{"code":"PV","name":"Pavia","distance":986},{"code":"PG","name":"Perugia","distance":663},{"code":"PU","name":"Pesaro e Urbino","distance":735},{"code":"PE","name":"Pescara","distance":556},{"code":"PC","name":"Piacenza","distance":952},{"code":"PI","name":"Pisa","distance":796},{"code":"PT","name":"Pistoia","distance":795},{"code":"PN","name":"Pordenone","distance":961},{"code":"PZ","name":"Potenza","distance":354},{"code":"PO","name":"Prato","distance":784},{"code":"RG","name":"Ragusa","distance":71},{"code":"RA","name":"Ravenna","distance":806},{"code":"RC","name":"Reggio Calabria","distance":83},{"code":"RE","name":"Reggio nell'Emilia","distance":882},{"code":"RI","name":"Rieti","distance":576},{"code":"RN","name":"Rimini","distance":759},{"code":"RM","name":"Roma","distance":536},{"code":"RO","name":"Rovigo","distance":885},{"code":"SA","name":"Salerno","distance":354},{"code":"SS","name":"Sassari","distance":667},{"code":"SV","name":"Savona","distance":937},{"code":"SI","name":"Siena","distance":720},{"code":"SR","name":"Siracusa","distance":52},{"code":"SO","name":"Sondrio","distance":1055},{"code":"CI","name":"Sulcis Iglesiente","distance":601},{"code":"TA","name":"Taranto","distance":378},{"code":"TE","name":"Teramo","distance":585},{"code":"TR","name":"Terni","distance":599},{"code":"TO","name":"Torino","distance":1042},{"code":"TP","name":"Trapani","distance":231},{"code":"TN","name":"Trento","distance":1007},{"code":"TV","name":"Treviso","distance":938},{"code":"TS","name":"Trieste","distance":912},{"code":"UD","name":"Udine","distance":964},{"code":"AO","name":"Valle d'Aosta/Vallée d'Aoste","distance":1119},{"code":"VA","name":"Varese","distance":1059},{"code":"VE","name":"Venezia","distance":911},{"code":"VB","name":"Verbano-Cusio-Ossola","distance":1080},{"code":"VC","name":"Vercelli","distance":1030},{"code":"VR","name":"Verona","distance":945},{"code":"VV","name":"Vibo Valentia","distance":158},{"code":"VI","name":"Vicenza","distance":941},{"code":"VT","name":"Viterbo","distance":602}];
     const WIZARD_STAGES = ['Prodotti','Misure','Gestione','Provvigione','Riepilogo'];
@@ -7188,9 +7202,86 @@
     function resultIdentity(result){
       return result ? [result.productId || '',result.nome || '',result.unified ? 'unified' : 'standard'].join('|') : '';
     }
+    // Riga n: posa, staffaggio, trasferta in euro/km per la fascia n m².
+    const SERVICE_RATES = {
+      parete: [
+        [400,200,2], [400,300,2], [400,350,2], [400,400,2], [450,450,2],
+        [500,500,2.5], [550,600,2.5], [600,750,3], [650,800,3], [750,850,4],
+        [800,900,4], [900,1000,4.5], [950,1100,4.5], [1000,1150,4.5], [1100,1250,5]
+      ],
+      bandiera: [[400,200,2], [400,300,2], [400,400,2], [400,450,2], [500,500,2], [550,650,2.5]],
+      palo: [
+        [400,200,2], [400,300,2], [400,400,2], [400,450,2], [500,500,2],
+        [550,600,2.5], [550,650,2.5], [550,700,3], [600,750,3], [750,850,4]
+      ],
+      totem: [
+        [400,200,2], [400,300,2], [400,400,2], [400,450,2], [450,500,2],
+        [550,600,2.5], [600,650,2.5], [650,700,3]
+      ]
+    };
+    const SERVICE_WARNINGS = {
+      parete: 'La superficie supera i 15 m² del listino a parete. Richiedi una quotazione allo staff Seemax.',
+      bandiera: "La dimensione che si sta cercando di quotare per questo tipo di installazione potrebbe comportare problemi o rischi sul campo. E' consigliato richiedere un supporto dallo staff Seemax.",
+      palo: "La dimensione che si sta cercando di quotare per questo tipo di installazione potrebbe comportare problemi, rischi o mancata stabilità. E' consigliato richiedere un supporto dallo staff Seemax.",
+      totem: "La dimensione che si sta cercando di quotare per questo tipo di installazione potrebbe comportare problemi di stabilità della struttura o rischi. E' consigliato richiedere un supporto dallo staff Seemax."
+    };
+    const SICILIAN_PROVINCES = DELIVERY_PROVINCES.filter(p => ['AG','CL','CT','EN','ME','PA','RG','SR','TP'].includes(p.code));
+    function eligibleProvinces(q){
+      return q.orderMode === 'installation' && q.pricingVersion === PLANNER_ORDER_PRICING.version ? SICILIAN_PROVINCES : DELIVERY_PROVINCES;
+    }
+    function populateProvinces(q){
+      const list = q.orderMode === 'installation' ? SICILIAN_PROVINCES : DELIVERY_PROVINCES;
+      const select = $('ledProvince');
+      const historic = q.orderMode === 'installation' && q.pricingVersion !== PLANNER_ORDER_PRICING.version &&
+        q.province && !list.some(p => p.name === q.province) ? q.province : '';
+      const scope = list === SICILIAN_PROVINCES ? 'sicily:' + historic : 'italy';
+      if(select.dataset.scope !== scope){
+        select.innerHTML = '<option value="">Seleziona una provincia…</option>' + list.map(p => '<option value="' + safe(p.name) + '">' + safe(p.name) + ' (' + p.code + ')</option>').join('');
+        if(historic){
+          const previous = document.createElement('option');
+          previous.value = historic;
+          previous.textContent = historic + ' (preventivo storico)';
+          previous.disabled = true;
+          select.appendChild(previous);
+        }
+        select.dataset.scope = scope;
+      }
+      select.value = q.province || (q.pricingVersion ? '' : 'Catania');
+    }
+    function appliedServiceCosts(q,item,province){
+      const install = q.orderMode === 'installation';
+      const supply = !!q.staffType && q.staffType !== 'nessuno';
+      const type = supply ? q.staffType : q.mountType;
+      // I centimetri dei cabinet possono generare errori binari al confine fra due fasce.
+      const area = Number(Number(item && item.areaMq || 0).toFixed(8));
+      const rates = SERVICE_RATES[type];
+      const row = rates && area > 0 ? rates[Math.ceil(area) - 1] : null;
+      const pending = !row && !!rates && !!item && (install || supply);
+      const distance = province ? province.distance : 0;
+      return {
+        bracket: supply && row ? row[1] : 0,
+        installation: install && row ? row[0] : 0,
+        delivery: q.orderMode === 'shipping' && province ? Math.round((PLANNER_ORDER_PRICING.shippingBase + distance * PLANNER_ORDER_PRICING.shippingPerKm) * 100) / 100 : install && row ? distance * row[2] : 0,
+        bracketPending: pending && supply, installPending: pending && install, travelPending: pending && install && distance > 0,
+        warning: pending ? (install ? SERVICE_WARNINGS[type] : 'Lo staffaggio supera le superfici a listino. Richiedi una quotazione allo staff Seemax.') : '',
+        consent: pending ? [type, area, q.orderMode].join('|') : '',
+        rate: row && install ? row[2] : 0
+      };
+    }
+    function serviceAmount(value,pending){
+      return pending ? 'DA DEFINIRE' : fmtEuro(value || 0);
+    }
+    function managedProduct(q){
+      if(!q.pricingVersion) return true;
+      if(!q.orderMode || (q.orderMode !== 'pickup' && !eligibleProvinces(q).some(p => p.name === q.province))) return false;
+      if(q.pricingVersion === PLANNER_ORDER_PRICING.version && q.orderMode === 'installation' && q.staffType === 'nessuno' && !q.mountType) return false;
+      const costs = orderCosts(q,wizardSelected(q));
+      return !costs.consent || q.serviceConsent === costs.consent;
+    }
     function orderCosts(q,item){
       if(!q.pricingVersion) return {bracket:0,installation:Number(item && item.margineInstallazione || 0),delivery:Number(item && item.margineKm || 0),legacy:true};
-      const province = DELIVERY_PROVINCES.find(p => p.name === q.province);
+      const province = eligibleProvinces(q).find(p => p.name === q.province);
+      if(q.pricingVersion === PLANNER_ORDER_PRICING.version) return appliedServiceCosts(q,item,province);
       const distance = province ? province.distance : 0;
       const p = PLANNER_ORDER_PRICING;
       return {
@@ -7217,6 +7308,11 @@
       result.staffaggioCost = costs.bracket;
       result.staffaggioLabel = BRACKET_LABELS[q.staffType] || 'Nessuno';
       result.staffaggioType = q.staffType || 'nessuno';
+      result.mountLabel = q.pricingVersion === PLANNER_ORDER_PRICING.version && q.orderMode === 'installation'
+        ? BRACKET_LABELS[q.staffType === 'nessuno' ? q.mountType : q.staffType] || '' : '';
+      result.installPending = !!costs.installPending;
+      result.bracketPending = !!costs.bracketPending;
+      result.travelPending = !!costs.travelPending;
       result.margineInstallazione = costs.installation;
       result.margineKm = costs.delivery;
       result.provvigione = Number(q.commission || 0);
@@ -7224,11 +7320,11 @@
       result.orderProvince = q.province || '';
       result.pricingVersion = q.pricingVersion || '';
       if(q.pricingVersion){
-        result.installLabel = ORDER_LABELS[q.orderMode] || 'Da selezionare';
+        result.installLabel = costs.installPending ? 'DA DEFINIRE' : ORDER_LABELS[q.orderMode] || 'Da selezionare';
         result.installAutonoma = false;
         result.installazioneBase = costs.installation;
         result.installMultiplier = 1;
-        result.installImpactLabel = 'Prezzo provvisorio';
+        result.installImpactLabel = q.pricingVersion === PLANNER_ORDER_PRICING.version ? 'Listino per superficie' : 'Prezzo provvisorio';
       }
       result.margineCliente = result.prezzoClienteTotale - extras - Number(result.costoCinaBase || 0) + Number(q.commission || 0);
       result.margineAgente = result.prezzoAgenteTotale - extras - Number(result.costoCinaBase || 0) + Number(q.commission || 0);
@@ -7248,7 +7344,7 @@
       return state.ledQuotes.length > 0 && state.ledQuotes.every(q => !!wizardSelected(q));
     }
     function wizardAllManaged(){
-      return state.ledQuotes.every(q => !q.pricingVersion || (!!q.orderMode && (q.orderMode === 'pickup' || DELIVERY_PROVINCES.some(p => p.name === q.province))));
+      return state.ledQuotes.every(managedProduct);
     }
     function renderWizardFamilies(){
       const count = Math.min(3,Math.max(1,Number($('wizardProductCount').value) || 1));
@@ -7301,15 +7397,28 @@
       $('ledConfiguration').value = q.bif ? 'bif' : 'mono';
       $('ledStaffaggio').value = q.staffType || 'nessuno';
       $('staffaggioCurrent').textContent = BRACKET_LABELS[q.staffType] || 'Nessuno';
-      $('staffaggioPrice').textContent = 'Staffaggio: ' + fmtEuro(PLANNER_ORDER_PRICING.brackets[q.staffType] || 0) + ' · prezzo provvisorio.';
+      const costs = orderCosts(q,selected);
+      const currentRates = q.pricingVersion === PLANNER_ORDER_PRICING.version;
+      const hasService = q.orderMode === 'installation' || (q.staffType && q.staffType !== 'nessuno');
+      const area = Number(Number(selected?.areaMq || 0).toFixed(8));
+      const band = currentRates && hasService && area > 0 && !costs.warning ? ' · Fascia ' + Math.ceil(area) + ' m²' : '';
+      $('orderPricingLabel').textContent = (currentRates ? 'Listino per superficie' + band : 'Listino precedente') + ' · IVA esclusa';
+      $('staffaggioPrice').textContent = 'Staffaggio: ' + serviceAmount(costs.bracket,costs.bracketPending);
+      $('mountTypeField').hidden = q.pricingVersion !== PLANNER_ORDER_PRICING.version || q.staffType !== 'nessuno' || q.orderMode !== 'installation';
+      $('mountType').value = q.mountType || '';
+      $('serviceWarning').hidden = !costs.warning;
+      $('serviceWarningText').textContent = costs.warning || '';
+      const acknowledged = !!costs.consent && q.serviceConsent === costs.consent;
+      $('confirmServiceWarning').disabled = acknowledged;
+      $('confirmServiceWarning').textContent = acknowledged ? 'Confermato' : 'Conferma';
       $('wizardProvinceField').hidden = !['shipping','installation'].includes(q.orderMode);
       $('wizardProvinceLabel').textContent = q.orderMode === 'shipping' ? 'Provincia di consegna' : 'Provincia di installazione';
       document.querySelectorAll('[data-order-mode]').forEach(button => {
         button.classList.toggle('active',button.dataset.orderMode === q.orderMode);
         button.setAttribute('aria-pressed',String(button.dataset.orderMode === q.orderMode));
       });
-      const costs = orderCosts(q,selected);
-      $('wizardOrderCosts').innerHTML = (costs.legacy ? '<p class="help">Importi del preventivo archiviato conservati. Cambia la gestione per applicare i nuovi prezzi provvisori.</p>' : '') + '<div><small>Staffaggio</small><strong>' + fmtEuro(costs.bracket) + '</strong></div><div><small>Installazione</small><strong>' + fmtEuro(costs.installation) + '</strong></div><div><small>' + (q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta') + '</small><strong>' + fmtEuro(costs.delivery) + '</strong></div>';
+      updateProvinceHelp();
+      $('wizardOrderCosts').innerHTML = (!currentRates ? '<p class="help">Questa riga conserva le tariffe precedenti. Seleziona lo staffaggio o la gestione ordine per applicare il listino per superficie.</p>' : '') + '<div><small>Staffaggio</small><strong>' + serviceAmount(costs.bracket,costs.bracketPending) + '</strong></div><div><small>Installazione</small><strong>' + serviceAmount(costs.installation,costs.installPending) + '</strong></div><div><small>' + (q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta') + '</small><strong>' + serviceAmount(costs.delivery,costs.travelPending) + '</strong></div>';
       $('wizardCommissionProduct').innerHTML = selected ? '<img src="' + productImageFor(selected.nome) + '" alt="" /><div><strong>Prodotto ' + (state.activeLedQuoteIndex + 1) + ' · ' + safe(selected.nome) + '</strong><small>' + selected.displayWidth + ' × ' + selected.displayHeight + ' cm · ' + ledFaceLabel(selected) + '</small></div>' : '';
       $('wizardCommissionTotal').innerHTML = '<span>Totale prodotto<small>Provvigione inclusa · IVA esclusa</small></span><strong>' + fmtEuro(selected ? (admin ? selected.prezzoClienteTotale : selected.prezzoAgenteTotale) : 0) + '</strong>';
       if(wizardStage === 4) renderWizardReview();
@@ -7325,16 +7434,17 @@
           field('Configurazione',ledFaceLabel(item)) +
           field(item.tipoCalcolo === 'UNITA' ? 'Quantità' : 'Cabinet',item.totalCab) +
           field('Risoluzione',item.pixelBase && item.pixelHeight ? item.pixelBase + ' × ' + item.pixelHeight + ' px' : '—') +
-          field('Staffaggio',(BRACKET_LABELS[q.staffType] || 'Nessuno') + ' · ' + fmtEuro(costs.bracket)) +
+          field('Staffaggio',(BRACKET_LABELS[q.staffType] || 'Nessuno') + ' · ' + serviceAmount(costs.bracket,costs.bracketPending)) +
           field('Gestione ordine',ORDER_LABELS[q.orderMode] || item.installLabel || '—') +
+          (item.mountLabel ? field('Tipo di posa',item.mountLabel) : '') +
           field('Provincia',q.orderMode === 'pickup' ? 'Ritiro presso la sede' : q.province || '—') +
-          field('Installazione',fmtEuro(costs.installation)) +
-          field(q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta',fmtEuro(costs.delivery)) +
+          field('Installazione',serviceAmount(costs.installation,costs.installPending)) +
+          field(q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta',serviceAmount(costs.delivery,costs.travelPending)) +
           field('Provvigione',fmtEuro(Number(q.commission || 0))) +
-          '</dl><div class="wizard-review-price"><span>Totale IVA esclusa' + (q.pricingVersion ? '<br><small>Servizi a prezzi provvisori</small>' : '') + '</span><strong>' + fmtEuro(admin ? item.prezzoClienteTotale : item.prezzoAgenteTotale) + '</strong></div></div></article>';
+          '</dl><div class="wizard-review-price"><span>Totale IVA esclusa' + (costs.warning ? '<br><small>Servizi da definire esclusi</small>' : '') + '</span><strong>' + fmtEuro(admin ? item.prezzoClienteTotale : item.prezzoAgenteTotale) + '</strong></div></div></article>';
       }).join('');
       $('wizardReviewProducts').querySelectorAll('[data-review-edit]').forEach(button => button.addEventListener('click',() => { setActiveLedQuote(Number(button.dataset.reviewEdit)); setWizardStage(1); }));
-      $('wizardReviewTotal').innerHTML = '<span>Totale preventivo<small>' + items.length + ' prodotti · IVA esclusa</small></span><strong>' + fmtEuro(totalLedAmount()) + '</strong>';
+      $('wizardReviewTotal').innerHTML = '<span>' + (items.some(item => item.installPending || item.bracketPending) ? 'Totale parziale · servizi da definire esclusi' : 'Totale preventivo') + '<small>' + items.length + ' prodotti · IVA esclusa</small></span><strong>' + fmtEuro(totalLedAmount()) + '</strong>';
       ['btnLedToGrenke','btnLedToIfis','btnWizardSale'].forEach(id => $(id).disabled = !wizardAllSelected() || !wizardAllManaged());
     }
     async function nextWizardStage(){
@@ -7342,7 +7452,11 @@
       if(wizardStage === 0){ if(await applyWizardFamilies()) setWizardStage(1); return; }
       const q = activeLedQuote();
       if(wizardStage === 1 && !wizardSelected(q)) return wizardError('Inserisci misure valide e seleziona una soluzione prima di continuare.');
-      if(wizardStage === 2 && q.pricingVersion && (!q.orderMode || (q.orderMode !== 'pickup' && !DELIVERY_PROVINCES.some(p => p.name === q.province)))) return wizardError('Scegli la gestione ordine e la provincia di consegna o installazione.');
+      if(wizardStage === 2 && !managedProduct(q)){
+        const costs = orderCosts(q,wizardSelected(q));
+        if(costs.consent && q.serviceConsent !== costs.consent) return wizardError('Conferma l’avviso per proseguire con i servizi da definire.');
+        return wizardError('Completa la gestione ordine, il tipo di posa e la provincia richiesti.');
+      }
       if(wizardStage === 3 && (!Number.isFinite(Number(q.commission)) || Number(q.commission) < 0)) return wizardError('Inserisci una provvigione valida, maggiore o uguale a zero.');
       if(state.activeLedQuoteIndex < state.ledQuotes.length - 1){ setActiveLedQuote(state.activeLedQuoteIndex + 1); renderProductWizard(); wizardError(''); return; }
       if(wizardStage === 1 && !wizardAllSelected()) return wizardError('Completa tutti i prodotti prima di passare alla gestione ordine.');
@@ -7363,22 +7477,39 @@
       if(!ORDER_LABELS[mode]) return;
       const q = activeLedQuote();
       q.pricingVersion = PLANNER_ORDER_PRICING.version;
+      if(q.orderMode !== mode) q.serviceConsent = '';
       q.orderMode = mode;
       q.staffType = q.staffType || 'nessuno';
-      if(mode === 'pickup') q.province = '';
+      if(mode === 'pickup' || !eligibleProvinces(q).some(p => p.name === q.province)) q.province = '';
       loadActiveLedQuoteToForm();
       calcLedwall();
       renderProductWizard();
       refreshSaveAction();
     }
     function setupProductWizard(){
-      $('ledProvince').innerHTML = '<option value="">Seleziona una provincia…</option>' + DELIVERY_PROVINCES.map(p => '<option value="' + safe(p.name) + '">' + safe(p.name) + ' (' + p.code + ')</option>').join('');
+      populateProvinces(activeLedQuote());
       $('wizardProductCount').addEventListener('change',renderWizardFamilies);
       $('btnWizardNext').addEventListener('click',() => { void nextWizardStage(); });
       $('btnWizardBack').addEventListener('click',() => { if(state.activeLedQuoteIndex > 0 && wizardStage < 4){ setActiveLedQuote(state.activeLedQuoteIndex - 1); renderProductWizard(); }else { setActiveLedQuote(0); setWizardStage(wizardStage - 1); } });
+      $('mountType').addEventListener('change',() => {
+        activeLedQuote().mountType = $('mountType').value;
+        activeLedQuote().serviceConsent = '';
+        calcLedwall(); renderProductWizard(); refreshSaveAction();
+      });
+      $('confirmServiceWarning').addEventListener('click',() => {
+        const q = activeLedQuote();
+        q.serviceConsent = orderCosts(q,wizardSelected(q)).consent || '';
+        wizardError(''); renderProductWizard(); refreshSaveAction();
+      });
       $('btnStaffaggio').addEventListener('click',() => { const expanded = $('staffaggioPanel').hidden; $('staffaggioPanel').hidden = !expanded; $('btnStaffaggio').setAttribute('aria-expanded',String(expanded)); });
       $('ledStaffaggio').addEventListener('change',() => {
-        const q = activeLedQuote(); q.staffType = $('ledStaffaggio').value; q.pricingVersion = PLANNER_ORDER_PRICING.version; calcLedwall(); renderProductWizard(); refreshSaveAction();
+        const q = activeLedQuote();
+        q.serviceConsent = '';
+        q.staffType = $('ledStaffaggio').value;
+        q.pricingVersion = PLANNER_ORDER_PRICING.version;
+        if(q.province && !eligibleProvinces(q).some(p => p.name === q.province)) q.province = '';
+        populateProvinces(q);
+        calcLedwall(); renderProductWizard(); refreshSaveAction();
       });
       document.querySelectorAll('[data-order-mode]').forEach(button => button.addEventListener('click',() => setOrderMode(button.dataset.orderMode)));
       $('ledConfiguration').addEventListener('change',() => { $('ledBif').checked = $('ledConfiguration').value === 'bif'; calcLedwall(); animateLedConfiguration(); });

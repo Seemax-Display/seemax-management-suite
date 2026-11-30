@@ -1,21 +1,13 @@
-# Seemax Management Suite — Aggiornamento mobile 2.26.0
+# Seemax Management Suite 2.29.1
 
-Aggiornamento del pacchetto 2.25.0 con interfaccia per smartphone e consultazione delle credenziali riservata all’ADMIN. Frontend e backend ora sono **2.26.0**. Il percorso preventivi della versione 2.25 è incluso. Non servono compilazione o nuove dipendenze.
+Questo archivio comprende il sito completo, il Quotation Planner, Pixel Lab, le risorse offline e il progetto Apps Script. I dati aziendali continuano a risiedere nel Foglio Google e negli allegati già collegati. Lo ZIP contiene il software.
 
-## Installazione su un gestionale esistente
 
-1. Conserva una copia dei file attualmente pubblicati e un backup del Foglio Google.
-2. Nel progetto Apps Script collegato al Foglio, sostituisci **Code.gs** con `apps-script/Code.gs` incluso. Mantieni la configurazione del database e le proprietà del progetto esistente.
-3. **Distribuisci → Gestisci deployment → Modifica → Nuova versione → Esegui deployment.** Aggiorna il deployment esistente per conservare lo stesso URL `/exec`.
-4. Carica su GitHub il contenuto di `seemax-management-suite-v2.26.0`, rispettando i percorsi e sostituendo i file esistenti. Non aggiungere la cartella esterna come sottocartella del sito.
-5. Conserva il tuo URL `/exec` in `assets/js/config.js` se differisce da quello incluso. `version` e `uiVersion` devono essere `2.26.0`; `demoMode` rimane `false` per l’uso reale.
-6. Attendi GitHub Pages e riapri con **Ctrl+F5**. Per la PWA su Android: chiudila e riaprila online per acquisire la nuova cache.
+Le istruzioni per questa versione sono nel file ISTRUZIONI.txt alla radice dello ZIP. La versione dell’interfaccia è 2.29.1 e quella del backend Apps Script è 2.29.0.
 
-**È necessario aggiornare anche Apps Script**, perché la consultazione della password usa una nuova funzione ADMIN. Con il backend 2.24 non basta aggiornare il solo sito.
+## Documentazione storica delle funzionalità
 
-**Non inizializzare nuovamente il Foglio esistente.** Se il backend di partenza è già 2.24, non occorrono migrazioni, nuove colonne o procedure di setup. Clienti, pratiche, preventivi e magazzino restano nel Foglio attuale. Per un backend precedente alla 2.24 esegui prima una volta `upgradeSeemaxV2240()`.
 
-## Interfaccia per smartphone
 
 - Barra superiore con titolo flessibile: menu, titolo, notifiche e profilo rimangono entro la larghezza disponibile.
 - Menu laterale con intestazione e uscita raggiungibili, elenco centrale scorrevole in verticale e sfondo bloccato durante l’apertura.
@@ -122,8 +114,3 @@ La stampa locale rimane disponibile quando si utilizza il Planner offline. Numer
 
 - I preventivi precedenti mantengono le tariffe di posa e trasferta; i nuovi placeholder vengono applicati modificando esplicitamente la gestione del prodotto.
 - I campi del Planner rimangono nei payload e nelle righe JSON esistenti; nessuna nuova colonna per questo aggiornamento.
-- Il file del Quotation Planner e i coefficienti Grenke/IFIS sono mantenuti dalla 2.25. Il backend aggiunge soltanto la consultazione credenziali ADMIN e i conteggi sintetici della classifica.
-- Superati **223 controlli funzionali del Planner**, inclusi montaggio nativo, tre prodotti, calcoli, salvataggio, errore, retry, sovrascrittura, conflitti, archivio e confronto Pixel Lab.
-- Superati **91 controlli aggiuntivi** su schede, filtri, credenziali, permessi, dati pubblici, chiusura/cambio scheda durante una lettura e mancata persistenza delle password visualizzate.
-- Verificati nel browser i layout a larghezze mobili da 320 a 430 px, il comportamento desktop, i pulsanti cliente con altezza ridotta a 420 px, il menu e il riempimento del viewport di Pixel Lab. Dati esclusivamente dimostrativi.
-- Non è stato eseguito un test fisico sul Samsung Galaxy S22+ né un collegamento al database di produzione. Dopo la pubblicazione rimane utile un controllo sul telefono reale, in particolare con la tastiera Android aperta.

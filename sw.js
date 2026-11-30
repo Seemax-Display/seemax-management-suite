@@ -1,4 +1,4 @@
-const CACHE = "seemax-management-v2-29-0-admin";
+const CACHE = "seemax-management-v2-29-0-admin-tariffe-r2";
 const CORE = [
   "./maintenance.html", "./assets/css/maintenance.css", "./assets/js/maintenance.js",
   "./", "./index.html", "./assets/css/app.css", "./assets/js/config.js",
@@ -37,11 +37,29 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  const plannerUrl = new URL("./quotation-planner/index.html", self.registration.scope);
+  if (url.pathname === plannerUrl.pathname) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      let response;
+      try {
+        response = await fetch(event.request, { cache: "no-cache" });
+      } catch (error) {
+        const saved = await cache.match(plannerUrl.href);
+        if (saved) return saved;
+        throw error;
+      }
+      if (!response.ok) return (await cache.match(plannerUrl.href)) || response;
+      try { await cache.put(plannerUrl.href, response.clone()); } catch (_) { /* La risposta di rete resta utilizzabile. */ }
+      return response;
+    })());
+    return;
+  }
   if (event.request.mode === "navigate") {
     /* Ogni documento HTML ha una chiave propria: una navigazione dell'iframe
        Pixel Lab non deve mai sovrascrivere la shell offline del gestionale. */
     const shellUrl = new URL("./index.html", self.registration.scope);
-    const moduleUrl = ["./maintenance.html", "./pixel-lab/index.html", "./quotation-planner/index.html"]
+    const moduleUrl = ["./maintenance.html", "./pixel-lab/index.html"]
       .map((path) => new URL(path, self.registration.scope))
       .find((candidate) => candidate.pathname === url.pathname);
     const cacheKey = (moduleUrl || shellUrl).href;
@@ -49,20 +67,6 @@ self.addEventListener("fetch", (event) => {
       if (response && response.ok) caches.open(CACHE).then((cache) => cache.put(cacheKey, response.clone()));
       return response;
     }).catch(() => caches.match(cacheKey, { ignoreSearch: true })));
-    return;
-  }
-  const plannerUrl = new URL("./quotation-planner/index.html", self.registration.scope);
-  if (url.pathname === plannerUrl.pathname) {
-    /* Il runtime richiede il Planner con ?v=<versione>, mentre il precache usa
-       il percorso canonico. ignoreSearch rende disponibile la copia offline
-       anche al primo avvio dopo la chiusura completa della PWA. */
-    event.respondWith(caches.match(plannerUrl.href, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response && response.ok) caches.open(CACHE).then((cache) => cache.put(plannerUrl.href, response.clone()));
-        return response;
-      });
-    }));
     return;
   }
   const liveCode = /\.(?:js|css)$/.test(url.pathname);
