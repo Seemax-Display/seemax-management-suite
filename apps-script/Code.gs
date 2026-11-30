@@ -10,7 +10,9 @@
  * 5. Copia l'URL /exec in assets/js/config.js soltanto se il deployment è cambiato.
  */
 
-var SEEMAX_VERSION = "seemax-management-suite-2.27.1";
+var SEEMAX_VERSION = "seemax-management-suite-2.29.0";
+// Contesto limitato alla richiesta corrente, azzerato a ogni ingresso HTTP/RPC.
+var RUNTIME_MAINTENANCE_REQUEST_ = null;
 var SEEMAX_PERFORMANCE_OPTIONS_ = {
   diagnostics: true,
   routineUpsertLogs: false,
@@ -853,7 +855,7 @@ function doGet(e) {
     }
     var policy = maintenanceStatus_();
     var result = action === "maintenance_status" ? { ok: true, maintenance: policy } :
-        policy.mode !== "off" ? maintenanceBlocked_(policy) : routeGet_(action, p);
+        !maintenanceRequestAllowed_(policy, p) ? maintenanceBlocked_(policy) : routeGet_(action, p);
     if (result.ok === undefined) result.ok = true;
     return output_(result, callback);
   } catch (error) {
@@ -867,7 +869,7 @@ function doPost(e) {
   var action = String(p.action || "");
   var requestId = String(p.requestId || "").slice(0, 180);
   var result = executeManagementRequest_(action, p, requestId);
-  if (action === "management_set_maintenance" && maintenanceReceiptKey_(p.receipt)) {
+  if ((action === "management_set_maintenance" || action === "maintenance_admin_login") && maintenanceReceiptKey_(p.receipt)) {
     // La ricevuta contiene soltanto esito e modalità. Nessun dato dell'account.
     var receipt = result.ok ? { ok: true, maintenance: result.maintenance } :
       { ok: false, error: result.error };
@@ -890,13 +892,26 @@ function maintenanceBlocked_(status) {
   return { ok: false, error: "Seemax Management Suite è in manutenzione.", maintenance: status };
 }
 
+function maintenanceAdmin_(p) {
+  if (!p || typeof p.agent_username !== "string" || !p.agent_username.trim() ||
+      typeof p.agent_key !== "string" || !p.agent_key.trim()) return false;
+  var actor = findRowObject_("AGENTI", "username", String(p.agent_username).trim());
+  return !!actor && String(actor.chiave_id_agente || "") === String(p.agent_key) &&
+    String(actor.stato || "ATTIVO").toUpperCase() === "ATTIVO" && isAdmin_(actor);
+}
+
+function maintenanceRequestAllowed_(policy, p) {
+  if (policy.mode === "off") return true;
+  if (!p || String(p.maintenance_revision) !== String(policy.revision) || !maintenanceAdmin_(p)) return false;
+  RUNTIME_MAINTENANCE_REQUEST_ = { agent_username: p.agent_username, agent_key: p.agent_key, maintenance_revision: policy.revision };
+  return true;
+}
+
 function setMaintenance_(p) {
   var mode = String(p.mode || "");
   if (["off", "calculator", "closed"].indexOf(mode) < 0) throw new Error("Modalità non valida.");
   return withMutationLock_(function () {
-    var actor = findRowObject_("AGENTI", "username", String(p.agent_username || "").trim());
-    if (!actor || !p.agent_key || String(actor.chiave_id_agente || "") !== String(p.agent_key) ||
-        String(actor.stato || "ATTIVO").toUpperCase() !== "ATTIVO" || !isAdmin_(actor)) {
+    if (!maintenanceAdmin_(p)) {
       throw new Error("Sono necessarie credenziali di un amministratore attivo.");
     }
     var current = maintenanceStatus_();
@@ -909,10 +924,18 @@ function setMaintenance_(p) {
 }
 
 function executeManagementRequest_(action, p, requestId) {
+  RUNTIME_MAINTENANCE_REQUEST_ = null;
   try {
     if (action === "management_set_maintenance") return setMaintenance_(p);
     var policy = maintenanceStatus_();
-    if (policy.mode !== "off") return maintenanceBlocked_(policy);
+    if (action === "maintenance_admin_login") {
+      if (!maintenanceAdmin_(p)) throw new Error("Sono necessarie le credenziali di un amministratore attivo.");
+      if (policy.mode === "off" || String(p.expected_revision) !== String(policy.revision)) {
+        throw new Error("La modalità di manutenzione è cambiata. Verifica lo stato e riprova.");
+      }
+      return { ok: true, maintenance: policy };
+    }
+    if (!maintenanceRequestAllowed_(policy, p)) return maintenanceBlocked_(policy);
   } catch (error) { return { ok: false, error: String(error.message || error) }; }
   /* La chiave non entra nella cache esiti né nel recupero delle mutazioni.
      Questa lettura è disponibile nel ponte/POST, mai nel router GET/JSONP. */
@@ -3975,6 +3998,7 @@ function resetRequestDataCaches_() {
 }
 
 function resetRuntimeCaches_() {
+  RUNTIME_MAINTENANCE_REQUEST_ = null;
   RUNTIME_DB_CACHE_ = null;
   RUNTIME_SHEET_CACHE_ = {};
   RUNTIME_HEADER_CACHE_ = {};
@@ -3999,7 +4023,7 @@ function withMutationLock_(callback, allowMaintenance) {
     /* Le letture eseguite prima del lock, per esempio l'autenticazione, non
        possono diventare lo snapshot usato dalla mutazione. */
     resetRequestDataCaches_();
-    if (!allowMaintenance && maintenanceStatus_().mode !== "off") throw new Error("Seemax Management Suite è in manutenzione.");
+    if (!allowMaintenance && !maintenanceRequestAllowed_(maintenanceStatus_(), RUNTIME_MAINTENANCE_REQUEST_)) throw new Error("Seemax Management Suite è in manutenzione.");
     result = callback();
     if (Object.keys(RUNTIME_INVENTORY_CHANGED_).length) {
       var inventoryProperties = PropertiesService.getScriptProperties();

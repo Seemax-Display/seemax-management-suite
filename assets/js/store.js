@@ -191,12 +191,27 @@
     return clone({ ...db, dashboard: dashboard() });
   }
 
+  const TAB_ADMIN = "SEEMAX_MAINT_ADMIN_" + (window.SEEMAX_APP_CONFIG.demoMode ? "demo" : "live") + "_" +
+    (document.currentScript ? new URL("../../", document.currentScript.src) : new URL("./", location.href)).pathname;
+  function tabAdmin() {
+    try { return JSON.parse(sessionStorage.getItem(TAB_ADMIN) || "null"); } catch (_) { return null; }
+  }
   function getSession() {
+    const temporary = tabAdmin();
+    if (temporary) return temporary;
     try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
     catch (error) { return null; }
   }
 
   function setSession(session) {
+    if (session && Number.isSafeInteger(session.maintenanceRevision)) {
+      sessionStorage.setItem(TAB_ADMIN, JSON.stringify(session));
+      return;
+    }
+    if (tabAdmin()) {
+      sessionStorage.removeItem(TAB_ADMIN);
+      if (!session) return;
+    }
     if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
     else localStorage.removeItem(SESSION_KEY);
   }

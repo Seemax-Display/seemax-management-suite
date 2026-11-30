@@ -4624,7 +4624,10 @@
 
   $("logoutButton").addEventListener("click", () => {
     if (hasActiveUploads() || hasActiveDatabaseOperations()) { toast("Attendi la conferma delle operazioni in corso prima di uscire.", "danger"); uploadState.expanded = true; renderUploadCenter(); renderSaveProgressCenter(); return; }
-    api.logout(); state.data = null; state.practiceLayout = ""; showLogin();
+    const maintenanceSession = Number.isSafeInteger(api.getSession()?.maintenanceRevision);
+    api.logout(); state.data = null; state.practiceLayout = "";
+    if (maintenanceSession) { location.replace("maintenance.html"); return; }
+    showLogin();
   });
   $("quickAddButton").addEventListener("click", () => openPracticeTypeChooser());
   function setSidebarOpen(open, restoreFocus = false) {

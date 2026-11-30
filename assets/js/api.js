@@ -18,6 +18,7 @@
   const MANAGEMENT_BRIDGE_READY_TIMEOUT_MS = 8000;
   const MANAGEMENT_BRIDGE_RETRY_DELAY_MS = 60000;
   let session = demo.getSession();
+  let verifiedRevision = null;
   let online = !!config.demoMode;
   let lastConnectionSuccessAt = config.demoMode ? Date.now() : 0;
   let lastConnectionFailureAt = 0;
@@ -392,7 +393,8 @@
   }
 
   function authParams() {
-    return session ? { agent_username: session.username, agent_key: session.key } : {};
+    return session ? { agent_username: session.username, agent_key: session.key,
+      ...(verifiedRevision !== null ? { maintenance_revision: verifiedRevision } : {}) } : {};
   }
 
   function bootstrapCacheKey() {
@@ -481,13 +483,14 @@
   }
 
   function logout() {
+    verifiedRevision = null;
     session = null;
     demo.setSession(null);
   }
 
   async function ping() {
     if (config.demoMode) return { ok: true, mode: "demo" };
-    const response = await retryRead((attempt) => jsonp("ping", {}, attempt ? 60000 : 30000), 2);
+    const response = await retryRead((attempt) => jsonp("ping", verifiedRevision !== null ? authParams() : {}, attempt ? 60000 : 30000), 2);
     serverVersion = String(response.version || serverVersion || "");
     if (response.ok) markConnectionSuccess();
     return response;
@@ -1244,7 +1247,7 @@ async function getAdminContent() {
       markConnectionSuccess();
       return response;
     } catch (bridgeError) {
-      return retryRead((attempt) => jsonp("nextquote", { quote_scope: quoteScope }, attempt ? 50000 : 30000), 2);
+      return retryRead((attempt) => jsonp("nextquote", { ...(verifiedRevision !== null ? authParams() : {}), quote_scope: quoteScope }, attempt ? 50000 : 30000), 2);
     }
   }
 
@@ -1417,11 +1420,34 @@ async function getAdminContent() {
       if (!actor || String(actor.role).toUpperCase() !== "ADMIN") throw new Error("Sono necessarie credenziali amministrative.");
       return window.SeemaxMaintenance.saveDemo(mode, revision);
     }
-    if (!isConfigured() || navigator.onLine === false) throw new Error("Ricollegati alla rete per cambiare la manutenzione.");
+    return maintenancePost("management_set_maintenance", { ...credentials, mode, expected_revision: String(revision) });
+  }
+
+  async function openMaintenanceSession(username, key, expectedRevision) {
+    const credentials = { agent_username: username, agent_key: key };
+    let status;
+    let name = username;
+    if (config.demoMode) {
+      const user = demo.login(username,key);
+      if (user.role !== "ADMIN") throw new Error("Sono necessarie le credenziali di un amministratore attivo.");
+      name = user.displayName;
+      status = await window.SeemaxMaintenance.refresh();
+    } else {
+      status = await maintenancePost("maintenance_admin_login", { ...credentials, expected_revision: String(expectedRevision) });
+    }
+    if (status.mode === "off" || status.revision !== expectedRevision) throw new Error("La modalità di manutenzione è cambiata. Verifica lo stato e riprova.");
+    const next = { username, key, role: "ADMIN", ruolo: "ADMIN", displayName: name, maintenanceRevision: status.revision };
+    demo.setSession(next);
+    session = next;
+    verifiedRevision = status.revision;
+    return status;
+  }
+
+  async function maintenancePost(action, values) {
+    if (!isConfigured() || navigator.onLine === false) throw new Error("Collegati alla rete per accedere alle funzioni di manutenzione.");
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     const receipt = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
-    const body = new URLSearchParams({ ...authParams(), ...credentials, action: "management_set_maintenance",
-      mode, expected_revision: String(revision), receipt });
+    const body = new URLSearchParams({ ...authParams(), ...values, action, receipt });
     // Il POST parte una sola volta. La lettura della ricevuta funziona anche
     // quando il browser non può leggere la risposta al POST tra domini.
     const controller = new AbortController();
@@ -1439,15 +1465,16 @@ async function getAdminContent() {
         }
         if (reply?.result) {
           if (reply.result.ok === false) throw new Error(reply.result.error || "Cambio modalità rifiutato.");
-          if (reply.result.ok === true && reply.result.maintenance?.mode === mode &&
+          if (reply.result.ok === true && ["off","calculator","closed"].includes(reply.result.maintenance?.mode) &&
+              (action !== "management_set_maintenance" || reply.result.maintenance.mode === values.mode) &&
               Number.isSafeInteger(reply.result.maintenance.revision)) return reply.result.maintenance;
           throw new Error("Conferma non valida. Verifica lo stato del gestionale.");
         }
         await wait(2000);
       }
-      throw new Error("Conferma non ricevuta. Verifica la modalità attiva prima di riprovare.");
+      throw new Error("Apps Script non ha confermato la richiesta. Verifica il collegamento e riprova.");
     } finally { controller.abort(); }
   }
 
-  window.SeemaxApi = { setMaintenance, inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, getUserCredential, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
+  window.SeemaxApi = { openMaintenanceSession, hasMaintenanceAccess: revision => verifiedRevision !== null && verifiedRevision === revision, setMaintenance, inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, getUserCredential, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
 })();

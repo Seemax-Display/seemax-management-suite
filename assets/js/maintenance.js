@@ -76,9 +76,17 @@
   }
   function toMaintenance() {
     try { window.SEEMAX_PLANNER_RUNTIME?.persistActiveSession?.(); } catch (_) { /* Bozza locale facoltativa. */ }
-    location.replace(new URL("maintenance.html", root).href);
+    const directPlanner = !window.SeemaxApi && /\/quotation-planner\/(?:index\.html)?$/.test(location.pathname);
+    location.replace(new URL(directPlanner ? "index.html#planner" : "maintenance.html", root).href);
   }
   let curtain = null;
+  function adminWorking(){
+    return !!current && !!window.SeemaxApi?.hasMaintenanceAccess?.(current.revision);
+  }
+  function updateAdminBanner() {
+    const banner = document.getElementById("maintenanceAdminBanner");
+    if (banner) banner.hidden = !(adminWorking() && current.mode !== "off");
+  }
   function coverWorkspace() {
     if (curtain) return;
     curtain = document.createElement("dialog");
@@ -96,7 +104,11 @@
   }
   window.addEventListener("message", event => {
     if (!curtain || event.origin !== location.origin || event.source !== curtain.firstChild.contentWindow ||
-        event.data !== "seemax-maintenance-finished") return;
+        !["seemax-maintenance-finished", "seemax-maintenance-admin"].includes(event.data)) return;
+    if (event.data === "seemax-maintenance-admin") {
+      location.replace(new URL("index.html", root).href);
+      return;
+    }
     const verify = current?.mode === "off" ? Promise.resolve(current) : refresh();
     void verify.then(value => {
       if (value.mode !== "off" || !curtain) return;
@@ -113,14 +125,34 @@
   });
   async function enter(onReady, onUnknown) {
     let waiting = true, started = false;
+    const api = window.SeemaxApi;
+    const saved = api?.getSession?.();
+    if (Number.isSafeInteger(saved?.maintenanceRevision)) {
+      try {
+        await api.openMaintenanceSession(saved.username, saved.key, saved.maintenanceRevision);
+      } catch (_) {
+        api.logout();
+        toMaintenance();
+        return false;
+      }
+    }
     monitor(value => {
+      updateAdminBanner();
+      if (adminWorking()) return;
+      if (Number.isSafeInteger(api?.getSession?.()?.maintenanceRevision)) {
+        api.logout();
+        if (value.mode === "off") location.replace(new URL("index.html", root).href);
+        else toMaintenance();
+        return;
+      }
       if (value.mode !== "off") { if (started) coverWorkspace(); else toMaintenance(); }
       else if (!waiting && !started) location.reload();
     });
-    if (current && current.mode !== "off") { toMaintenance(); return false; }
+    if (current && current.mode !== "off" && !adminWorking()) { toMaintenance(); return false; }
     try { await refresh(); } catch (error) { if (!current) onUnknown(error); }
     waiting = false;
-    if (!current || current.mode !== "off") return false;
+    if (!current || (current.mode !== "off" && !adminWorking())) return false;
+    updateAdminBanner();
     started = true;
     onReady();
     return true;
@@ -144,20 +176,29 @@
     const options = modes.map(mode => '<option value="' + mode + '"' + (current?.mode === mode ? ' selected' : '') + '>' + labels[mode] + '</option>').join("");
     return `<form id="${recovery ? "maintenanceRecovery" : "maintenanceSettings"}" class="panel maintenance-form" data-revision="${current?.revision ?? ''}">
       <h2>${recovery ? "Gestisci la manutenzione" : "Manutenzione"}</h2>
-      <p>La scelta si applica a tutti gli agenti. Con il calcolatore disponibile si possono preparare preventivi ed esportarli in PDF sul dispositivo.</p>
+      <p>${recovery ? "Accedi per lavorare e testare le modifiche durante la manutenzione. Gli agenti continuano a vedere l’avviso." : "La scelta si applica a tutti gli agenti. Con il calcolatore disponibile si possono preparare preventivi ed esportarli in PDF sul dispositivo."}</p>
       ${recovery ? '<label>Nome utente amministratore<input name="username" autocomplete="username" required></label><label>Chiave ID<input name="key" type="password" autocomplete="current-password" required></label>' : ""}
+      ${recovery ? '<button class="btn primary" type="submit" value="enter">Accedi al gestionale</button>' : ""}
       <label>Modalità<select name="mode" required>${options}</select></label>
       <button class="btn primary" type="submit">Applica modalità</button><span role="status" aria-live="polite"></span></form>`;
   }
-  async function submit(form) {
+  async function submit(form, enterAdmin = false) {
     const output = form.querySelector('[role="status"]');
-    const button = form.querySelector('[type="submit"]');
-    if (button.disabled) return;
-    button.disabled = true;
-    output.textContent = "Salvataggio in corso…";
+    const buttons = Array.from(form.querySelectorAll('[type="submit"]'));
+    if (buttons.some(button => button.disabled)) return;
+    buttons.forEach(button => { button.disabled = true; });
+    output.textContent = enterAdmin ? "Verifica delle credenziali…" : "Salvataggio in corso…";
     try {
       if (!current || !form.dataset.revision) throw new Error("Attendi la verifica dello stato e riprova.");
       const credentials = form.elements.username ? { agent_username: form.elements.username.value.trim(), agent_key: form.elements.key.value } : undefined;
+      if (enterAdmin) {
+        await window.SeemaxApi.openMaintenanceSession(credentials.agent_username, credentials.agent_key, Number(form.dataset.revision));
+        form.elements.key.value = "";
+        if (window.parent !== window && new URLSearchParams(location.search).get("panel") === "1") {
+          window.parent.postMessage("seemax-maintenance-admin", location.origin);
+        } else location.replace(new URL("index.html", root).href);
+        return;
+      }
       const next = await window.SeemaxApi.setMaintenance(form.elements.mode.value, form.dataset.revision, credentials);
       if (form.elements.key) form.elements.key.value = "";
       accept(next);
@@ -172,7 +213,7 @@
           form.elements.mode.value = current.mode;
         }
       } catch (_) { /* Il messaggio di errore resta disponibile. */ }
-    } finally { button.disabled = false; }
+    } finally { buttons.forEach(button => { button.disabled = false; }); }
   }
 
   function initPage() {
@@ -243,7 +284,7 @@
     });
     $("leaveCalculator").onclick = () => { if (current?.mode === "off") returnToSuite(); else closePlanner(); };
     $("checkAgain").onclick = check;
-    settings.addEventListener("submit", event => { event.preventDefault(); void submit(event.target); });
+    settings.addEventListener("submit", event => { event.preventDefault(); void submit(event.target, event.submitter?.value === "enter"); });
     monitor(render);
     if (current && current.mode !== "off") render(current);
     void check();
@@ -254,8 +295,13 @@
     return { mode, revision: existing.revision + Number(mode !== existing.mode) };
   }
   function noticeBlockedResponse(response) {
-    if (response?.ok === false && valid(response.maintenance) && response.maintenance.mode !== "off") accept(response.maintenance);
+    if (response?.ok !== false || !valid(response.maintenance) || response.maintenance.mode === "off") return;
+    if (adminWorking()) {
+      window.SeemaxApi.logout();
+      toMaintenance();
+    }
+    accept(response.maintenance);
   }
-  window.SeemaxMaintenance = { noticeBlockedResponse, blocking: () => !!curtain || (!!current && current.mode !== "off"), enterSuite, enterStandalone, initPage, settingsMarkup, submit, saveDemo };
+  window.SeemaxMaintenance = { refresh, noticeBlockedResponse, blocking: () => !!curtain || (!!current && current.mode !== "off" && !adminWorking()), enterSuite, enterStandalone, initPage, settingsMarkup, submit, saveDemo };
   if (document.getElementById("maintenanceCard")) initPage();
 })();

@@ -31,3 +31,5 @@
 @keyframes seemax-spin {to{transform:rotateY(360deg)}}
 @keyframes seemax-cross {from{opacity:0;transform:scale(.6)}}
 @media(prefers-reduced-motion:reduce){.meridians,.maintenance-symbol b{animation:none}}
+
+#maintenanceAdminBanner:not([hidden]) {margin:0 0 1rem;padding:.7rem 1rem;border:1px solid #e6c78c;border-radius:.75rem;background:#fff5df;color:#61420d;font-weight:650}
