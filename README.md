@@ -1,106 +1,129 @@
-# Seemax Management Suite — 2.24.0
+# Seemax Management Suite — Aggiornamento mobile 2.26.0
 
-Aggiornamento completo del pacchetto operativo 2.23.0. Frontend, protocollo Apps Script e cache sono allineati alla versione 2.24.0. Nessuna compilazione necessaria.
+Aggiornamento del pacchetto 2.25.0 con interfaccia per smartphone e consultazione delle credenziali riservata all’ADMIN. Frontend e backend ora sono **2.26.0**. Il percorso preventivi della versione 2.25 è incluso. Non servono compilazione o nuove dipendenze.
 
-## Pubblicazione su database esistente
+## Installazione su un gestionale esistente
 
-1. Apri il progetto Apps Script collegato al tuo Foglio e sostituisci `Code.gs` con `apps-script/Code.gs` incluso nello ZIP.
-2. Salva ed esegui una volta `upgradeSeemaxV2240()`. Aggiorna la versione di configurazione, riallinea i contatori preventivi e inizializza la revisione del magazzino. Conserva pratiche, clienti, giacenze, documenti, trofei e personalizzazioni.
-3. Apri **Distribuisci → Gestisci deployment → Modifica → Nuova versione → Distribuisci**, mantenendo il deployment esistente, il relativo URL `/exec` e le impostazioni della Web App già utilizzate dal gestionale.
-4. Estrai lo ZIP e carica su GitHub il contenuto della cartella, rispettando percorsi e nomi. Mantieni il tuo URL Apps Script in `assets/js/config.js` se differisce da quello incluso.
-5. Attendi la pubblicazione di GitHub Pages e riapri il gestionale online con Ctrl+F5. Per l'app installata, chiudi e riapri online una volta affinché venga acquisita la nuova cache. La disponibilità offline richiede prima questa acquisizione online.
+1. Conserva una copia dei file attualmente pubblicati e un backup del Foglio Google.
+2. Nel progetto Apps Script collegato al Foglio, sostituisci **Code.gs** con `apps-script/Code.gs` incluso. Mantieni la configurazione del database e le proprietà del progetto esistente.
+3. **Distribuisci → Gestisci deployment → Modifica → Nuova versione → Esegui deployment.** Aggiorna il deployment esistente per conservare lo stesso URL `/exec`.
+4. Carica su GitHub il contenuto di `seemax-management-suite-v2.26.0`, rispettando i percorsi e sostituendo i file esistenti. Non aggiungere la cartella esterna come sottocartella del sito.
+5. Conserva il tuo URL `/exec` in `assets/js/config.js` se differisce da quello incluso. `version` e `uiVersion` devono essere `2.26.0`; `demoMode` rimane `false` per l’uso reale.
+6. Attendi GitHub Pages e riapri con **Ctrl+F5**. Per la PWA su Android: chiudila e riaprila online per acquisire la nuova cache.
 
-Questo rilascio richiede anche il nuovo backend: aggiornare soltanto GitHub lascia un protocollo incompatibile. Le precedenti istruzioni che indicavano di non modificare Apps Script riguardavano esclusivamente la versione 2.23.0.
+**È necessario aggiornare anche Apps Script**, perché la consultazione della password usa una nuova funzione ADMIN. Con il backend 2.24 non basta aggiornare il solo sito.
 
-## Pratiche, commessa e credenziali
+**Non inizializzare nuovamente il Foglio esistente.** Se il backend di partenza è già 2.24, non occorrono migrazioni, nuove colonne o procedure di setup. Clienti, pratiche, preventivi e magazzino restano nel Foglio attuale. Per un backend precedente alla 2.24 esegui prima una volta `upgradeSeemaxV2240()`.
 
-- La commessa locale riporta il tipo di gestione del display: collegamento locale, Wi-Fi, Smartphone o Cloud.
-- Per Cloud stampa nome utente e password effettivi, conservando spazi e caratteri speciali. La tabella dei materiali mantiene le righe per la compilazione a penna.
-- La password Cloud è leggibile nel modulo operativo e nella consultazione della pratica completata.
-- Pratiche e documenti sono restituiti agli agenti nel rispettivo perimetro di proprietà; l'ADMIN mantiene la vista completa. Lo stesso filtro vale per le copie locali del bootstrap.
-- La commessa resta locale e disponibile all'ADMIN per le sole pratiche accettate.
+## Interfaccia per smartphone
 
-## Magazzino aggiornato automaticamente
+- Barra superiore con titolo flessibile: menu, titolo, notifiche e profilo rimangono entro la larghezza disponibile.
+- Menu laterale con intestazione e uscita raggiungibili, elenco centrale scorrevole in verticale e sfondo bloccato durante l’apertura.
+- I sei filtri delle pratiche si dispongono su più righe. Anche le sezioni del cliente e delle impostazioni sono visibili senza trascinare una riga orizzontale.
+- Pratiche e pratiche recenti diventano schede verticali con ID, cliente, tipologia, stato, finanziaria, valore, agente quando previsto e pulsanti nella stessa scheda. Colori, avvisi di giacenza e archivio concluso rimangono presenti.
+- Agenti e accessi adotta schede verticali con username, prefisso quando disponibile, contatti, ruolo, stato e comando **Scheda / Modifica**. Su desktop ampio resta la tabella.
+- Le finestre cliente/pratica occupano l’area disponibile, con intestazione separata e contenuto scorrevole fino ai pulsanti. L’altezza segue le variazioni del viewport del browser.
+- Pixel Lab occupa l’intero viewport; su telefono configuratori, anteprime e controlli si leggono in verticale. I comandi di quantità e la tabella tecnica rientrano nello spazio disponibile.
+- Le classifiche mostrano card compatte con posizione, avatar, nome, username, ruolo, fatturato, pratiche totali/completate, ultima pratica e trofei sbloccati. **Apri profilo** mantiene la bacheca dettagliata.
+- Anche nomi lunghi di clienti, agenti, prodotti e documenti possono andare a capo.
 
-- All'accettazione il backend rilegge e valida le quantità correnti dentro il lock condiviso, esegue lo scarico e conferma le scritture prima di rilasciare il lock.
-- La risposta contiene le nuove quantità: il browser aggiorna catalogo, configuratore pratica e disponibilità del Planner senza refresh della pagina.
-- Da Accettata a Completata conserva lo scarico già applicato. Il ritorno a uno stato che libera il magazzino ripristina le quantità effettivamente impegnate.
-- Richieste duplicate, versioni non aggiornate e risposte fuori ordine vengono gestite senza applicare due volte lo stesso scarico nei casi verificati.
-- Se due utenti richiedono l'ultima unità, la seconda pratica conserva l'avviso di magazzino in attesa; non vengono registrate quantità negative.
-- Le altre sessioni visibili eseguono controlli periodici con intervallo di 15 secondi nelle sezioni Catalogo, Pratiche e Planner. Le schede dello stesso browser ricevono anche un aggiornamento locale tramite BroadcastChannel.
-- Il controllo prosegue durante upload e salvataggi. Se il lock è occupato, la lettura viene rinviata senza leggere un movimento a metà.
-- Il cursore avanza solo dopo uno snapshot completo. Le risposte parziali di operazioni concorrenti vengono applicate per prodotto e versione.
-- Una rilettura completa periodica, indicativamente ogni minuto nelle sezioni interessate, intercetta anche modifiche manuali al Foglio che non aggiornano la revisione applicativa.
+Le schede delle tabelle si attivano anche su tablet e finestre strette fino a 1100 px; su schermi ampi resta l’impaginazione a tabella. Le altre correzioni mobili sono delimitate dai rispettivi breakpoint e non cambiano i calcoli commerciali.
 
-L'aggiornamento locale segue la risposta del server; tra dispositivi diversi la visibilità dipende dal controllo periodico e dalla rete. Non è un sistema push istantaneo. La verifica definitiva delle quantità avviene sul server al salvataggio.
+## Password attuale nella scheda agente
 
-## P3.91 e disponibilità dei due formati
+Percorso: **Agenti → Scheda / Modifica → Mostra password**. “Password” corrisponde alla **Chiave ID** usata per l’accesso attuale.
 
-Pratiche e Planner utilizzano la stessa logica geometrica per combinare cabinet 50×100 e 50×50 cm, con rotazione dei rettangolari quando necessaria.
+Il comando è riservato a un ADMIN attivo. Il server rilegge dal Foglio ruolo, stato e chiave dell’amministratore e restituisce soltanto la credenziale dell’agente selezionato. La consultazione viene registrata nel log senza riportare la password.
 
-- Se i rettangolari non bastano, vengono impiegati i quadrati disponibili; se i quadrati non bastano, viene verificata una composizione alternativa con rettangolari.
-- Il calcolo considera le due facce e, nella pratica, l'insieme dei Ledwall richiesti: uno stesso cabinet non viene assegnato a due prodotti.
-- La pratica registra e scarica i formati effettivamente utilizzati. Una composizione già impegnata resta invariata nei successivi passaggi di stato.
-- Una superficie equivalente non è sufficiente se i cabinet non possono coprire realmente il rettangolo.
-- L'aggiornamento delle giacenze modifica disponibilità, conteggi e schema del Planner conservando campi cliente e prezzi manuali. Il ricalcolo commerciale esplicito utilizza la composizione disponibile in quel momento.
+La password non viene aggiunta a elenchi, classifiche, bootstrap o cache locali. È richiesta tramite il ponte nativo solo al clic e cancellata dal campo con **Nascondi password**, alla chiusura della scheda o quando si lascia la pagina. Le risposte arrivate dopo la chiusura o il cambio di scheda vengono ignorate.
 
-Esempi verificati: 100×200 cm con 8 quadrati; 200×50 cm con 2 rettangolari ruotati; 150×150 cm con 4 rettangolari e 1 quadrato. Un bifacciale 150×150 cm richiede almeno un quadrato per faccia: 9 soli rettangolari non bastano.
+Il campo password attuale è separato dalla modifica: visualizzarla non la riscrive nel Foglio. Per cambiarla resta il campo **Nuova password / Chiave ID**; lasciarlo vuoto mantiene la credenziale esistente. La consultazione richiede il backend aggiornato e una connessione online.
 
-## Planner: nuova apertura e archivio
+## Apertura del Planner
 
-- Una nuova apertura o un ricaricamento completo del gestionale avvia un preventivo pulito e chiede al database il prossimo numero.
-- Il backend confronta il contatore con il massimo effettivamente presente nell'archivio della relativa numerazione ADMIN/AGENTE, anche dopo variazioni manuali nel Foglio.
-- Prima di salvare verifica nuovamente la numerazione. Nel percorso integrato una collisione fra nuovi preventivi può essere risolta automaticamente aggiornando anche contenuto criptato e numero archiviato.
-- L'ADMIN conserva la modifica manuale del numero.
-- **Carica preventivo** mantiene numero e identità del documento, consentendo la sovrascrittura autorizzata con controllo della versione precedente.
-- Cambiare sezione o mandare la pagina in background conserva il lavoro nella memoria della pagina corrente. Il ritorno della rete non ricrea il Planner già aperto.
-- Le bozze salvate esplicitamente restano disponibili. Viene eliminato il ripristino automatico su disco che faceva ricomparire vecchi preventivi dopo la chiusura del sistema.
-- Un salvataggio terminato in background non sostituisce l'identità di un altro preventivo caricato nel frattempo.
+La schermata iniziale mostra **“Seleziona un opzione per continuare.”** e quattro scelte:
 
-## Riconnessione e interfaccia
+- **NUOVO PREVENTIVO:** aggiorna catalogo e impostazioni, richiede al database il prossimo numero disponibile e poi ripulisce il calcolatore. Il server considera il massimo effettivo dell’archivio. Se le letture falliscono, il lavoro corrente viene conservato.
+- **CONTINUA A MODIFICARE:** riprende il preventivo nella sessione corrente, con cliente, prodotti, configurazioni e identità del documento. È disabilitato se non c’è lavoro da riprendere.
+- **CALCOLO RAPIDO NOLEGGIO:** apre Grenke per una simulazione libera.
+- **CALCOLO RAPIDO LEASING:** apre IFIS per una simulazione libera.
 
-La riconnessione è automatica al ritorno dal background, al ripristino della rete e al recupero della pagina dalla memoria del browser. Il banner mostra lo stato senza pulsante “Riconnetti ora”. In caso di errore temporaneo sono previsti nuovi tentativi automatici.
+I calcoli rapidi mantengono separati importi e condizioni finanziarie dal preventivo in lavorazione. Il ritorno alle opzioni ripristina il lavoro precedente.
 
-Gli aggiornamenti conservano modulo aperto e dati non salvati. Il rendering delle liste viene differito quando c'è un modulo attivo; il Planner già montato rimane disponibile.
+Il pulsante **Opzioni Planner** riapre questa schermata. L’archivio rimane disponibile nella barra del Planner. Sono rimossi i tre tag di stato richiesti e la precedente modalità rapida del configuratore prodotti.
 
-La classifica mostra **Fatturato complessivo**: somma delle pratiche Completate dell'utente in tutti i periodi. Pratiche in lavorazione o bocciate non generano fatturato. I singoli trofei e l'agente del mese mantengono le proprie regole.
+Il lavoro corrente viene conservato passando tra le sezioni della suite. Non viene introdotto un ripristino automatico dei vecchi preventivi dopo la chiusura completa dell’app: per conservare un documento occorre salvarlo nell’archivio.
 
-## Pixel Lab
+## Percorso prodotti
 
-- Accesso esclusivamente dal Catalogo Ledwall / Altri LED; rimosso dal Quotation Planner.
-- Animazione completa a ogni apertura, mantenendo laboratorio e immagini nella stessa sessione.
-- Rimosso il pulsante interno “PARAGONA”; restano le schede di confronto risoluzione e schede tecniche.
-- Conservati sette modelli, immagini locali, calcoli pixel, schede, consumi e download PNG.
-- Rispettata la preferenza del dispositivo per la riduzione delle animazioni.
+1. **Prodotti:** scelta da uno a tre prodotti e della tipologia di ciascuno: Ledwall, Croci e LED Extra, Schermi LCD.
+2. **Misure:** base e altezza in centimetri, configurazione Monofacciale/Bifacciale dall’elenco a discesa, oppure quantità per prodotti a formato fisso. I vincoli modulari esistenti restano applicati. Compaiono le card delle soluzioni.
+3. **Gestione:** staffaggio e scelta tra Spedizione, Installazione e Ritiro cliente per ogni prodotto.
+4. **Provvigione:** importo in euro per ciascun prodotto; zero è consentito.
+5. **Riepilogo prodotti:** card con immagine, misure, configurazione, servizi, provincia e importi. Le tre azioni finali sono CALCOLA NOLEGGIO, CALCOLA LEASING e PROCEDI CON LA VENDITA.
 
-## Prestazioni
+Le tab permettono di passare tra i prodotti nella fase corrente. Il percorso controlla la completezza prima di avanzare. La scelta del modello e i prezzi cliente personalizzati dall’ADMIN vengono mantenuti quando si modificano servizi e provvigione.
 
-- Upload e registrazione documento riuniti in un'unica invocazione ordinaria del backend. Il retry riusa il risultato di upload disponibile e il token del documento.
-- Creazione file su Drive fuori dal lock globale delle scritture al Foglio.
-- Movimenti di una pratica scritti in un solo blocco anziché aggiunti uno per volta.
-- Risposte di magazzino limitate a quantità, stato e versione: nessun bootstrap completo dopo ogni movimento.
-- Verifiche periodiche basate sulla revisione: se non è cambiata, viene evitata la lettura dei prodotti.
-- Bootstrap e letture di magazzino concorrenti accorpati; dati identici non provocano nuovi eventi di rendering.
-- Una lettura completa appena ricevuta viene riutilizzata per gli accessi ravvicinati alle sezioni.
-- Gli aggiornamenti dei soli prodotti non ricalcolano dashboard e classifica.
-- Download dei documenti mantenuti direttamente su Drive, senza passare attraverso Apps Script.
+Sono incluse animazioni di costruzione e accensione del display, rotazione per il bifacciale, ingresso delle card e reazione al passaggio del mouse. Le animazioni rispettano la preferenza del dispositivo per il movimento ridotto.
 
-Rimangono avvio e quote di Apps Script, tempi di Sheets/Drive e velocità della connessione. Non sono stati misurati tempi reali sul database operativo e non viene promesso un tempo fisso in secondi.
+## Prezzi provvisori
 
-## Verifiche
+I seguenti importi sono **placeholder richiesti per l’aggiornamento**, tutti IVA esclusa, e non costituiscono il listino definitivo.
 
-- 179 controlli di regressione: regole assistenza GRENKE/IFIS, archivio, offline, agenda e protezione dei moduli.
-- 41 controlli backend e commessa con servizi Google simulati: accettazione, completamento, storno, retry, ultimo cabinet condiviso, P3.91, numerazione, fatturato e upload.
-- 20 controlli Planner in DOM simulato: nuova sessione, passaggio fra sezioni, archivio, sovrascrittura, collisioni e giacenze.
-- 15 controlli API: risposte fuori ordine, cursore, upload unico, bootstrap concorrenti e visibilità dei dati.
-- 11 controlli dei moduli aperti: dati non salvati conservati, giacenze ricalcolate, password leggibile e classifica cumulativa.
-- 3.313 configurazioni geometriche P3.91: copertura senza sovrapposizioni e confronto con ricerca indipendente.
-- Pixel Lab in DOM simulato con rasterizzazione Canvas, riapertura animazione, conservazione immagini e controlli dei messaggi.
-- Service Worker: precache, Planner offline, risorse versionate e separazione fra shell e laboratorio.
-- Sintassi JavaScript/Apps Script, riferimenti locali e integrità dello ZIP.
+| Staffaggio | Prezzo provvisorio per prodotto |
+| --- | ---: |
+| Per parete | € 200 |
+| Per bandiera | € 350 |
+| Per totem | € 450 |
+| Su palo | € 300 |
+| Nessuno | € 0 |
 
-Il collaudo sul Foglio privato e su browser/dispositivi reali non è stato eseguito da questo ambiente. Dopo il deployment verifica sul tuo account almeno l'accettazione di una pratica, il completamento senza secondo scarico, l'aggiornamento da una seconda sessione, il rientro dal background e l'acquisizione offline della cache.
+| Gestione ordine | Calcolo provvisorio |
+| --- | --- |
+| Spedizione | € 45 + € 0,18 × distanza convenzionale della provincia da Catania |
+| Installazione | € 300 + € 75 × superficie del prodotto in m², più € 1 × distanza convenzionale |
+| Ritiro cliente | Nessun costo di spedizione, installazione o trasferta |
 
-## Contenuto essenziale
+La scelta di uno staffaggio mantiene il suo prezzo anche con ritiro cliente. Per Spedizione e Installazione è obbligatorio selezionare la provincia.
 
-Solo file di esecuzione, backend, README e licenze necessarie. Nessun test, dipendenza npm, archivio annidato o duplicato di sviluppo. Il pacchetto rimane sotto il limite di 100 file per il caricamento su GitHub.
+Le province sono quelle dell’anagrafica italiana già inclusa nel gestionale. Le distanze sono parametri indicativi per il listino provvisorio, non percorsi stradali o preventivi di un corriere. La tariffa cresce con la distanza.
+
+I parametri sono concentrati in `PLANNER_ORDER_PRICING`, nel file `quotation-planner/index.html`. Anche il documento stampabile segnala i prezzi provvisori dei servizi.
+
+Staffaggio, installazione, spedizione/trasferta e provvigione sono sommati una sola volta. Il calcolo dell’assistenza finanziaria continua a considerare il valore dei prodotti, escludendo questi servizi e la provvigione.
+
+## Confronto Pixel Lab
+
+L’icona **COMPARA** sulle card Ledwall apre la selezione di due soluzioni. Non è possibile selezionarne più di due. Pixel Lab riceve i modelli e le dimensioni, i pixel e i conteggi cabinet effettivi del Planner, comprese le composizioni miste P3.91.
+
+Il render del laboratorio rappresenta una faccia; per un bifacciale il conteggio cabinet importato è indicato come complessivo. Le dimensioni importate sono mantenute nel confronto. Cambiare modello nel laboratorio avvia una simulazione libera.
+
+Il confronto non cambia la soluzione scelta nel preventivo. L’accesso già presente dal Catalogo continua a funzionare.
+
+## Riepilogo e salvataggio
+
+Nel riepilogo stampa sono rimossi i pulsanti Modifica dati, Modifica prodotti, Operazione commerciale e Stampa / Salva PDF.
+
+**SALVA PREVENTIVO** mostra l’animazione del floppy dal computer al mondo e una finestra di caricamento bloccante. Il dialogo nativo blocca l’interazione con il Planner e la navigazione della suite; Escape non lo chiude. Il browser può richiedere conferma se si tenta di chiudere o ricaricare durante il salvataggio.
+
+Solo dopo la conferma del database compaiono:
+
+- **Inserisci Pratica**
+- **Stampa / Genera PDF**
+- **Modifica ancora**
+
+Il pulsante diventa **ALTRE OPZIONI** e riapre queste azioni senza risalvare. Una modifica ai dati del documento lo trasforma in **SOVRASCRIVI PREVENTIVO**. La sovrascrittura conserva l’identità del documento e usa il controllo di versione esistente, evitando di sovrascrivere modifiche più recenti di altri utenti.
+
+Un errore di rete o un conflitto non mostra il menu di successo e non elimina il lavoro. I clic ripetuti durante il salvataggio non inviano ulteriori comandi.
+
+La stampa locale rimane disponibile quando si utilizza il Planner offline. Numerazione ufficiale, archivio online e invio pratiche richiedono la connessione.
+
+## Compatibilità e controlli
+
+- I preventivi precedenti mantengono le tariffe di posa e trasferta; i nuovi placeholder vengono applicati modificando esplicitamente la gestione del prodotto.
+- I campi del Planner rimangono nei payload e nelle righe JSON esistenti; nessuna nuova colonna per questo aggiornamento.
+- Il file del Quotation Planner e i coefficienti Grenke/IFIS sono mantenuti dalla 2.25. Il backend aggiunge soltanto la consultazione credenziali ADMIN e i conteggi sintetici della classifica.
+- Superati **223 controlli funzionali del Planner**, inclusi montaggio nativo, tre prodotti, calcoli, salvataggio, errore, retry, sovrascrittura, conflitti, archivio e confronto Pixel Lab.
+- Superati **91 controlli aggiuntivi** su schede, filtri, credenziali, permessi, dati pubblici, chiusura/cambio scheda durante una lettura e mancata persistenza delle password visualizzate.
+- Verificati nel browser i layout a larghezze mobili da 320 a 430 px, il comportamento desktop, i pulsanti cliente con altezza ridotta a 420 px, il menu e il riempimento del viewport di Pixel Lab. Dati esclusivamente dimostrativi.
+- Non è stato eseguito un test fisico sul Samsung Galaxy S22+ né un collegamento al database di produzione. Dopo la pubblicazione rimane utile un controllo sul telefono reale, in particolare con la tastiera Android aperta.

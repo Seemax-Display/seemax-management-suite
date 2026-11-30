@@ -599,6 +599,27 @@
     return response.rows || [];
   }
 
+  async function getUserCredential(username) {
+    if (!isAdmin()) throw new Error("Funzione riservata all'amministratore.");
+    const target = String(username || "").trim();
+    if (!target) throw new Error("Seleziona un agente.");
+    if (config.demoMode) {
+      const user = demo.list("users").find((row) => String(row.username || "") === target);
+      const account = (config.demoAccounts || []).find((row) => row.username === target);
+      if (!user && !account) throw new Error("Agente non trovato.");
+      return { username: target, credential: String(user?.chiave_id_agente || account?.key || "") };
+    }
+    try {
+      // Lettura riservata: nessun JSONP, polling, bootstrap o cache locale della chiave.
+      const response = await callManagementBridge("management_user_credential", { target_username: target }, uid("credential"), 30000);
+      if (response.username !== target || typeof response.credential !== "string") throw new Error("Risposta credenziali non valida.");
+      return { username: target, credential: response.credential };
+    } catch (error) {
+      if (error.code === "BRIDGE_SERVER_ERROR") throw error;
+      throw new Error("Password non disponibile. Verifica che Apps Script sia aggiornato alla versione 2.26.0 e riprova online.");
+    }
+  }
+
   async function upsert(entity, record, options = {}) {
     if (entity === "activities") return upsertLocalActivity(record);
     const value = { ...record, id: record.id || uid(entity.slice(0, 3)), request_token: record.request_token || uid("save-req"), aggiornatoIl: new Date().toISOString() };
@@ -1373,5 +1394,5 @@ async function getAdminContent() {
     };
   }
 
-  window.SeemaxApi = { inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
+  window.SeemaxApi = { inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, getUserCredential, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
 })();

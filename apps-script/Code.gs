@@ -5,12 +5,12 @@
  * INSTALLAZIONE RAPIDA
  * 1. Apri il Foglio Google > Estensioni > Apps Script.
  * 2. Sostituisci Code.gs con questo file.
- * 3. Nuovo database: esegui setupSeemaxDatabase(). Database esistente: esegui upgradeSeemaxV2240().
+ * 3. Nuovo database: setupSeemaxDatabase(). Esistente >=2.24: nessuna migrazione; precedente: upgradeSeemaxV2240().
  * 4. Autorizza lo script e distribuisci una nuova versione della Web App come "Me", accesso "Chiunque".
  * 5. Copia l'URL /exec in assets/js/config.js soltanto se il deployment è cambiato.
  */
 
-var SEEMAX_VERSION = "seemax-management-suite-2.24.0";
+var SEEMAX_VERSION = "seemax-management-suite-2.26.0";
 var SEEMAX_PERFORMANCE_OPTIONS_ = {
   diagnostics: true,
   routineUpsertLogs: false,
@@ -32,6 +32,7 @@ var SEEMAX_BRIDGE_ACTIONS_ = {
   management_save_admin_content: true,
   management_mark_message_seen: true,
   management_save_profile: true,
+  management_user_credential: true,
   management_create_from_quote: true,
   management_mark_notifications_read: true,
   management_update_practice_documents: true,
@@ -861,6 +862,12 @@ function doPost(e) {
 }
 
 function executeManagementRequest_(action, p, requestId) {
+  /* La chiave non entra nella cache esiti né nel recupero delle mutazioni.
+     Questa lettura è disponibile nel ponte/POST, mai nel router GET/JSONP. */
+  if (action === "management_user_credential") {
+    try { return managementUserCredential_(p); }
+    catch (error) { return { ok: false, error: String(error && error.message ? error.message : error) }; }
+  }
   performanceStart_(action || "post");
   var result;
   try {
@@ -3420,6 +3427,8 @@ function managementRankings_(userRows, practiceRows, clientRows) {
     var achievementData = agentOfMonth_(practices, clients, user, users);
     publicProfile.nome = publicProfile.nome_visualizzato;
     publicProfile.fatturato_complessivo = lifetimeRevenue;
+    publicProfile.pratiche_totali = own.length;
+    publicProfile.pratiche_completate = completed.length;
     publicProfile.miglior_fatturato = lifetimeRevenue;
     publicProfile.miglior_periodo = "Totale delle pratiche completate";
     publicProfile.ultima_pratica_data = latest.creatoIl || latest.aggiornatoIl || "";
@@ -4511,6 +4520,22 @@ function authenticate_(username, key) {
 
 function publicUser_(user) {
   return { id: user.id || user.username, username: user.username, displayName: user.nome_visualizzato || user.username, nome_visualizzato: user.nome_visualizzato || user.username, prefisso_pratica: practiceInitials_(user), email: user.email || "", telefono: user.telefono || "", stato: user.stato || "ATTIVO", role: String(user.ruolo || "AGENTE").toUpperCase(), ruolo: String(user.ruolo || "AGENTE").toUpperCase(), ultimo_accesso: user.ultimo_accesso || "", primo_accesso: false, note: user.note || "", nome_profilo: user.nome_profilo || "", descrizione_profilo: user.descrizione_profilo || "", tema_profilo: user.tema_profilo || "gradient", colore_profilo: user.colore_profilo || "#0B5EC4", icona_profilo: user.icona_profilo || "", bacheca_trofei_json: user.bacheca_trofei_json || "[]", trofei_reset_il: user.trofei_reset_il || "", welcome_seen_revision: Number(user.welcome_seen_revision || 0), patch_seen_revision: Number(user.patch_seen_revision || 0), record_version: Number(user.record_version || 0), aggiornatoIl: user.aggiornatoIl || "", aggiornato_da: user.aggiornato_da || "" };
+}
+
+function managementUserCredential_(p) {
+  var authenticated = authenticate_(p.agent_username, p.agent_key);
+  // Il ruolo e la chiave dell'admin sono riletti dal Foglio anche con auth in cache.
+  var actor = findRowObject_("AGENTI", "username", authenticated.username);
+  if (!actor || String(actor.stato || "ATTIVO").toUpperCase() !== "ATTIVO" ||
+      String(actor.chiave_id_agente || "") !== String(p.agent_key || "").trim() || !isAdmin_(actor)) {
+    throw new Error("Funzione riservata a un amministratore attivo.");
+  }
+  var username = String(p.target_username || "").trim();
+  if (!username) throw new Error("Seleziona un agente.");
+  var target = findRowObject_("AGENTI", "username", username);
+  if (!target) throw new Error("Agente non trovato.");
+  log_(actor, "VIEW_USER_CREDENTIAL", "users", username, "Consultazione credenziale dalla scheda amministrativa");
+  return { ok: true, username: username, credential: String(target.chiave_id_agente || "") };
 }
 
 function isAdmin_(user) { return String(user && user.ruolo || "AGENTE").toUpperCase() === "ADMIN"; }

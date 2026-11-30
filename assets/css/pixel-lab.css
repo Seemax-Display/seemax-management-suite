@@ -5,3 +5,50 @@
 .setup>div{min-width:0}.model{width:100%}.render-note{overflow-wrap:anywhere}.topbar{padding-left:24px;padding-right:24px}.screen-kpis strong{overflow-wrap:anywhere}.intro{max-width:720px}
 .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
 
+/* Su telefono i due configuratori e le anteprime si leggono in verticale. */
+@media(max-width:700px) {
+  html, body, .wrap, .setup, .scene, .toolbar, .scene-bar { min-width: 0; max-width: 100%; }
+  body { font-size: 16px; }
+  .topbar { padding-inline: max(14px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .brand, .brand > div { min-width: 0; }
+  .brand-mark { flex-shrink: 0; }
+  .brand-name { font-size: 14px; overflow-wrap: anywhere; }
+  .brand-sub { font-size: 10px; }
+  .header-actions { width: 100%; flex-wrap: wrap; gap: 7px; }
+  .header-actions .btn { flex: 1; min-height: 44px; font-size: 12px; }
+  .wrap { padding: 20px max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  .controls, .screens, .lens-grid { grid-template-columns: minmax(0, 1fr); }
+  .setup { padding: 16px; grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .setup-head, .array-label { font-size: 12px; }
+  .model { width: 100%; min-width: 0; min-height: 44px; font-size: 17px; }
+  .model-hint, .qty-hint { font-size: 12px; }
+  .steppers { width: 100%; gap: 9px; }
+  .stepper { flex: 1; min-width: 0; height: 44px; grid-template-columns: 32px minmax(24px, 1fr) 32px; }
+  .stepper input { width: 100%; font-size: 16px; }
+  .stepper button { min-width: 0; min-height: 42px; }
+  .toolbar { flex-wrap: wrap; gap: 10px; }
+  .tabs, .presets { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+  .tab, .presets button, .source-btn, .upload { min-height: 44px; font-size: 12px; white-space: normal; }
+  .scene-bar { gap: 10px; }
+  .source-controls, .view-options { flex-wrap: wrap; min-width: 0; }
+  .screen-card { padding: 16px; }
+  .screen-card + .screen-card { border-left: 0; border-top: 1px solid var(--line); }
+  .screen-heading h2 { font-size: 14px; }
+  .stage { height: 245px; padding: 30px; }
+  .screen-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .screen-kpis > div { display: block; min-width: 0; }
+  .screen-kpis .label { font-size: 10px; }
+  .screen-kpis strong { font-size: 15px; }
+  .render-note, .insight, .source-meta, .footnote, .notes { font-size: 12px; }
+  .lens-view { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .lens-canvas { max-width: 100%; width: 110px; }
+  .lens-copy h3, .lens-copy p, .lens-copy strong, .section-head p { font-size: 12px; }
+  .section-head { flex-wrap: wrap; }
+  .lens-controls { flex-direction: column; align-items: stretch; }
+  .lens-controls label { font-size: 12px; }
+  .lens-controls input { max-width: none; }
+  .tech-table { min-width: 0; width: 100%; table-layout: fixed; font-size: 12px; }
+  .tech-table th, .tech-table td { padding: 10px 7px; overflow-wrap: anywhere; }
+  .tech-table td:first-child, .tech-table th, .tech-table td small { font-size: 11px; }
+}
+

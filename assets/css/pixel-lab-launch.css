@@ -23,3 +23,25 @@
 @media(max-width:720px){.pixel-lab-entry{align-items:flex-start;padding:13px;gap:10px;flex-direction:column}.pixel-lab-entry p{font-size:11px}.pixel-lab-dialog-bar{padding:8px 12px}.pixel-lab-dialog-bar small{max-width:170px}.pixel-lab-dialog-bar span{font-size:10px}.pixel-lab-dialog-bar button{font-size:11px;padding:7px 10px}.pixel-lab-monitor{width:125px;height:90px}.pixel-lab-monitor-a{left:calc(50% - 133px)}.pixel-lab-monitor-b{right:calc(50% - 133px)}}
 @media(prefers-reduced-motion:reduce){.pixel-lab-flight *{animation:none!important}.pixel-lab-monitor:before{opacity:1}.pixel-lab-burst{display:none}.pixel-lab-frame{transition:none}}
 
+/* Le dimensioni esplicite annullano anche i limiti predefiniti dei dialog Android. */
+dialog.pixel-lab-dialog, dialog.pixel-lab-dialog:modal {
+  inset: var(--app-viewport-top, 0px) 0 auto;
+  box-sizing: border-box;
+  width: 100%; max-width: 100%;
+  height: 100vh; height: var(--app-viewport-height, 100dvh);
+  max-height: none; min-width: 0; min-height: 0;
+  margin: 0; border: 0; border-radius: 0; padding: 0;
+}
+dialog.pixel-lab-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.pixel-lab-dialog-bar { height: auto; min-height: 62px; padding: max(9px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 9px max(14px, env(safe-area-inset-left)); }
+.pixel-lab-dialog-bar > div { min-width: 0; overflow-wrap: anywhere; }
+.pixel-lab-dialog-bar button { flex-shrink: 0; min-height: 44px; white-space: normal; }
+.pixel-lab-frame { grid-column: 1; grid-row: 2; min-height: 0; height: 100%; }
+.pixel-lab-launch { grid-column: 1; grid-row: 2; position: relative; inset: auto; min-width: 0; min-height: 0; }
+@media(max-width: 700px) {
+  .pixel-lab-dialog-bar { gap: 9px; }
+  .pixel-lab-dialog-bar span { font-size: 11px; }
+  .pixel-lab-dialog-bar small { max-width: none; font-size: 11px; }
+  .pixel-lab-dialog-bar button { max-width: 43%; font-size: 12px; }
+}
+

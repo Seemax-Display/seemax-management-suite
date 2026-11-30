@@ -1405,7 +1405,7 @@
     tutorialState.active = false;
     $("tutorialRoot").innerHTML = "";
     document.body.classList.remove("tutorial-active");
-    $("sidebar").classList.remove("open");
+    setSidebarOpen(false);
     localStorage.setItem(tutorialStorageKey(), JSON.stringify({ status: completed ? "completed" : "interrupted", index: tutorialState.index }));
     if (completed) { go("dashboard"); toast("Super Tutorial completato. Potrai riaprirlo quando vuoi."); }
     setTimeout(() => { if (!showMonthlyAwardIfNeeded()) showNextStartupMessage(); }, 500);
@@ -1420,7 +1420,7 @@
     root.innerHTML = `<div class="tutorial-layer" role="dialog" aria-modal="true" aria-label="Super Tutorial"><div class="tutorial-spotlight"></div><section class="tutorial-card"><header><span>${esc(step.chapter)}</span><strong>${tutorialState.index + 1} / ${tutorialState.steps.length}</strong></header><div class="tutorial-progress"><i style="width:${Math.round((tutorialState.index + 1) / tutorialState.steps.length * 100)}%"></i></div><h2>${esc(step.title)}</h2><p>${esc(step.text)}</p><footer><button class="btn ghost" data-action="stop-tutorial">Interrompi</button><div><button class="btn soft" data-action="tutorial-previous" ${tutorialState.index === 0 ? "disabled" : ""}>← Indietro</button><button class="btn primary" data-action="tutorial-next">${tutorialState.index === tutorialState.steps.length - 1 ? "Concludi" : "Avanti →"}</button></div></footer></section></div>`;
     document.body.classList.add("tutorial-active");
     const mobileNav = window.matchMedia("(max-width: 800px)").matches && step.selector === ".main-nav";
-    $("sidebar").classList.toggle("open", mobileNav);
+    setSidebarOpen(mobileNav);
     setTimeout(() => positionTutorialSpotlight(step.selector), step.route === "planner" ? 180 : 40);
   }
 
@@ -1564,7 +1564,7 @@
       renderNav();
       renderRoute(true);
       if (["catalog", "practices", "planner"].includes(state.route)) void syncInventory(true);
-      $("sidebar").classList.remove("open");
+      setSidebarOpen(false);
       $("viewContainer").focus({ preventScroll: true });
     };
     if (changed && document.startViewTransition && !tutorialState.active) document.startViewTransition(applyRoute);
@@ -2118,7 +2118,7 @@
 
   function practiceTable(rows, compact = false, showAgent = false) {
     if (!rows.length) return emptyState("Nessuna pratica", "Crea la prima pratica per iniziare.", "Nuova pratica", "new-practice");
-    return `<div class="table-wrap"><table class="practice-table"><thead><tr><th>Pratica</th><th>Cliente</th><th>Tipologia</th><th>Stato</th><th>Finanziaria</th><th>Valore</th>${showAgent ? "<th>Agente</th>" : ""}<th></th></tr></thead><tbody>${rows.map((p) => {
+    return `<div class="table-wrap mobile-records"><table class="practice-table" role="table" aria-label="Elenco pratiche"><thead><tr><th>Pratica</th><th>Cliente</th><th>Tipologia</th><th>Stato</th><th>Finanziaria</th><th>Valore</th>${showAgent ? "<th>Agente</th>" : ""}<th><span class="sr-only">Azioni</span></th></tr></thead><tbody>${rows.map((p) => {
       const plannerPending = isPlannerPracticePending(p);
       const completed = isCompletedPractice(p);
       const stockWarning = practiceStockWarning(p);
@@ -2126,7 +2126,7 @@
       const importedFlag = isLocalPlannerPractice(p)
         ? `<span class="planner-practice-flag local" title="Pratica locale: completa l'anagrafica per inviarla">✦ IMPORTATA LOCALMENTE: ANAGRAFICA ASSENTE</span>`
         : plannerPending ? `<span class="planner-practice-flag" title="Importata dal Seemax Quotation Planner">✦ S.Q.P.</span>` : "";
-      return `<tr class="practice-row practice-${slug(p.stato)} ${stockWarning ? "practice-stock-shortage" : ""} ${syncing ? "record-sync-pending" : ""}"><td><strong>${esc(p.numero)}</strong>${recordSyncBadge(p)}${importedFlag}${completed ? `<span class="completed-practice-flag">🔒 ARCHIVIO CONCLUSO</span>` : ""}${stockWarning ? `<span class="stock-practice-flag" title="${esc(stockWarning.detail)}">⚠ GIACENZA INSUFFICIENTE</span>` : ""}<small>${dateIt(completed ? p.completataIl || p.aggiornatoIl : p.aggiornatoIl)}</small></td><td>${esc(p.cliente)}</td><td>${esc(p.tipo_pratica || "—")}</td><td>${badge(p.stato)}</td><td>${esc(p.finanziaria)}</td><td><strong>${euros(p.valore)}</strong></td>${showAgent ? `<td>${esc(p.agente || p.agent_username || "—")}</td>` : ""}<td><button class="table-action ${completed ? "completed" : ""}" data-action="edit-practice" data-id="${esc(p.id)}" ${syncing ? "disabled" : ""}>${syncing ? "Attendi" : completed ? "Consulta" : "Apri"}</button>${compact || completed || syncing ? "" : `<button class="more-action" data-action="delete-practice" data-id="${esc(p.id)}" aria-label="Elimina">⋮</button>`}</td></tr>`;
+      return `<tr class="practice-row practice-${slug(p.stato)} ${stockWarning ? "practice-stock-shortage" : ""} ${syncing ? "record-sync-pending" : ""}" role="row"><td class="record-primary" role="cell"><strong>${esc(p.numero)}</strong>${recordSyncBadge(p)}${importedFlag}${completed ? `<span class="completed-practice-flag">🔒 ARCHIVIO CONCLUSO</span>` : ""}${stockWarning ? `<span class="stock-practice-flag" title="${esc(stockWarning.detail)}">⚠ GIACENZA INSUFFICIENTE</span>` : ""}<small>${dateIt(completed ? p.completataIl || p.aggiornatoIl : p.aggiornatoIl)}</small></td><td class="record-client" role="cell" data-label="Cliente"><span class="record-value">${esc(p.cliente || "—")}</span></td><td role="cell" data-label="Tipologia"><span class="record-value">${esc(p.tipo_pratica || "—")}</span></td><td role="cell" data-label="Stato"><span class="record-value">${badge(p.stato)}</span></td><td role="cell" data-label="Finanziaria"><span class="record-value">${esc(p.finanziaria || "—")}</span></td><td role="cell" data-label="Valore"><strong class="record-value">${euros(p.valore)}</strong></td>${showAgent ? `<td role="cell" data-label="Agente"><span class="record-value">${esc(p.agente || p.agent_username || "—")}</span></td>` : ""}<td class="record-actions" role="cell"><button aria-label="${completed ? "Consulta" : "Apri"} pratica ${esc(p.numero || p.id)}" class="table-action ${completed ? "completed" : ""}" data-action="edit-practice" data-id="${esc(p.id)}" ${syncing ? "disabled" : ""}>${syncing ? "Attendi" : completed ? "Consulta" : "Apri"}</button>${compact || completed || syncing ? "" : `<button class="more-action" data-action="delete-practice" data-id="${esc(p.id)}" aria-label="Elimina">⋮</button>`}</td></tr>`;
     }).join("")}</tbody></table></div>`;
   }
 
@@ -2389,7 +2389,9 @@
     const cards = rows.map((row, index) => {
       const appearance = profileAppearance(row);
       const name = row.nome_profilo || row.nome || row.nome_visualizzato || row.username || "Utente";
-      return `<button class="ranking-card profile-theme-${appearance.theme}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}" data-action="open-ranking-profile" data-id="${esc(row.username)}"><span class="ranking-position">${index + 1}</span><span class="profile-avatar ${appearance.icon ? "uses-icon" : ""}">${esc(appearance.icon || initials(name))}</span><div><small>NOME UTENTE</small><h3>${esc(name)}</h3><p>@${esc(row.username || "utente")}</p></div><dl><div><dt>Fatturato complessivo</dt><dd>${euros(row.miglior_fatturato || 0)}</dd></div><div><dt>Ultima pratica inserita</dt><dd>${dateIt(row.ultima_pratica_data)}</dd></div></dl><em>Apri profilo →</em></button>`;
+      const trophies = Array.isArray(row.achievements) ? row.achievements.filter((item) => item.unlocked).length : null;
+      const practiceStats = row.pratiche_totali != null ? `<div><dt>Pratiche totali</dt><dd>${Number(row.pratiche_totali) || 0}<small>${Number(row.pratiche_completate) || 0} completate</small></dd></div>` : "";
+      return `<button class="ranking-card profile-theme-${appearance.theme}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}" data-action="open-ranking-profile" data-id="${esc(row.username)}"><span class="ranking-position" aria-label="Posizione ${index + 1}">${index + 1}</span><span class="profile-avatar ${appearance.icon ? "uses-icon" : ""}">${esc(appearance.icon || initials(name))}</span><div class="ranking-identity"><small>${esc(row.ruolo || "AGENTE")}</small><h3>${esc(name)}</h3><p>@${esc(row.username || "utente")}</p></div><dl><div><dt>Fatturato complessivo</dt><dd>${euros(row.miglior_fatturato || 0)}</dd></div>${practiceStats}<div><dt>Ultima pratica</dt><dd>${dateIt(row.ultima_pratica_data)}${row.ultima_pratica_numero ? `<small>${esc(row.ultima_pratica_numero)}</small>` : ""}</dd></div>${trophies != null ? `<div><dt>Trofei sbloccati</dt><dd>${trophies}</dd></div>` : ""}</dl><em>Apri profilo</em></button>`;
     }).join("");
     return `<section class="ranking-intro"><span>🏆</span><div><span class="section-kicker">Community Seemax</span><h2>Classifiche e profili</h2><p>Consulta i risultati pubblici, le bacheche e i traguardi degli utenti del Management Suite.</p></div></section><div class="ranking-grid">${cards || emptyState("Classifica in preparazione", "I profili appariranno dopo il prossimo aggiornamento del database.")}</div>`;
   }
@@ -2409,8 +2411,9 @@
   }
 
   function renderUsers() {
+    if (!api.isAdmin()) return "";
     const rows = filterRows(state.data.users, ["username", "nome_visualizzato", "email", "telefono", "ruolo", "stato"]);
-    return `${viewToolbar("Nuovo agente", "new-user", `<p class="toolbar-note">${rows.filter((u) => u.stato === "ATTIVO").length} account attivi</p>`)}<section class="panel"><div class="table-wrap"><table><thead><tr><th>Agente</th><th>Username</th><th>Contatti</th><th>Ruolo</th><th>Stato</th><th></th></tr></thead><tbody>${rows.map((u) => `<tr><td><div class="agent-cell"><span class="avatar small">${initials(u.nome_visualizzato)}</span><strong>${esc(u.nome_visualizzato)}</strong></div></td><td>${esc(u.username)}</td><td>${esc(u.email || "—")}<small>${esc(u.telefono || "")}</small></td><td>${badge(String(u.ruolo).toUpperCase())}</td><td>${badge(u.stato)}</td><td><button class="table-action" data-action="edit-user" data-id="${esc(u.id || u.username)}">Modifica</button></td></tr>`).join("")}</tbody></table></div></section>`;
+    return `${viewToolbar("Nuovo agente", "new-user", `<p class="toolbar-note">${rows.filter((u) => u.stato === "ATTIVO").length} account attivi</p>`)}<section class="panel"><div class="table-wrap mobile-records"><table class="agent-table" role="table" aria-label="Agenti e accessi"><thead><tr><th>Agente</th><th>Username</th><th>Contatti</th><th>Ruolo</th><th>Stato</th><th><span class="sr-only">Azioni</span></th></tr></thead><tbody>${rows.map((u) => `<tr role="row"><td class="record-primary" role="cell"><div class="agent-cell"><span class="avatar small">${initials(u.nome_visualizzato)}</span><strong>${esc(u.nome_visualizzato || u.username)}</strong></div></td><td role="cell" data-label="Username"><span class="record-value">${esc(u.username)}${u.prefisso_pratica ? `<small>Prefisso pratiche: ${esc(u.prefisso_pratica)}</small>` : ""}</span></td><td role="cell" data-label="Contatti"><span class="record-value">${esc(u.email || "—")}<small>${esc(u.telefono || "")}</small></span></td><td role="cell" data-label="Ruolo"><span class="record-value">${badge(String(u.ruolo).toUpperCase())}</span></td><td role="cell" data-label="Stato"><span class="record-value">${badge(u.stato)}</span></td><td class="record-actions" role="cell"><button class="table-action" data-action="edit-user" data-id="${esc(u.id || u.username)}" aria-label="Apri scheda agente ${esc(u.nome_visualizzato || u.username)}">Scheda / Modifica</button></td></tr>`).join("")}</tbody></table></div></section>`;
   }
 
   function settingsTabsMarkup() {
@@ -2473,6 +2476,7 @@
   }
 
   function openModal(title, body, options = {}) {
+    hideUserCredential();
     pendingMessageAcknowledgement = null;
     const panelClasses = ["modal-panel", options.wide ? "wide" : "", options.panelClass || ""].filter(Boolean).join(" ");
     const closeButton = options.dismissible === false ? "" : `<button class="icon-btn" data-action="close-modal" aria-label="Chiudi">×</button>`;
@@ -2482,6 +2486,7 @@
   }
 
   function closeModal() {
+    hideUserCredential();
     const plannerImportModal = pendingPlannerImport && pendingPlannerImport.stage !== "sending" && $("modalRoot") && ($("modalRoot").querySelector(".planner-import-choice") || $("modalRoot").querySelector("form[data-planner-import='1']"));
     if (plannerImportModal) rejectPendingPlannerImport("Inserimento pratica annullato.");
     pendingMessageAcknowledgement = null;
@@ -2518,7 +2523,7 @@
   }
 
   function field(label, name, value = "", options = {}) {
-    const attrs = [options.required ? "required" : "", options.readonly ? "readonly" : "", options.min !== undefined ? `min="${options.min}"` : "", options.step ? `step="${options.step}"` : ""].filter(Boolean).join(" ");
+    const attrs = [options.required ? "required" : "", options.readonly ? "readonly" : "", options.min !== undefined ? `min="${options.min}"` : "", options.step ? `step="${options.step}"` : "", options.autocomplete ? `autocomplete="${esc(options.autocomplete)}"` : ""].filter(Boolean).join(" ");
     const cls = options.full ? "full" : "";
     const marker = options.required ? requiredMark(true) : "";
     if (options.type === "textarea") return `<label class="${cls}">${esc(label)}${marker}<textarea name="${name}" ${attrs}>${esc(value)}</textarea></label>`;
@@ -3614,9 +3619,57 @@
   }
 
   function openUser(id) {
+    if (!api.isAdmin()) return;
     const r = state.data.users.find((u) => (u.id || u.username) === id) || { ruolo: "AGENTE", stato: "ATTIVO" };
-    const fields = field("Nome visualizzato", "nome_visualizzato", r.nome_visualizzato, { required: true }) + field("Username", "username", r.username, { required: true, readonly: !!r.username }) + field("Prefisso pratiche", "prefisso_pratica", r.prefisso_pratica || "", { required: !!r.id }) + field(r.id ? "Nuova Chiave ID (lascia vuoto per non cambiarla)" : "Chiave ID", "chiave_id_agente", "", { required: !r.id }) + field("Ruolo", "ruolo", r.ruolo, { options: ["AGENTE", "ADMIN"] }) + field("Email", "email", r.email, { type: "email" }) + field("Telefono", "telefono", r.telefono) + field("Stato", "stato", r.stato, { options: ["ATTIVO", "SOSPESO"] }) + `<p class="field-help full">Il prefisso identifica la sequenza delle pratiche dell’agente (es. MPL → MPL0001). Deve essere univoco; dopo la prima pratica non può più essere modificato.</p>` + field("Note", "note", r.note, { type: "textarea", full: true });
+    const credential = r.username ? `<section class="agent-credential full" data-credential-user="${esc(r.username)}"><label for="agentCurrentCredential">Password attuale · Chiave ID</label><div class="agent-credential-controls"><input id="agentCurrentCredential" type="password" readonly autocomplete="off" placeholder="Premi Mostra password" aria-describedby="agentCredentialStatus"><button type="button" class="btn soft" data-action="toggle-user-credential" aria-pressed="false" aria-controls="agentCurrentCredential">Mostra password</button></div><small id="agentCredentialStatus" role="status">Visibile solo all’amministratore su richiesta.</small><p>Per sostituirla usa il campo Nuova password. Lasciandolo vuoto mantieni quella attuale.</p></section>` : "";
+    const fields = credential + field("Nome visualizzato", "nome_visualizzato", r.nome_visualizzato, { required: true }) + field("Username", "username", r.username, { required: true, readonly: !!r.username }) + field("Prefisso pratiche", "prefisso_pratica", r.prefisso_pratica || "", { required: !!r.id }) + field(r.id ? "Nuova password / Chiave ID (facoltativa)" : "Password / Chiave ID", "chiave_id_agente", "", { required: !r.id, type: "password", autocomplete: "new-password" }) + field("Ruolo", "ruolo", r.ruolo, { options: ["AGENTE", "ADMIN"] }) + field("Email", "email", r.email, { type: "email" }) + field("Telefono", "telefono", r.telefono) + field("Stato", "stato", r.stato, { options: ["ATTIVO", "SOSPESO"] }) + `<p class="field-help full">Il prefisso identifica la sequenza delle pratiche dell’agente (es. MPL → MPL0001). Deve essere univoco; dopo la prima pratica non può più essere modificato.</p>` + field("Note", "note", r.note, { type: "textarea", full: true });
     openModal(r.id ? "Modifica agente" : "Nuovo agente", formShell("users", r.id, fields, "Salva", r.record_version), { wide: true, kicker: "Accessi S.Q.P." });
+  }
+
+  let credentialReadRevision = 0;
+
+  function hideUserCredential() {
+    credentialReadRevision++;
+    const panel = $("modalRoot").querySelector(".agent-credential");
+    if (!panel) return;
+    const input = panel.querySelector("input");
+    input.value = "";
+    input.type = "password";
+    const button = panel.querySelector("button");
+    button.disabled = false;
+    button.textContent = "Mostra password";
+    button.setAttribute("aria-pressed", "false");
+    panel.querySelector("[role=status]").textContent = "Visibile solo all’amministratore su richiesta.";
+  }
+
+  async function toggleUserCredential() {
+    if (!api.isAdmin()) return;
+    const panel = $("modalRoot").querySelector(".agent-credential");
+    if (!panel) return;
+    const button = panel.querySelector("button");
+    const input = panel.querySelector("input");
+    if (button.getAttribute("aria-pressed") === "true") { hideUserCredential(); return; }
+    if (button.disabled) return;
+    const revision = ++credentialReadRevision;
+    const username = panel.dataset.credentialUser;
+    button.disabled = true;
+    button.textContent = "Caricamento…";
+    panel.querySelector("[role=status]").textContent = "Lettura della password attuale…";
+    try {
+      const result = await api.getUserCredential(username);
+      if (revision !== credentialReadRevision || !panel.isConnected || !api.isAdmin() || document.hidden) return;
+      input.type = "text";
+      input.value = result.credential;
+      button.textContent = "Nascondi password";
+      button.setAttribute("aria-pressed", "true");
+      panel.querySelector("[role=status]").textContent = "Password attuale. Verrà nascosta chiudendo la scheda o lasciando la pagina.";
+    } catch (error) {
+      if (revision !== credentialReadRevision || !panel.isConnected) return;
+      panel.querySelector("[role=status]").textContent = error.message || "Password non disponibile. Riprova.";
+      button.textContent = "Riprova";
+    } finally {
+      if (panel.isConnected && revision === credentialReadRevision) button.disabled = false;
+    }
   }
 
   function serializeForm(form) {
@@ -4233,6 +4286,7 @@
       "set-activity-status": () => setActivityStatus(id, data.status), "activity-month": () => shiftActivityMonth(Number(data.direction || 0)),
       "open-activities": () => { closeModal(); go("activities"); },
       "open-ranking-profile": () => openRankingProfile(id),
+      "toggle-user-credential": toggleUserCredential,
       "new-user": () => openUser(), "edit-user": () => openUser(id), "delete-user": () => removeEntity("users", id),
       "settings-tab": () => { state.settingsTab = ["general", "practices", "welcome", "patch", "system"].includes(id) ? id : "general"; renderRoute(); },
       "preview-welcome-message": previewWelcomeMessage,
@@ -4565,8 +4619,27 @@
     api.logout(); state.data = null; state.practiceLayout = ""; showLogin();
   });
   $("quickAddButton").addEventListener("click", () => openPracticeTypeChooser());
-  $("openSidebar").addEventListener("click", () => $("sidebar").classList.add("open"));
-  $("closeSidebar").addEventListener("click", () => $("sidebar").classList.remove("open"));
+  function setSidebarOpen(open, restoreFocus = false) {
+    const mobile = window.matchMedia("(max-width: 900px)").matches;
+    const visible = !!open && mobile;
+    $("sidebar").classList.toggle("open", visible);
+    document.querySelector(".workspace").inert = visible;
+    $("sidebar").inert = mobile && !visible;
+    $("sidebar").setAttribute("aria-hidden", String(mobile && !visible));
+    $("sidebarBackdrop").hidden = !visible;
+    $("openSidebar").setAttribute("aria-expanded", String(visible));
+    document.body.classList.toggle("sidebar-open", visible);
+    if (visible && !tutorialState.active) $("closeSidebar").focus({ preventScroll: true });
+    else if (restoreFocus && mobile) $("openSidebar").focus({ preventScroll: true });
+  }
+  $("openSidebar").addEventListener("click", () => setSidebarOpen(true));
+  $("closeSidebar").addEventListener("click", () => setSidebarOpen(false, true));
+  $("sidebarBackdrop").addEventListener("click", () => setSidebarOpen(false, true));
+  window.matchMedia("(max-width: 900px)").addEventListener("change", () => setSidebarOpen(false));
+  setSidebarOpen(false);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hideUserCredential(); });
+  window.addEventListener("pagehide", hideUserCredential);
+  window.addEventListener("blur", hideUserCredential);
   $("globalSearch").addEventListener("keydown", (event) => { if (event.key === "Enter") searchEverywhere(event.currentTarget.value); });
   $("globalSearch").addEventListener("input", (event) => {
     if (["practices", "clients", "catalog", "documents", "activities", "users"].includes(state.route)) {
@@ -4576,7 +4649,7 @@
       renderRoute();
     }
   });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") { if (tutorialState.active) stopTutorial(false); else closeModal(); $("sidebar").classList.remove("open"); } if (tutorialState.active && event.key === "ArrowRight") moveTutorial(1); if (tutorialState.active && event.key === "ArrowLeft") moveTutorial(-1); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") { if (tutorialState.active) stopTutorial(false); else closeModal(); setSidebarOpen(false); } if (tutorialState.active && event.key === "ArrowRight") moveTutorial(1); if (tutorialState.active && event.key === "ArrowLeft") moveTutorial(-1); });
   window.addEventListener("resize", () => { if (tutorialState.active) positionTutorialSpotlight(tutorialState.steps[tutorialState.index].selector); });
   window.addEventListener("hashchange", () => { if (api.getSession()) go(location.hash.replace("#", "") || "dashboard", false); });
   window.addEventListener("online", () => {

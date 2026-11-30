@@ -9,6 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/pixel-lab-launch.css">
 </head>
 <body>
@@ -49,6 +50,7 @@
   </div>
 
   <div id="app" class="app-shell is-hidden">
+    <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Chiudi menu" tabindex="-1" hidden></button>
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-brand">
         <div class="brand-mark small">S</div>
@@ -64,7 +66,7 @@
 
     <main class="workspace">
       <header class="topbar">
-        <button id="openSidebar" class="icon-btn mobile-only" aria-label="Apri menu">☰</button>
+        <button id="openSidebar" class="icon-btn mobile-only" aria-label="Apri menu" aria-controls="sidebar" aria-expanded="false">☰</button>
         <div class="page-heading"><span id="pageEyebrow">Seemax Management</span><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Panoramica commerciale e operativa</p></div>
         <div class="topbar-actions">
           <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Cerca cliente o pratica…" aria-label="Ricerca globale"></label>
@@ -113,6 +115,7 @@
   </div>
 
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/viewport.js"></script>
   <script src="assets/js/seed.js"></script>
   <script src="assets/js/store.js"></script>
   <script src="assets/js/api.js"></script>
