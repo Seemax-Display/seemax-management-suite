@@ -1531,6 +1531,7 @@
   }
 
   function showLogin() {
+    document.body.classList.remove("planner-route");
     if (window.SeemaxPixelLab) window.SeemaxPixelLab.reset();
     if (window.SeemaxNativePlanner) window.SeemaxNativePlanner.resetSession();
     $("app").classList.add("is-hidden");
@@ -1572,6 +1573,7 @@
   }
 
   function renderRoute(animate = false, options = {}) {
+    document.body.classList.toggle("planner-route",state.route === "planner");
     if (!state.data && state.route !== "settings") return;
     const mountedPlanner = $("nativePlannerRoot");
     /* Gli aggiornamenti del bootstrap e le operazioni concluse in background

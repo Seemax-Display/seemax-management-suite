@@ -1135,10 +1135,187 @@
     @media(prefers-reduced-motion:reduce){.led-build-object,.led-build-face i,.led-build-face b,#wizardSolutions .product-card,.save-floppy{animation:none!important}.led-build-face i,.led-build-face b{opacity:1}.led-build-scene.is-bif .led-build-object{transform:rotateY(170deg)}#wizardSolutions .product-card{transition:none}#wizardSolutions .product-card:hover{transform:none}.save-floppy{left:48%;top:30%}}
     @media print{.wizard-hero,.wizard-steps,.wizard-actions,.solutions-action,.planner-saving-dialog,.planner-options-dialog,.planner-compare-dialog{display:none!important}}
 
+    /* Vista compatta del Planner, inclusa la versione ospitata nello Shadow DOM. */
+    @media screen {
+      [hidden],#wizardSolutions .product-card[hidden]{display:none!important}
+      .planner-titlebar p,.planner-titlebar .topbar-title-subtitle{display:none}
+      .planner-titlebar{margin:0 0 8px;padding:0!important;min-height:0}
+      .planner-titlebar h1{font-size:20px;margin:0}
+      body.integrated-suite .planner-titlebar{display:none}
+      .main,body.integrated-suite .main{padding:10px 14px!important}
+      .planner-welcome{max-width:1000px;margin:0 auto}
+      .planner-welcome-hero{padding:14px 0;background:none;color:#10273d;box-shadow:none}
+      .planner-welcome-hero h2{color:#10273d;font-size:clamp(22px,2.4vw,31px);margin:0}
+      .planner-welcome-hero p,.planner-welcome-hero .section-kicker,.planner-welcome-option em{display:none}
+      .planner-welcome-options{margin:6px 0 0;gap:12px}
+      .planner-welcome-option{min-height:95px;display:grid;grid-template-columns:42px 1fr;align-content:center;align-items:center;gap:4px 12px;padding:15px;border-radius:12px}
+      .planner-welcome-option .planner-welcome-icon{grid-row:span 2;width:40px;height:40px;font-size:21px;border-radius:9px}
+      .planner-welcome-option strong{font-size:15px}.planner-welcome-option small{font-size:13px;line-height:1.35}
+      .planner-welcome-option.primary-choice{background:#102e50;color:white}.planner-welcome-option.primary-choice small{color:#dcecff}
+      .db-status-global{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;padding:5px 10px;min-height:0}
+      .db-status-global>div>span{display:none}.db-status-global>div>strong{font-size:11px}
+      .planner-tools{position:relative}.planner-tools>summary{cursor:pointer;color:#164e91;font-weight:700;font-size:12px;padding:7px}
+      .planner-tools[open] .db-status-actions{position:absolute;z-index:91;right:0;top:100%;display:grid;width:min(230px,75vw);padding:10px;background:white;border:1px solid #c9d6e5;border-radius:9px;box-shadow:0 6px 20px #1233}
+      .planner-data-tabs,.detail-tabs,.solution-links,#solutionPages{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+      .planner-data-tabs,.detail-tabs{margin:8px 0 12px}
+      [data-data-tab][aria-pressed=true],[data-detail-tab][aria-pressed=true]{color:white;background:#1858b3}
+      .card.pad,.wizard-section.card{padding:clamp(12px,1.3vw,19px)}
+      #view-anagrafica .card-head,#view-ledwall .card-head{margin:0 0 9px;align-items:center}
+      #view-anagrafica .card-head h2,#view-ledwall .card-head h2{font-size:20px;margin:0}
+      #view-ledwall .card-head .section-kicker,#view-anagrafica .section-kicker,#view-ledwall .card-head p:not(#reviewClient){display:none}
+      .wizard-steps{gap:4px;margin:0 0 7px}.wizard-steps button{padding:5px;font-size:11px}
+      .wizard-actions{margin:0 0 6px;padding:4px 6px;border:0}.wizard-tabs{margin:4px 0}
+      #view-ledwall .wizard-section{margin:6px 0}
+      .wizard-dimensions-grid{grid-template-columns:minmax(0,1.5fr) minmax(150px,1fr);gap:10px;align-items:center}
+      .wizard-dimensions-grid .form-grid,.data-group{gap:8px}
+      .wizard-dimensions-grid .field,.data-group .field{margin:0}
+      .wizard-dimensions-grid input,.wizard-dimensions-grid select,.data-group input,.data-group select{padding:7px 10px;min-height:36px}
+      .wizard-dimensions-grid .field:has(#btnResetLed){grid-column:auto/span 6}
+      #btnResetLed{font-size:11px;padding:5px 8px;min-height:30px}
+      #ledInputNotice{display:none}
+      .led-build-scene{min-height:110px;padding:8px;display:flex;justify-content:center;align-items:center}
+      .led-build-object,.led-build-scene.is-bif .led-build-object{position:static;display:flex;gap:8px;align-items:center;width:auto;height:auto;transform:none!important;animation:none!important}
+      .led-build-face,.led-build-back{position:relative;inset:auto;width:90px;height:53px;transform:none!important;backface-visibility:visible}
+      .led-build-front b,.led-build-back b{transform:none!important;letter-spacing:1px;font-size:11px}
+      .led-build-back,.led-build-shadow{display:none}.is-bif .led-build-back{display:block}
+      #ledBuildCaption{bottom:4px;font-size:10px}
+      #solutionPages{justify-content:flex-end;margin-bottom:5px;font-size:12px}
+      #solutionPages button{padding:2px 12px;font-size:18px;min-height:32px}
+      #wizardSolutions .result-toolbar{margin:4px 0}#wizardSolutions .result-toolbar h2{font-size:17px;margin:0}#wizardSolutions .section-kicker{display:none}
+      #wizardSolutions .notice{font-size:11px;padding:5px 8px;line-height:1.3;margin:4px 0!important}
+      #wizardSolutions .notice button{font-size:10px}
+      #wizardSolutions .cards-grid{gap:8px}
+      #wizardSolutions .compact-solution{display:grid;align-content:start;gap:7px;padding:12px;border-radius:12px;animation:none}
+      .solution-head{display:flex;gap:10px;align-items:center}.solution-head img{width:63px;height:46px;object-fit:contain}
+      .solution-head h3{margin:0 0 2px;font-size:17px}.solution-head .tag{font-size:9px;padding:2px 7px}
+      .solution-price{display:flex;align-items:center;gap:8px;font-size:12px;color:#42566e}.solution-price strong{margin-left:auto;color:#12375e;font-size:18px}
+      .solution-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+      .solution-specs .pm{padding:5px 4px;min-height:0}.solution-specs .pm span{font-size:9px}.solution-specs .pm strong{font-size:12px}
+      .solution-links{justify-content:space-between}.solution-links .btn{font-size:12px;padding:3px 7px;min-height:32px}
+      .select-solution{width:100%;min-height:40px}
+      .detail-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.detail-title h2{margin:0}
+      #solutionDetailsDialog{width:min(580px,94vw);max-height:85dvh;overflow:auto}
+      .wizard-management-grid{gap:10px}.staff-panel{padding:8px 10px;margin-top:6px}
+      #btnStaffaggio{padding:8px 12px;gap:1px 9px}#btnStaffaggio strong{font-size:15px}
+      .order-choices{gap:6px}.order-choices button{padding:9px;min-height:43px}.order-choices small{display:none}
+      .wizard-review-products,.wizard-review-actions{gap:7px}.wizard-review-card{grid-template-columns:minmax(130px,.55fr) 2fr;padding:10px;gap:12px}
+      .wizard-review-visual img{height:60px}.wizard-review-details dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+      .wizard-review-details dl div{padding:4px 6px}.wizard-review-details dd{margin:0}.wizard-total{margin:6px 0;padding:9px 13px}.wizard-total strong{font-size:20px}
+      .wizard-review-actions .btn{min-height:44px}
+      #wizardReview:not([hidden]){animation:review-entry .4s ease-out both}
+      @keyframes review-entry{from{transform:translateY(45px);opacity:0}to{transform:none;opacity:1}}
+      @media(prefers-reduced-motion:reduce){#wizardReview:not([hidden]){animation:none}}
+      @media(max-width:760px){
+        .planner-welcome-options{grid-template-columns:1fr;gap:6px}.planner-welcome-option{min-height:74px;padding:9px 12px}
+        .main,body.integrated-suite .main{padding:6px!important}
+        .planner-welcome-hero{padding:5px 0 9px}
+        .wizard-actions{justify-content:space-between}.wizard-actions #wizardStepNote{order:0;flex-basis:auto;font-size:10px}.wizard-actions .btn{font-size:11px;padding:6px;min-height:36px}
+        .wizard-steps button{font-size:9px;gap:2px}.wizard-steps button>span{display:none}
+        .wizard-dimensions-grid{grid-template-columns:1fr}.wizard-dimensions-grid .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .wizard-dimensions-grid .field,.wizard-dimensions-grid .field:has(#btnResetLed){grid-column:auto}.wizard-dimensions-grid .field.full:not(#productBifField):not(:has(#btnResetLed)){grid-column:1/-1}
+        .wizard-dimensions-grid .field .label{font-size:10px}.wizard-dimensions-grid{gap:5px}
+        .led-build-scene{min-height:38px;justify-content:flex-start;padding:4px 8px}.led-build-face{width:56px;height:30px;border-width:2px}.led-build-face b{font-size:8px}
+        #ledBuildCaption{position:static;margin-left:10px;transform:none;font-size:10px}
+        .order-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.order-choices button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:10px;padding:5px}.order-choices button strong{font-size:10px}
+        .wizard-review-card{grid-template-columns:1fr}.wizard-review-visual{display:flex;align-items:center;gap:8px}.wizard-review-visual img{height:38px;width:50px}.wizard-review-visual h3{font-size:15px}
+        .wizard-review-details dl{grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px}.wizard-review-actions{grid-template-columns:1fr 1fr}
+        #btnWizardSale{grid-column:1/-1;order:-1}.data-group .field{grid-column:1/-1}
+      }
+    }
+
+  @media screen {
+    #reviewProductTabs{display:flex;gap:6px;margin:6px 0}#reviewProductTabs [aria-pressed="true"]{background:#1858b3;color:white}
+    .commission-services{padding:6px 0;font-size:13px}.commission-services summary{cursor:pointer;font-weight:700;color:#194779}
+    #wizardReview .wizard-review-price{margin-top:5px}.is-bif .led-build-back{display:grid}
+    .led-build-scene.is-bif .led-build-back i,.led-build-scene.is-bif .led-build-back b{animation-delay:.2s}
+    .led-build-face b{z-index:1}.planner-welcome-hero .section-kicker{display:block;color:#194779}
+    .integrated-suite #mobileTabs{padding:5px 8px;gap:5px}
+    @media(min-width:901px){.integrated-suite #mobileTabs::before{content:"Quotation Planner";color:white;font-size:15px;font-weight:bold;margin-right:8px;align-self:center}}
+    @media(max-width:760px){.wizard-review-actions{position:sticky;bottom:0;background:white;z-index:1;padding:4px 0}.commission-product img{max-height:54px}.solution-links .btn{min-height:38px}}
+  }
+  @media screen {
+    .planner-navstrip{position:relative;z-index:75;background:white}
+    body.integrated-suite .planner-navstrip{display:flex;align-items:center;background:#081a31;border-radius:10px;justify-content:space-between;margin:0}
+    body.integrated-suite #mobileTabs{min-width:0;position:static;overflow:visible;flex-wrap:wrap}
+    body.integrated-suite .planner-navstrip .db-status-global{display:block;position:relative;flex:none;margin:0;padding:0 6px;background:transparent;border:0}
+    body.integrated-suite .planner-navstrip .db-status-global>div{display:none}
+    body.integrated-suite .planner-tools>summary{color:white;min-height:34px;display:flex;align-items:center}
+    body.integrated-suite.planner-welcome-active .planner-navstrip,body.integrated-suite.planner-quick-finance .planner-navstrip{display:none}
+    .stock-disclosure{font-size:12px;margin:4px 0;color:#7e4c00}.stock-disclosure summary{cursor:pointer}
+    #view-ledwall[data-stage="1"] .wizard-actions,#view-ledwall[data-stage="4"] .wizard-actions{padding:0;margin:0;border:0}
+    #wizardDimensions .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+    #wizardDimensions .form-grid>.field{grid-column:auto;margin:0}
+    #wizardDimensions .form-grid>.field.full{grid-column:1/-1}
+    #wizardDimensions .form-grid input,#wizardDimensions .form-grid select{min-height:36px;margin:0;padding:5px 10px}
+    #wizardSolutions .result-toolbar{display:inline-flex;vertical-align:middle;flex-wrap:wrap;margin:0 0 4px;gap:4px 10px}
+    #solutionPages{display:inline-flex;float:right;gap:3px;margin:0 0 3px}
+    #ledAlert{clear:both}#wizardSolutions .cards-grid{margin:4px 0}
+    #wizardReview .wizard-review-visual{padding:8px;min-height:0}
+    .wizard-review-details dl{margin:6px 0}.wizard-review-details .btn{min-height:30px;padding:4px 8px}
+    #wizardSetup .wizard-count,#wizardCommission .wizard-count{margin:10px 0}
+    #wizardSetup .wizard-family{padding:10px}#wizardSetup .wizard-family small{display:none}
+    @media(min-width:1200px){
+      #view-ledwall[data-stage="1"] #wizardWorkbench{display:grid;grid-template-columns:clamp(205px,19%,290px) minmax(0,1fr);align-items:start;gap:8px 14px}
+      #view-ledwall[data-stage="1"] #ledQuoteTabs{grid-column:1/-1}
+      #view-ledwall[data-stage="1"] #wizardDimensions .card-head{flex-wrap:wrap}
+      #view-ledwall[data-stage="1"] .wizard-dimensions-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:760px){
+      .planner-navstrip #mobileTabs button{padding:5px 6px;font-size:10px}.planner-tools>summary{font-size:11px}
+      .wizard-steps button{font-size:10px}
+      #wizardDimensions .card-head{display:flex;flex-direction:row;align-items:center;justify-content:space-between}
+      #wizardDimensions .form-grid .label{margin:0 0 2px}
+      #wizardSolutions .result-toolbar .small{display:none}
+      #wizardReview .wizard-review-visual{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 8px;text-align:left}
+      #wizardReview .wizard-review-visual img{grid-column:1;grid-row:1/4;width:44px;height:40px}
+      #wizardReview .wizard-review-visual small,#wizardReview .wizard-review-visual h3{grid-column:2;text-align:left;line-height:1.15}
+      #wizardReview .wizard-review-card{gap:5px}
+      #wizardReview .wizard-review-details dl{margin:3px 0;gap:2px}
+      #wizardReview .wizard-review-details dl div{padding:2px 4px}
+      #wizardReview .wizard-review-details dt{font-size:10px;line-height:1.2}
+      #wizardReview .wizard-review-details dd{font-size:12px;line-height:1.25}
+      #wizardReview .wizard-review-actions .btn{min-height:40px;padding:6px 8px}
+      #wizardSetup .wizard-family-grid{gap:5px}
+    }
+  }
+  @media screen {
+    .review-specs summary{cursor:pointer;color:#194779;font-weight:650;font-size:12px;padding:4px 0}
+    .planner-tools .db-status-actions>div{font-size:11px;color:#294a69}.planner-tools .db-status-actions>div>*{display:block}
+    #wizardReview .wizard-review-price{gap:4px}
+    @media(prefers-reduced-motion:no-preference){#wizardSolutions .compact-solution:not([hidden]){animation:solution-in .2s ease-out}@keyframes solution-in{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}}
+    @media(max-width:760px){
+      #wizardDimensions .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      #wizardDimensions #productBaseField,#wizardDimensions #productHeightField{grid-column:auto!important}
+      #wizardReview .card-head,#wizardDimensions .card-head{margin-bottom:5px}
+      #wizardReview .wizard-review-visual{padding:4px 8px}
+      #view-ledwall .wizard-review-products{margin:0}
+      #solutionDetailsDialog{text-align:left;padding:14px}
+      .wizard-tabs .quote-tab{font-size:11px;padding:5px 8px}
+      #wizardReview .wizard-review-actions{margin-top:4px}
+    }
+    @media(max-width:760px) and (max-height:780px){
+      #view-ledwall[data-stage="1"] .wizard-steps{display:none}
+      #wizardDimensions,#wizardSolutions .compact-solution{padding:8px}
+      #wizardDimensions .card-head h2,#productResultsTitle{font-size:16px}
+      #wizardSolutions .solution-head img{height:30px}
+      #wizardSolutions .compact-solution{gap:4px}
+    }
+  }
+    @media screen {
+      #view-anagrafica .card-head button[data-go="ledwall"]{display:inline-flex!important;align-items:center;min-height:38px;padding:7px 10px}
+      #view-anagrafica .card-head{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+      @media(max-width:760px){#wizardManagement .wizard-costs{gap:4px}#wizardManagement .wizard-costs>div{padding:5px}}
+    }
   </style>
 </head>
 <body>
-  <div class="mobile-tabs no-print" id="mobileTabs"></div>
+  <div class="planner-navstrip no-print"><div class="mobile-tabs no-print" id="mobileTabs"></div>      <div class="db-status-card db-status-global no-print" aria-live="polite">
+
+        <details class="planner-tools"><summary>Opzioni Planner</summary><div class="db-status-actions">        <div>
+          <strong id="databaseStatusTitle">Seemax Database Online: listino locale</strong>
+          <span id="databaseStatusDetail">All'apertura il Planner prova a recuperare prezzi, promo, impostazioni e Patch Notes dal DATABASE SEEMAX.</span>
+        </div><button class="btn ghost" type="button" id="btnPlannerHome">Schermata iniziale</button><button class="btn primary" type="button" id="btnPlannerNewQuote">＋ Nuovo preventivo</button><button class="btn ghost" type="button" id="btnDatabaseRefresh">Aggiorna dati online</button><button class="btn ghost" type="button" id="btnOnlineArchiveLoad">📂 Carica Preventivo</button><button class="btn primary agent-access-ui" type="button" id="btnAgentLogin">LOGIN</button><button class="btn ghost agent-access-ui" type="button" id="btnAgentLogout" style="display:none">LOG OUT</button></div></details>
+      </div></div>
   <button class="btn primary tutorial-mobile-launch no-print" type="button" id="btnTutorialMobile">🎓 Tutorial</button>
   <div class="app">
     <aside class="sidebar no-print">
@@ -1166,24 +1343,18 @@
     </aside>
 
     <main class="main">
-      <header class="topbar no-print">
+      <header class="topbar no-print planner-titlebar">
         <div>
           <h1>Seemax Quotation Planner</h1>
           <p>Strumento professionale per quotazioni tecniche dettagliate e analisi di soluzioni finanziarie.</p>
         </div>
       </header>
 
-      <div class="db-status-card db-status-global no-print" aria-live="polite">
-        <div>
-          <strong id="databaseStatusTitle">Seemax Database Online: listino locale</strong>
-          <span id="databaseStatusDetail">All'apertura il Planner prova a recuperare prezzi, promo, impostazioni e Patch Notes dal DATABASE SEEMAX.</span>
-        </div>
-        <div class="db-status-actions"><button class="btn ghost" type="button" id="btnPlannerHome">← Opzioni Planner</button><button class="btn primary" type="button" id="btnPlannerNewQuote">＋ Nuovo preventivo</button><button class="btn ghost" type="button" id="btnDatabaseRefresh">Aggiorna dati online</button><button class="btn ghost" type="button" id="btnOnlineArchiveLoad">📂 Carica Preventivo</button><button class="btn primary agent-access-ui" type="button" id="btnAgentLogin">LOGIN</button><button class="btn ghost agent-access-ui" type="button" id="btnAgentLogout" style="display:none">LOG OUT</button></div>
-      </div>
+
 
       <section class="view active no-print" id="view-welcome" aria-labelledby="plannerWelcomeTitle">
         <div class="planner-welcome">
-          <header class="planner-welcome-hero"><span class="section-kicker">SEEMAX QUOTATION PLANNER</span><h2 id="plannerWelcomeTitle">Seleziona un opzione per continuare.</h2><p>Prepara una nuova offerta, riprendi il tuo lavoro o apri un calcolatore autonomo.</p></header>
+          <header class="planner-welcome-hero"><span class="section-kicker">SEEMAX QUOTATION PLANNER</span><h2 id="plannerWelcomeTitle">Seleziona un’opzione per continuare.</h2><p>Prepara una nuova offerta, riprendi il tuo lavoro o apri un calcolatore autonomo.</p></header>
           <div class="planner-welcome-options">
             <button type="button" class="planner-welcome-option primary-choice" id="btnWelcomeNewQuote"><span class="planner-welcome-icon" aria-hidden="true">＋</span><strong>NUOVO PREVENTIVO</strong><small id="plannerWelcomeNewHelp">Ripulisce il calcolatore, aggiorna i dati e recupera il numero successivo dal database.</small><em>Inizia una nuova offerta →</em></button>
             <button type="button" class="planner-welcome-option" id="btnWelcomeContinue"><span class="planner-welcome-icon" aria-hidden="true">✎</span><strong>CONTINUA A MODIFICARE</strong><small id="plannerContinueHelp">Riprendi il preventivo attualmente memorizzato nella sessione.</small><em>Continua il tuo lavoro →</em></button>
@@ -1200,24 +1371,31 @@
             <div class="card-head">
               <div>
                 <div class="section-kicker">Anagrafica</div>
-                <h2>Intestazione e Dati Informativi</h2>
-                <p>Compila i seguenti campi con i dati informativi richiesti.</p>
+                <h2>Dati cliente</h2>
+
               </div>
               <button class="btn soft" type="button" data-go="ledwall">Vai ai Prodotti →</button>
             </div>
-            <div class="form-grid">
-              <div class="field"><label class="label" for="agentName">Nome agente</label><input id="agentName" placeholder="Es. Mario Rossi" /></div>
-              <div class="field"><label class="label" for="agentCompany">Azienda / Brand</label><input id="agentCompany" value="LED LAB COMPANY - SEEMAX DISPLAY" readonly aria-readonly="true" /></div>
-              <div class="field"><label class="label" for="quoteNumber">Numero preventivo</label><input id="quoteNumber" readonly aria-readonly="true" inputmode="numeric" placeholder="Recupero dal database..." /><div class="help admin-quote-number-help">Gli amministratori possono impostare un numero libero; il valore iniziale resta il successivo disponibile.</div></div>
-              <div class="field"><label class="label" for="agentEmail">Email agente</label><input id="agentEmail" type="email" placeholder="email@agente.it" /></div>
-              <div class="field"><label class="label" for="agentPhone">Telefono agente</label><input id="agentPhone" placeholder="+39 ..." /></div>
+            <nav class="planner-data-tabs" aria-label="Sezioni anagrafica"><button type="button" class="btn soft" data-data-tab="Cliente" aria-controls="data-Cliente" aria-pressed="true">Cliente</button><button type="button" class="btn soft" data-data-tab="Contatti" aria-controls="data-Contatti" aria-pressed="false">Contatti</button><button type="button" class="btn soft" data-data-tab="Preventivo" aria-controls="data-Preventivo" aria-pressed="false">Preventivo</button></nav>
+            <section id="data-Cliente" class="form-grid data-group" aria-label="Cliente">
               <div class="field"><label class="label" for="clientCompany">Azienda cliente</label><input id="clientCompany" placeholder="Ragione sociale cliente" /></div>
               <div class="field"><label class="label" for="clientVat">P.IVA / C.F.</label><input id="clientVat" placeholder="Opzionale" /></div>
+            </section>
+            <section id="data-Contatti" class="form-grid data-group" aria-label="Contatti" hidden>
               <div class="field"><label class="label" for="clientName">Referente cliente</label><input id="clientName" placeholder="Nome e cognome" /></div>
               <div class="field"><label class="label" for="clientEmail">Email cliente</label><input id="clientEmail" type="email" placeholder="cliente@email.it" /></div>
               <div class="field"><label class="label" for="clientPhone">Telefono cliente</label><input id="clientPhone" placeholder="+39 ..." /></div>
+            </section>
+            <section id="data-Preventivo" class="form-grid data-group" aria-label="Preventivo" hidden>
+              <div class="field"><label class="label" for="quoteNumber">Numero preventivo</label><input id="quoteNumber" readonly aria-readonly="true" inputmode="numeric" placeholder="Recupero dal database..." /><div class="help admin-quote-number-help">Gli amministratori possono impostare un numero libero; il valore iniziale resta il successivo disponibile.</div></div>
               <div class="field"><label class="label" for="clientCity">Comune / località</label><input id="clientCity" placeholder="Comune installazione" /></div>
               <div class="field full"><label class="label" for="projectNotes">Note commerciali / operative</label><textarea id="projectNotes" placeholder="Annotazioni, contesto cliente, vincoli di installazione, condizioni particolari..."></textarea></div>
+              <div class="field"><label class="label" for="agentPhone">Telefono agente</label><input id="agentPhone" placeholder="+39 ..." /></div>
+            </section>
+            <div hidden>
+              <div class="field"><label class="label" for="agentName">Nome agente</label><input id="agentName" placeholder="Es. Mario Rossi" /></div>
+              <div class="field"><label class="label" for="agentCompany">Azienda / Brand</label><input id="agentCompany" value="LED LAB COMPANY - SEEMAX DISPLAY" readonly aria-readonly="true" /></div>
+              <div class="field"><label class="label" for="agentEmail">Email agente</label><input id="agentEmail" type="email" placeholder="email@agente.it" /></div>
             </div>
 
           </div>
@@ -1227,7 +1405,6 @@
       <section class="view" id="view-ledwall" data-title="Prodotti" data-subtitle="Configurazione guidata" data-icon="🛍️">
         <nav id="wizardActions" class="wizard-actions" aria-label="Navigazione configurazione"><button class="btn ghost" id="btnWizardBack" type="button">← Indietro</button><span id="wizardStepNote">Massimo 3 prodotti nello stesso preventivo</span><button class="btn primary" id="btnWizardNext" type="button">CONTINUA →</button></nav>
         <div id="wizardError" class="notice warn" role="alert" hidden></div>
-        <header class="wizard-hero"><div><span class="section-kicker">IL TUO PROSSIMO DISPLAY</span><h2>Una soluzione, passo dopo passo.</h2><p id="wizardIntro">Scegli i prodotti, configura i display e completa la tua offerta.</p></div><span class="wizard-hero-icon" aria-hidden="true">▦</span></header>
         <nav id="wizardSteps" class="wizard-steps" aria-label="Fasi configurazione"></nav>
         <section id="wizardSetup" class="card pad wizard-section">
           <div class="card-head"><div><div class="section-kicker">01 · PRODOTTI</div><h2>Quanti prodotti vuoi quotare?</h2><p>Prepara fino a tre prodotti, anche di tipologie diverse.</p></div></div>
@@ -1237,7 +1414,7 @@
         <div id="wizardWorkbench" hidden>
           <div class="wizard-tabs" id="ledQuoteTabs" aria-label="Prodotti del preventivo"></div>
           <section id="wizardDimensions" class="card pad wizard-section">
-            <div class="card-head"><div><div class="section-kicker">02 · MISURE E SOLUZIONI</div><h2 id="productConfigTitle">Configura il display</h2><p id="productConfigIntro">Imposta le misure e scegli una soluzione tra le card.</p></div></div>
+            <div class="card-head"><div><div class="section-kicker">02 · MISURE E SOLUZIONI</div><h2 id="productConfigTitle">Configura il display</h2><p id="productConfigIntro">Imposta le misure e scegli una soluzione tra le card.</p></div><button class="btn ghost" type="button" id="btnResetLed">Ripristina</button></div>
             <div class="wizard-dimensions-grid">
               <div class="form-grid">
                 <div class="field full product-config-field is-hidden" id="specialProductField"><label class="label" for="specialProductSelect">Prodotto</label><select id="specialProductSelect"></select><div class="help" id="specialProductHelp"></div></div>
@@ -1245,27 +1422,27 @@
                 <div class="field product-config-field" id="productHeightField"><label class="label" for="ledHeight">Altezza (cm)</label><input id="ledHeight" type="number" min="1" step="1" placeholder="Es. 150" /></div>
                 <div class="field full product-config-field is-hidden" id="productQuantityField"><label class="label" for="productQuantity">Quantità</label><input id="productQuantity" type="number" min="1" step="1" value="1" /><div class="help">Numero di pezzi da includere nel preventivo.</div></div>
                 <div class="field full product-config-field" id="productBifField"><label class="label" for="ledConfiguration">Configurazione</label><select id="ledConfiguration"><option value="mono">Monofacciale</option><option value="bif">Bifacciale</option></select><input id="ledBif" type="checkbox" hidden /></div>
-                <div class="field full"><button class="btn ghost" type="button" id="btnResetLed">Ripristina questo prodotto</button></div>
+
               </div>
               <div class="led-build-scene" id="ledBuildScene" role="img" aria-label="Anteprima animata display monofacciale">
                 <div class="led-build-shadow"></div><div class="led-build-object"><div class="led-build-face led-build-front"><i></i><b>SEEMAX</b></div><div class="led-build-face led-build-back"><i></i><b>SEEMAX</b></div></div>
-                <span id="ledBuildCaption">Monofacciale · la tua visione prende forma</span>
+                <span id="ledBuildCaption">Monofacciale · lato A</span>
               </div>
             </div>
             <div id="ledInputNotice" role="status"></div>
           </section>
           <section id="wizardSolutions" class="wizard-section" aria-labelledby="productResultsTitle">
             <div class="result-toolbar"><div><div class="section-kicker">SOLUZIONI DISPONIBILI</div><h2 id="productResultsTitle">Scegli il tuo Ledwall</h2></div><div class="small" id="resultsCount">Inserisci le misure</div></div>
-            <div id="ledAlert"></div><div class="cards-grid" id="ledResults"></div>
-            <div class="solutions-action"><button type="button" class="btn primary" id="btnAfterSolutions">GESTIONE PRODOTTO →</button></div>
+            <nav id="solutionPages" aria-label="Sfoglia soluzioni" hidden><button type="button" class="btn ghost" id="prevSolution" aria-label="Soluzioni precedenti">‹</button><span id="solutionPageLabel" aria-live="polite"></span><button type="button" class="btn ghost" id="nextSolution" aria-label="Soluzioni successive">›</button></nav><div id="ledAlert"></div><div class="cards-grid" id="ledResults"></div>
+            
           </section>
           <section id="wizardManagement" class="card pad wizard-section" hidden>
-            <div class="card-head"><div><div class="section-kicker">03 · GESTIONE PRODOTTO</div><h2>Come prepariamo il tuo ordine?</h2><p>Staffaggio, consegna e installazione per ciascun prodotto.</p></div><span class="placeholder-badge" id="orderPricingLabel">Servizi · IVA esclusa</span></div>
+            <div class="card-head"><div><div class="section-kicker">03 · GESTIONE PRODOTTO</div><h2>Gestione prodotto</h2><p>Staffaggio, consegna e installazione per ciascun prodotto.</p></div><span class="placeholder-badge" id="orderPricingLabel">Servizi · IVA esclusa</span></div>
             <div class="wizard-management-grid">
-              <div><button class="btn soft staff-toggle" id="btnStaffaggio" type="button" aria-expanded="false" aria-controls="staffaggioPanel"><strong>Scegli staffaggio</strong><span id="staffaggioCurrent">Nessuno</span><i aria-hidden="true"></i></button>
-                <div id="staffaggioPanel" class="staff-panel" hidden><label class="label" for="ledStaffaggio">Seleziona staffaggio</label><select id="ledStaffaggio"><option value="parete">Per parete</option><option value="bandiera">Per bandiera</option><option value="totem">Totem (a vetrina)</option><option value="palo">Su pali esistenti</option><option value="nessuno" selected>Nessuno</option></select><p class="help" id="staffaggioPrice"></p></div>
+              <div><button class="btn soft staff-toggle" id="btnStaffaggio" type="button" aria-expanded="false" aria-controls="staffaggioPanel"><strong>Scegli staffaggio</strong><span id="staffaggioCurrent">Scelta obbligatoria</span><i aria-hidden="true"></i></button>
+                <div id="staffaggioPanel" class="staff-panel" hidden><label class="label" for="ledStaffaggio">Seleziona staffaggio</label><select id="ledStaffaggio"><option value="" disabled selected>Seleziona lo staffaggio…</option><option value="parete">Per parete</option><option value="bandiera">Per bandiera</option><option value="totem">Totem (a vetrina)</option><option value="palo">Su pali esistenti</option><option value="nessuno">Nessuno</option></select><p class="help" id="staffaggioPrice"></p></div>
               </div>
-              <div><div class="label">Gestione ordine</div><div class="order-choices" role="group" aria-label="Gestione ordine"><button type="button" data-order-mode="shipping"><span aria-hidden="true">▰</span><strong>SPEDIZIONE</strong><small>Consegna in tutta Italia</small></button><button type="button" data-order-mode="installation"><span aria-hidden="true">⚒</span><strong>INSTALLAZIONE</strong><small>Installazione e trasferta</small></button><button type="button" data-order-mode="pickup"><span aria-hidden="true">▣</span><strong>RITIRO CLIENTE</strong><small>Nessun costo di consegna</small></button></div></div>
+              <p id="wallRestriction" class="help" hidden>La posa a parete non è disponibile per un display bifacciale.</p><div id="orderModeChoices" hidden><div class="label">Gestione ordine</div><div class="order-choices" role="group" aria-label="Gestione ordine"><button type="button" data-order-mode="shipping"><span aria-hidden="true">▰</span><strong>SPEDIZIONE</strong><small>Consegna in tutta Italia</small></button><button type="button" data-order-mode="installation"><span aria-hidden="true">⚒</span><strong>INSTALLAZIONE</strong><small>Installazione e trasferta</small></button><button type="button" data-order-mode="pickup"><span aria-hidden="true">▣</span><strong>RITIRO CLIENTE</strong><small>Nessun costo di consegna</small></button></div></div>
               <div id="wizardProvinceField" hidden><label class="label" for="ledProvince" id="wizardProvinceLabel">Provincia di consegna</label><select id="ledProvince"></select><div class="help" id="provinceHelp"></div></div>
               <label id="mountTypeField" hidden>Tipo di posa senza fornitura dello staffaggio<select id="mountType"><option value="">Seleziona il tipo di posa</option><option value="parete">A parete</option><option value="bandiera">A bandiera</option><option value="palo">Su pali esistenti</option><option value="totem">Totem (a vetrina)</option></select></label>
               <div id="serviceWarning" class="notice warn" hidden><p role="alert" id="serviceWarningText"></p><button class="btn soft" type="button" id="confirmServiceWarning">Conferma</button></div>
@@ -1277,11 +1454,14 @@
             <div class="card-head"><div><div class="section-kicker">04 · PROVVIGIONE</div><h2>Completa il valore della tua offerta.</h2><p>Inserisci la provvigione per ogni prodotto. Puoi lasciare zero.</p></div></div>
             <div id="wizardCommissionProduct" class="commission-product"></div>
             <label class="field wizard-count"><span class="label" for="ledCommission">Valore provvigionale (€ · IVA esclusa)</span><input id="ledCommission" type="number" min="0" step="0.01" value="0" /></label>
+            <details class="commission-services"><summary>Dettaglio servizi</summary><div id="commissionServices" class="wizard-costs"></div></details>
             <div id="wizardCommissionTotal" class="wizard-total" aria-live="polite"></div>
           </section>
         </div>
+        <dialog id="solutionDetailsDialog" aria-labelledby="solutionDetailTitle" class="planner-options-dialog"><div class="detail-title"><h2 id="solutionDetailTitle">Dettagli prodotto</h2><button class="btn ghost" type="button" id="closeSolutionDetails" aria-label="Chiudi dettagli">Chiudi ×</button></div><div id="solutionDetailBody"></div></dialog>
         <section id="wizardReview" class="wizard-section" hidden>
-          <div class="card-head"><div><div class="section-kicker">05 · RIEPILOGO PRODOTTI</div><h2>La tua offerta prende forma.</h2><p>Controlla prodotti e servizi, poi scegli come proseguire.</p></div></div>
+          <div class="card-head"><div><div class="section-kicker">05 · RIEPILOGO PRODOTTI</div><h2>Riepilogo preventivo</h2><p id="reviewClient"></p></div></div>
+          <nav id="reviewProductTabs" aria-label="Prodotto nel riepilogo"></nav>
           <div id="wizardReviewProducts" class="wizard-review-products"></div>
           <div id="wizardReviewTotal" class="wizard-total"></div>
           <div class="wizard-review-actions"><button class="btn primary" type="button" id="btnLedToGrenke">CALCOLA NOLEGGIO</button><button class="btn soft" type="button" id="btnLedToIfis">CALCOLA LEASING</button><button class="btn dark" type="button" id="btnWizardSale">PROCEDI CON LA VENDITA →</button></div>
@@ -1888,7 +2068,7 @@
       quickFinance:false,
       activeLedQuoteIndex:0,
       ledQuotes:[{
-        productFamily:'LEDWALL', productId:'', quantity:'1', base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.28.0',staffType:'nessuno',orderMode:'',manualClientPrices:{},
+        productFamily:'LEDWALL', productId:'', quantity:'1', base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.28.0',staffType:'',solutionChoice:'',orderMode:'',manualClientPrices:{},
         ledResults:[], allLedResults:[], showPotentialSolutions:false, selectedLedIndex:null
       }],
       ledResults:[],
@@ -4030,6 +4210,13 @@
     }
 
     function initNavigation(){
+      document.querySelectorAll('[data-data-tab]').forEach(button => button.addEventListener('click',() => {
+        document.querySelectorAll('[data-data-tab]').forEach(tab => {
+          const active = tab === button;
+          tab.setAttribute('aria-pressed',String(active));
+          $('data-' + tab.dataset.dataTab).hidden = !active;
+        });
+      }));
       const side = $('sideNav');
       const mobile = $('mobileTabs');
       const renderBtn = (v, compact=false) => compact
@@ -4065,6 +4252,15 @@
       id = normalizeViewId(id);
       if(quotationSaveBusy) return;
       if(state.quickFinance && !['grenke','ifis'].includes(id)) leaveQuickFinance(false);
+      if(wizardReady && state.plannerStarted && ['summary','commercial'].includes(id)){
+        const missing = state.ledQuotes.findIndex(q => !confirmedProduct(q));
+        const unmanaged = state.ledQuotes.findIndex(q => !managedProduct(q));
+        if(missing >= 0 || unmanaged >= 0){
+          setActiveLedQuote(missing >= 0 ? missing : unmanaged);
+          setWizardStage(missing >= 0 ? 1 : 2);
+          id = 'ledwall';
+        }
+      }
       if(id === 'commercial'){ setWizardStage(4); id = 'ledwall'; }
       if(!state.plannerStarted && !(state.quickFinance && ['grenke','ifis'].includes(id))) id = 'welcome';
       if(!handleLiteFinanceNavigation(id)) return;
@@ -4073,6 +4269,8 @@
         if(id === 'grenke'){ state.financeProvider = 'grenke'; if($('printFinanceGrenke')) $('printFinanceGrenke').checked = true; }
       }
       syncLiteFinanceCheckboxes();
+      const toolsMenu = document.querySelector('.planner-tools');
+      if(toolsMenu) toolsMenu.open = false;
       state.view = id;
       if(id !== 'welcome' && !state.quickFinance) state.resumeView = id;
       if(id === 'welcome') updatePlannerWelcome();
@@ -4138,7 +4336,7 @@
       productFamily = normalizeProductFamily(productFamily);
       return {
         productFamily, productId:'', quickProductId:'', quantity:'1', familyDrafts:{},
-        base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.28.0',staffType:'nessuno',orderMode:'',manualClientPrices:{},
+        base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.28.0',staffType:'',solutionChoice:'',orderMode:'',manualClientPrices:{},
         ledResults:[], allLedResults:[], showPotentialSolutions:false, selectedLedIndex:null
       };
     }
@@ -4175,7 +4373,12 @@
       q.quantity = $('productQuantity') ? $('productQuantity').value : (q.quantity || '1');
       q.base = $('ledBase') ? $('ledBase').value : '';
       q.altezza = $('ledHeight') ? $('ledHeight').value : '';
-      q.bif = $('ledBif') ? $('ledBif').checked : false;
+      const nextBif = !!$('ledBif')?.checked;
+      if(nextBif && !q.bif){
+        if(q.staffType === 'parete'){ q.staffType = ''; q.orderMode = ''; q.serviceConsent = ''; }
+        if(q.mountType === 'parete'){ q.mountType = ''; q.serviceConsent = ''; }
+      }
+      q.bif = nextBif;
       q.install = $('ledInstall') ? $('ledInstall').value : 'personalizza';
       q.installCustom = $('ledInstallCustom') ? $('ledInstallCustom').value : '0';
       q.province = $('ledProvince') ? $('ledProvince').value : 'Catania';
@@ -4188,6 +4391,8 @@
 
     function loadActiveLedQuoteToForm(){
       const q = activeLedQuote();
+      $('staffaggioPanel').hidden = true;
+      $('btnStaffaggio').setAttribute('aria-expanded','false');
       q.productFamily = normalizeProductFamily(q.productFamily);
       applyProductFamilyUi(q);
       if($('specialProductSelect') && q.productFamily !== 'LEDWALL') $('specialProductSelect').value = q.productId || '';
@@ -4217,7 +4422,7 @@
       const wrap = $('ledQuoteTabs');
       if(!wrap) return;
       wrap.innerHTML = state.ledQuotes.map((q, i) => {
-        const selected = q.selectedLedIndex !== null && q.ledResults && q.ledResults[q.selectedLedIndex];
+        const selected = confirmedProduct(q);
         const active = i === state.activeLedQuoteIndex;
         const family = PRODUCT_FAMILY_META[normalizeProductFamily(q.productFamily)];
         return `<button class="quote-tab ${active ? 'active' : ''} ${selected ? 'is-ready' : ''}" type="button" data-led-quote="${i}"><span class="q-status"></span>${safe(family.icon)} Prodotto ${i + 1}${selected ? ' · pronto' : ''}</button>`;
@@ -4242,6 +4447,7 @@
       if(index < 0 || index >= state.ledQuotes.length || index === state.activeLedQuoteIndex) return;
       saveActiveLedQuoteFromForm();
       state.activeLedQuoteIndex = index;
+      solutionPage = 0;
       loadActiveLedQuoteToForm();
       updateSideStatus();
     }
@@ -4640,7 +4846,7 @@
       if(hasCompatible){
         const hiddenCount = Math.max(0, results.length - compatibleResults.length);
         if(hiddenCount > 0){
-          alertHtml = `<div class="notice success">Sono visibili solo le soluzioni compatibili con la misura inserita. <button class="btn soft" type="button" data-toggle-potentials style="margin-left:8px;padding:8px 10px">${state.showPotentialSolutions ? 'SOLUZIONI MIGLIORI' : 'ALTRE SOLUZIONI'}</button></div>`;
+          alertHtml = `<div class="notice success">Misura compatibile. <button class="btn soft" type="button" data-toggle-potentials style="margin-left:8px;padding:8px 10px">${state.showPotentialSolutions ? 'SOLUZIONI MIGLIORI' : 'ALTRE SOLUZIONI'}</button></div>`;
         }
       } else if(rotatedMatches.length > 0){
         alertHtml = '<div class="notice warn">⚠️ È possibile ruotare alcuni cabinet verticali in orientamento orizzontale per ottenere questa misura, ma non è consigliato.</div>';
@@ -4649,9 +4855,17 @@
       }
       const insufficient = state.ledResults.filter(result => stockAvailabilityForResult(result).some(line => line.richiesti > line.disponibili));
       if(insufficient.length){
-        alertHtml += `<div class="notice warn" style="margin-top:8px"><strong>⚠️ Disponibilità di magazzino:</strong> ${insufficient.length === state.ledResults.length ? 'nessuna delle soluzioni visualizzate dispone attualmente di tutti i cabinet richiesti.' : insufficient.length + ' soluzione/i superano la giacenza disponibile.'} Il preventivo resta comunque realizzabile.</div>`;
+        alertHtml += `<div class="notice warn" style="margin-top:8px"><strong>⚠️ Disponibilità di magazzino:</strong> ${insufficient.length === state.ledResults.length ? 'cabinet insufficienti per tutte le soluzioni.' : insufficient.length + ' soluzione/i superano la giacenza disponibile.'}</div>`;
       }
       $('ledAlert').innerHTML = alertHtml;
+      if(insufficient.length && $('ledAlert').lastElementChild){
+        const note = $('ledAlert').lastElementChild;
+        const details = document.createElement('details');
+        details.className = 'stock-disclosure';
+        details.innerHTML = '<summary>Giacenza insufficiente · ' + insufficient.length + ' soluzioni</summary>';
+        note.replaceWith(details);
+        details.append(note);
+      }
       saveActiveLedQuoteFromForm();
       renderLedwall();
       updateSideStatus();
@@ -4757,7 +4971,7 @@
       state.ledResults = [result];
       state.selectedLedIndex = 0;
       $('ledAlert').innerHTML = stockAvailabilityForResult(result).some(line => line.richiesti > line.disponibili)
-        ? '<div class="notice warn"><strong>⚠️ Disponibilità di magazzino insufficiente.</strong> Il preventivo resta comunque realizzabile.</div>'
+        ? '<div class="notice warn"><strong>⚠️ Disponibilità di magazzino insufficiente.</strong></div>'
         : '';
       saveActiveLedQuoteFromForm();
       renderLedwall();
@@ -4927,6 +5141,55 @@
       if(rerender) renderLedwall();
     }
 
+    let solutionPage = 0;
+    function pageSize(){
+      // The embedded Planner can be narrower than the browser window.
+      const width = $('ledResults').clientWidth || window.innerWidth;
+      return width < 680 ? 1 : 2;
+    }
+    function renderSolutionPage(){
+      const cards = Array.from($('ledResults').querySelectorAll('[data-solution-card]'));
+      const size = pageSize();
+      const last = Math.max(0,Math.ceil(cards.length / size) - 1);
+      solutionPage = Math.max(0,Math.min(last,solutionPage));
+      const first = solutionPage * size;
+      cards.forEach((card,i) => { card.hidden = i < first || i >= first + size; });
+      $('ledResults').style.gridTemplateColumns = 'repeat(' + Math.min(size,cards.length || 1) + ', minmax(0,1fr))';
+      $('solutionPages').hidden = last === 0;
+      $('prevSolution').disabled = solutionPage === 0;
+      $('nextSolution').disabled = solutionPage === last;
+      $('solutionPageLabel').textContent = size === 1 ? 'Soluzione ' + (first+1) + ' di ' + cards.length : (first+1) + '–' + Math.min(first+size,cards.length) + ' di ' + cards.length;
+    }
+    function openSolutionDetails(index){
+      const r = state.ledResults[index];
+      if(!r) return;
+      const dialog = $('solutionDetailsDialog');
+      $('solutionDetailTitle').textContent = r.nome;
+      $('solutionDetailBody').innerHTML = productCardHtml(r,index,true);
+      const input = $('solutionDetailBody').querySelector('[data-admin-client-price]');
+      if(input){
+        input.addEventListener('input',() => updateAdminClientPrice(index,input.value,false));
+        input.addEventListener('change',() => {
+          updateAdminClientPrice(index,input.value,true);
+          openSolutionDetails(index);
+          showDetailTab('commercial');
+        });
+      }
+      $('solutionDetailBody').querySelectorAll('[data-detail-tab]').forEach(button => button.onclick = () => showDetailTab(button.dataset.detailTab));
+      showDetailTab('technical');
+      if(!dialog.open) dialog.showModal();
+    }
+    function showDetailTab(name){
+      $('solutionDetailBody').querySelectorAll('[data-detail-tab]').forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.detailTab === name)));
+      $('solutionDetailBody').querySelectorAll('[data-detail-pane]').forEach(pane => {pane.hidden = pane.dataset.detailPane !== name;});
+    }
+    function setupSolutionPages(){
+      $('prevSolution').onclick = () => { solutionPage--; renderSolutionPage(); };
+      $('nextSolution').onclick = () => { solutionPage++; renderSolutionPage(); };
+      $('closeSolutionDetails').onclick = () => $('solutionDetailsDialog').close();
+      window.addEventListener('resize',renderSolutionPage);
+    }
+
     function renderLedwall(){
       renderLedQuoteTabs();
       renderProductWizard();
@@ -4938,11 +5201,14 @@
       const isReady = family === 'LEDWALL' ? !!(num('ledBase') && num('ledHeight')) : (usesQuantity ? num('productQuantity') >= 1 : !!(num('ledBase') && num('ledHeight')));
       const activeSelected = getSelectedLed();
       const selectedList = selectedLedQuotes();
-      $('btnLedToGrenke').disabled = selectedList.length === 0;
-      if($('btnLedToIfis')) $('btnLedToIfis').disabled = selectedList.length === 0;
+      const financeBlocked = !selectedList.length || (wizardStage === 4 && (!wizardAllSelected() || !wizardAllManaged()));
+      $('btnLedToGrenke').disabled = financeBlocked;
+      if($('btnLedToIfis')) $('btnLedToIfis').disabled = financeBlocked;
       $('btnImportAgain').disabled = selectedList.length === 0;
       if($('btnIfisImportLed')) $('btnIfisImportLed').disabled = selectedList.length === 0;
       if(!isReady || !state.ledResults.length){
+        $('solutionPages').hidden = true;
+        solutionPage = 0;
         const currentInstallMode = $('ledInstall') ? $('ledInstall').value : 'personalizza';
         const fixedInstallOption = !quoteUsesStandardInstallation(q) ? quoteInstallationOption(q, currentInstallMode) : null;
         const installNoticeText = !quoteSupportsInstallation(q)
@@ -4973,12 +5239,16 @@
           : `<div class="notice">Prodotto ${state.activeLedQuoteIndex + 1}: impatto installazione applicato <strong>${installImpactLabel(installSequenceIndex(state.activeLedQuoteIndex))}</strong>.</div>`;
       $('resultsCount').textContent = family === 'LEDWALL' && state.allLedResults.length !== state.ledResults.length ? `${state.ledResults.length} di ${state.allLedResults.length} soluzioni` : (state.ledResults.length === 1 ? '1 prodotto' : `${state.ledResults.length} soluzioni`);
       $('ledResults').innerHTML = state.ledResults.map((r,i) => productCardHtml(r,i)).join('');
-      document.querySelectorAll('[data-select-led]').forEach(btn => btn.addEventListener('click', () => {state.selectedLedIndex = Number(btn.dataset.selectLed); saveActiveLedQuoteFromForm(); renderLedwall(); updateSideStatus();}));
+      renderSolutionPage();
+      document.querySelectorAll('[data-select-led]').forEach(btn => btn.addEventListener('click', () => {
+        state.selectedLedIndex = Number(btn.dataset.selectLed);
+        saveActiveLedQuoteFromForm();
+        q.solutionChoice = solutionSignature(q,wizardSelected(q));
+        updateSideStatus();
+        void nextWizardStage();
+      }));
       document.querySelectorAll('[data-transfer-led]').forEach(btn => btn.addEventListener('click', () => {state.selectedLedIndex = Number(btn.dataset.transferLed); saveActiveLedQuoteFromForm(); transferLedToGrenke();}));
-      document.querySelectorAll('[data-admin-client-price]').forEach(input => {
-        input.addEventListener('input', () => updateAdminClientPrice(Number(input.dataset.adminClientPrice), input.value, false));
-        input.addEventListener('change', () => updateAdminClientPrice(Number(input.dataset.adminClientPrice), input.value, true));
-      });
+      document.querySelectorAll('[data-product-details]').forEach(button => button.onclick = () => openSolutionDetails(Number(button.dataset.productDetails)));
       document.querySelectorAll('[data-toggle-potentials]').forEach(btn => {
         btn.onclick = () => {
           const hasCompatible = state.allLedResults.some(r => r.perfectMatch);
@@ -4998,8 +5268,8 @@
       updateQuickCommercialValues();
     }
 
-    function productCardHtml(r,i){
-      const selected = state.selectedLedIndex === i;
+    function productCardHtml(r,i,details=false){
+      const selected = state.selectedLedIndex === i && confirmedProduct(activeLedQuote());
       const isSpecial = normalizeProductFamily(r.productFamily) !== 'LEDWALL';
       const isUnit = String(r.tipoCalcolo || '').toUpperCase() === 'UNITA';
       const status = isSpecial ? ['Prodotto configurato','green'] : r.unified ? ['Unificato','cyan'] : r.perfectMatch ? ['Misura perfetta','green'] : r.rotatedMatch ? ['Rotazione','yellow'] : ['Sconsigliato','red'];
@@ -5024,39 +5294,24 @@
       const measureMetric = r.displayWidth && r.displayHeight
         ? `<div class="pm"><span>${isUnit ? 'Misura prodotto' : 'Misura realizzabile'}</span><strong>${r.displayWidth} × ${r.displayHeight} cm</strong></div>`
         : `<div class="pm"><span>Formato</span><strong>${safe(r.formatoLabel || 'Predefinito')}</strong></div>`;
-      const pixelMetric = r.pixelBase && r.pixelHeight ? `<div class="pm"><span>Resa in pixel</span><strong>${r.pixelBase.toLocaleString('it-IT')} × ${r.pixelHeight.toLocaleString('it-IT')}</strong></div>` : '';
+      const pixelMetric = r.pixelBase && r.pixelHeight ? `<div class="pm"><span>Pixel per faccia</span><strong>${r.pixelBase.toLocaleString('it-IT')} × ${r.pixelHeight.toLocaleString('it-IT')}</strong></div>` : '';
       const staffMetric = '<div class="pm"><span>Staffaggio</span><strong>' + serviceAmount(r.staffaggioCost,r.bracketPending) + '</strong><small>' + safe(r.staffaggioLabel || 'Nessuno') + '</small></div>';
       const installationMetric = `<div class="pm"><span>Installazione</span><strong>${r.installPending ? 'DA DEFINIRE' : fmtEuro0(r.margineInstallazione)}</strong><small>${r.installationFixed ? safe(r.installLabel) + ' · costo fisso' : (r.installAutonoma ? 'Valore autonomo inserito manualmente · nessun impatto applicato' : `Base ${fmtEuro0(r.installazioneBase)} · impatto ${r.installImpactLabel}`)}</small></div>`;
-      const layoutDetails = r.layout ? `<details class="schema"><summary>Visualizza schema moduli</summary><div class="layout-box" data-stock-layout="${i}">${layoutHtml(r)}</div></details>` : '';
-      return `
-        <article style="--card-index:${i}" class="product-card ${selected ? 'selected' : ''} ${r.unified ? 'unified' : ''} ${promoVisible ? 'has-promo' : ''}">
-          <img class="product-thumb" src="${productImageFor(r.nome)}" alt="${safe(r.nome)}" />
-          <div class="product-top">
-            <div class="product-title"><div class="prod-icon">${r.icon}</div><div><span class="tag ${status[1]}">${status[0]}</span><h3>${safe(r.nome)}</h3></div></div>
-            <div class="product-badges">${promoVisible ? '<span class="tag promo">🔥 IN SCONTO!</span>' : ''}${r.isBestPrice ? '<span class="tag green">Best price</span>' : ''}</div>
-          </div>
-          <div class="prod-spec">${specText}${r.bifacciale ? ' · Bifacciale' : ''}</div>
-          <p class="prod-desc">${safe(PRODUCT_DESCRIPTIONS[r.nome] || r.info || '')}</p>
-          ${unifiedText}
-          ${stockText}
-          ${autonomaText}
-          <div class="product-metrics">
-            <div class="pm"><span>${quantityLabel}</span><strong data-stock-count="${i}">${r.totalCab.toLocaleString('it-IT')}</strong></div>
-            ${adminPriceMetrics}
-            ${measureMetric}
-            ${pixelMetric}
-            ${staffMetric}
-            ${installationMetric}
-            <div class="pm"><span>${r.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta'}</span><strong>${serviceAmount(r.margineKm,r.travelPending)}</strong></div>
-            <div class="pm"><span>Provvigione</span><strong>${fmtEuro0(r.provvigione || 0)}</strong></div>
-            ${detailsAdmin}
-          </div>
-          ${layoutDetails}
-          <div class="actions">
-            <button class="btn ${selected ? 'dark' : 'ghost'}" type="button" data-select-led="${i}">${selected ? 'Selezionato' : 'Seleziona'}</button>
-            <button class="compare-icon" type="button" data-compare-led="${i}" ${pixelModelFor(r) ? '' : 'hidden'} aria-label="Compara ${safe(r.nome)} in Pixel Lab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h6v13H4zM14 3h6v13h-6zM8 21h8M12 18v3"/></svg>COMPARA</button>
-          </div>
-        </article>`;
+      const layoutDetails = !!r.layout;
+      if(details){
+        return `<div class="detail-tabs"><button type="button" class="btn soft" data-detail-tab="technical">Tecnica</button><button type="button" class="btn soft" data-detail-tab="commercial">Commerciale</button>${layoutDetails ? '<button type="button" class="btn soft" data-detail-tab="modules">Moduli</button>' : ''}</div>
+          <section data-detail-pane="technical"><p>${safe(PRODUCT_DESCRIPTIONS[r.nome] || r.info || '')}</p><p>${safe(specText)} · ${safe(ledFaceLabel(r))}</p><div class="product-metrics">${measureMetric}${pixelMetric}<div class="pm"><span>${quantityLabel}</span><strong data-stock-count="${i}">${r.totalCab}</strong></div></div>${unifiedText}${stockText}</section>
+          <section data-detail-pane="commercial" hidden><div class="product-metrics">${adminPriceMetrics}${staffMetric}${installationMetric}
+          <div class="pm"><span>${r.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta'}</span><strong>${serviceAmount(r.margineKm,r.travelPending)}</strong></div>
+          <div class="pm"><span>Provvigione</span><strong>${fmtEuro0(r.provvigione || 0)}</strong></div>${detailsAdmin}</div>${autonomaText}</section>
+          ${layoutDetails ? '<section data-detail-pane="modules" hidden><div class="layout-box" data-stock-layout="'+i+'">'+layoutHtml(r)+'</div></section>' : ''}`;
+      }
+      return `<article data-solution-card style="--card-index:0" class="product-card compact-solution ${selected ? 'selected' : ''}">
+        <div class="solution-head"><img src="${productImageFor(r.nome)}" alt=""><div><h3>${safe(r.nome)}</h3><span class="tag ${status[1]}">${status[0]}</span></div></div>
+        <div class="solution-price"><span>${admin ? 'Prezzo cliente' : safe(APP_CONFIG.priceLabel)}</span>${renderPriceValue(price, originalPrice, mainPricePromo)}${promoVisible ? '<small>Promo</small>' : ''}</div>
+        <div class="solution-specs">${measureMetric}${pixelMetric}<div class="pm"><span>${quantityLabel}</span><strong data-stock-count="${i}">${r.totalCab.toLocaleString('it-IT')}</strong></div></div>
+        <div class="solution-links"><button class="btn ghost" type="button" data-product-details="${i}">Dettagli tecnici</button><button type="button" class="btn soft" data-compare-led="${i}" ${pixelModelFor(r) ? '' : 'hidden'} aria-label="Compara ${safe(r.nome)} in Pixel Lab">Compara</button></div>
+        <button class="btn primary select-solution" type="button" data-select-led="${i}">SELEZIONA PRODOTTO</button></article>`;
     }
 
     function layoutHtml(r){
@@ -5934,6 +6189,7 @@
 
     function openPracticeTypeModal(){
       if(!selectedLedQuotes().length){ sqpAlert('Seleziona almeno un prodotto prima di inserire la pratica.', {title:'Prodotto mancante'}); return; }
+      if(!wizardAllSelected() || !wizardAllManaged()){ openProductsView(); setWizardStage(wizardAllSelected() ? 2 : 1); return; }
       if(!agentLoggedIn()){
         sqpAlert('Per inviare la pratica al gestionale devi prima effettuare l’Accesso Agente nel S.Q.P.', {title:'Accesso richiesto'}).then(openAgentLoginModal);
         return;
@@ -5978,6 +6234,7 @@
     }
 
     async function createPracticeFromSummary(type){
+      if(!wizardAllSelected() || !wizardAllManaged()){ openProductsView(); setWizardStage(wizardAllSelected() ? 2 : 1); return; }
       if(!agentLoggedIn()){ closePracticeTypeModal(); openAgentLoginModal(); return; }
       closePracticeTypeModal();
       showPersistentCalcLoading('Inserimento pratica', 'Trasferimento di cliente, valori e cabinet al gestionale...');
@@ -6172,7 +6429,7 @@
     }
 
     function waitForQuoteImagesThenPrint(){
-      const incomplete = state.ledQuotes.findIndex(q => q.pricingVersion === PLANNER_ORDER_PRICING.version && !managedProduct(q));
+      const incomplete = state.ledQuotes.findIndex(q => incompatibleWall(q) || (q.pricingVersion === PLANNER_ORDER_PRICING.version && !managedProduct(q)));
       if(incomplete >= 0){
         setView('ledwall'); setActiveLedQuote(incomplete); setWizardStage(2);
         wizardError('Completa la gestione ordine e conferma gli eventuali servizi da definire prima della stampa.');
@@ -6528,7 +6785,7 @@
         const picked = item.selectedLedIndex !== null && item.ledResults && item.ledResults[item.selectedLedIndex] ? item.ledResults[item.selectedLedIndex] : null;
         familyDrafts[family] = {productId:item.productId || '', quickProductId:item.quickProductId || '', quantity:item.quantity || '1', base:item.base || '', altezza:item.altezza || '', bif:!!item.bif, install:item.install || 'personalizza', installCustom:item.installCustom || '0', province:item.province || 'Catania', commission:item.commission || '0', selectedResultKey:picked ? ledResultKey(picked) : (item.selectedResultKey || null)};
       });
-      return {pricingVersion:q.pricingVersion || '', staffType:q.staffType || 'nessuno', orderMode:q.orderMode || '', mountType:q.mountType || '', serviceConsent:q.serviceConsent || '', manualClientPrices:q.manualClientPrices || {}, selectedIdentity:selected ? resultIdentity(selected) : (q.selectedIdentity || ''), productFamily:normalizeProductFamily(q.productFamily), productId:q.productId || '', quickProductId:q.quickProductId || '', quantity:q.quantity || '1', base:q.base || '', altezza:q.altezza || '', bif:!!q.bif, install:q.install || 'personalizza', installCustom:q.installCustom || '0', province:q.province || (q.pricingVersion ? '' : 'Catania'), commission:q.commission || '0', showPotentialSolutions:!!q.showPotentialSolutions, selectedResultKey:selected ? ledResultKey(selected) : null, familyDrafts};
+      return {solutionChoice:q.solutionChoice,pricingVersion:q.pricingVersion || '', staffType:q.staffType || '', orderMode:q.orderMode || '', mountType:q.mountType || '', serviceConsent:q.serviceConsent || '', manualClientPrices:q.manualClientPrices || {}, selectedIdentity:selected ? resultIdentity(selected) : (q.selectedIdentity || ''), productFamily:normalizeProductFamily(q.productFamily), productId:q.productId || '', quickProductId:q.quickProductId || '', quantity:q.quantity || '1', base:q.base || '', altezza:q.altezza || '', bif:!!q.bif, install:q.install || 'personalizza', installCustom:q.installCustom || '0', province:q.province || (q.pricingVersion ? '' : 'Catania'), commission:q.commission || '0', showPotentialSolutions:!!q.showPotentialSolutions, selectedResultKey:selected ? ledResultKey(selected) : null, familyDrafts};
     }
 
     function collectDraftPayload(name, existingId){
@@ -6562,7 +6819,7 @@
       const base = createLedQuote(family);
       const familyDrafts = {};
       Object.keys(q && q.familyDrafts || {}).forEach(key => { familyDrafts[key] = {...(q.familyDrafts[key] || {})}; });
-      return {...base, pricingVersion:q && q.pricingVersion || '', staffType:q && q.staffType || 'nessuno', orderMode:q && q.orderMode || '', mountType:q && q.mountType || '', serviceConsent:q && q.serviceConsent || '', manualClientPrices:q && q.manualClientPrices || {},selectedIdentity:q && q.selectedIdentity || '',productFamily:family, productId:(q && q.productId) || base.productId, quickProductId:(q && q.quickProductId) || '', quantity:String(q && q.quantity || '1'), base:String(q && q.base || ''), altezza:String(q && q.altezza || ''), bif:!!(q && q.bif), install:(q && q.install) || 'personalizza', installCustom:String(q && q.installCustom || '0'), province:q && q.pricingVersion ? String(q.province || '') : ((q && q.province) || 'Catania'), commission:String(q && q.commission || '0'), showPotentialSolutions:!!(q && q.showPotentialSolutions), selectedResultKey:(q && q.selectedResultKey) || null, familyDrafts};
+      return {...base, solutionChoice:q?.solutionChoice ?? null, pricingVersion:q && q.pricingVersion || '', staffType:q?.staffType === 'nessuno' && q.solutionChoice == null && !q.orderMode && q.pricingVersion ? '' : (q?.staffType ?? ''), orderMode:q && q.orderMode || '', mountType:q && q.mountType || '', serviceConsent:q && q.serviceConsent || '', manualClientPrices:q && q.manualClientPrices || {},selectedIdentity:q && q.selectedIdentity || '',productFamily:family, productId:(q && q.productId) || base.productId, quickProductId:(q && q.quickProductId) || '', quantity:String(q && q.quantity || '1'), base:String(q && q.base || ''), altezza:String(q && q.altezza || ''), bif:!!(q && q.bif), install:(q && q.install) || 'personalizza', installCustom:String(q && q.installCustom || '0'), province:q && q.pricingVersion ? String(q.province || '') : ((q && q.province) || 'Catania'), commission:String(q && q.commission || '0'), showPotentialSolutions:!!(q && q.showPotentialSolutions), selectedResultKey:(q && q.selectedResultKey) || null, familyDrafts};
     }
 
     function applyDraftPayload(draft, options={}){
@@ -6598,6 +6855,10 @@
           if(selectedIndex >= 0) state.selectedLedIndex = selectedIndex;
           saveActiveLedQuoteFromForm();
         }
+      });
+      state.ledQuotes.forEach(q => {
+        // I preventivi precedenti memorizzavano solo la soluzione selezionata.
+        if(q.solutionChoice === null) q.solutionChoice = q.selectedResultKey || q.selectedIdentity ? solutionSignature(q,wizardSelected(q)) : '';
       });
       state.activeLedQuoteIndex = restoreIndex;
       loadActiveLedQuoteToForm();
@@ -7284,7 +7545,9 @@
       return pending ? 'DA DEFINIRE' : fmtEuro(value || 0);
     }
     function managedProduct(q){
+      if(incompatibleWall(q)) return false;
       if(!q.pricingVersion) return true;
+      if(!Object.prototype.hasOwnProperty.call(BRACKET_LABELS,q.staffType)) return false;
       if(!q.orderMode || (q.orderMode !== 'pickup' && !eligibleProvinces(q).some(p => p.name === q.province))) return false;
       if(q.pricingVersion === PLANNER_ORDER_PRICING.version && q.orderMode === 'installation' && q.staffType === 'nessuno' && !q.mountType) return false;
       const costs = orderCosts(q,wizardSelected(q));
@@ -7351,9 +7614,19 @@
     function wizardSelected(q){
       return q && Number.isInteger(q.selectedLedIndex) && q.ledResults ? q.ledResults[q.selectedLedIndex] : null;
     }
+    function solutionSignature(q,r){
+      return r ? JSON.stringify([resultIdentity(r),q.base,q.altezza,q.quantity,!!q.bif,r.displayWidth,r.displayHeight]) : '';
+    }
+    function confirmedProduct(q){
+      const r = wizardSelected(q);
+      return !!r && q.solutionChoice === solutionSignature(q,r);
+    }
+    function incompatibleWall(q){
+      return q.bif && (q.staffType === 'parete' || (q.orderMode === 'installation' && q.staffType === 'nessuno' && q.mountType === 'parete'));
+    }
     function wizardAllSelected(){
       saveActiveLedQuoteFromForm();
-      return state.ledQuotes.length > 0 && state.ledQuotes.every(q => !!wizardSelected(q));
+      return state.ledQuotes.length > 0 && state.ledQuotes.every(confirmedProduct);
     }
     function wizardAllManaged(){
       return state.ledQuotes.every(managedProduct);
@@ -7400,15 +7673,27 @@
       $('wizardCommission').hidden = wizardStage !== 3;
       $('wizardReview').hidden = wizardStage !== 4;
       $('btnWizardBack').hidden = wizardStage === 0;
-      $('btnWizardNext').hidden = wizardStage === 4;
+      $('btnWizardNext').hidden = wizardStage === 1 || wizardStage === 4;
+      $('btnWizardNext').disabled = wizardStage === 2 && !managedProduct(q);
       $('wizardSteps').innerHTML = WIZARD_STAGES.map((label,i) => '<button type="button" data-wizard-step="' + i + '" class="' + (i < wizardStage ? 'is-done' : '') + '"' + (i === wizardStage ? ' aria-current="step"' : '') + (i > wizardStage ? ' disabled' : '') + '><span>' + (i < wizardStage ? '✓' : i + 1) + '</span>' + label + '</button>').join('');
       $('wizardSteps').querySelectorAll('[data-wizard-step]').forEach(button => button.addEventListener('click',() => setWizardStage(Number(button.dataset.wizardStep))));
       $('wizardStepNote').textContent = wizardStage === 0 ? 'Massimo 3 prodotti nello stesso preventivo' : 'Prodotto ' + (state.activeLedQuoteIndex + 1) + ' di ' + state.ledQuotes.length;
       $('btnWizardNext').textContent = wizardStage > 0 && wizardStage < 4 && state.activeLedQuoteIndex < state.ledQuotes.length - 1 ? 'PRODOTTO SUCCESSIVO →' : wizardStage === 1 ? 'GESTIONE PRODOTTO →' : wizardStage === 2 ? 'AGGIUNGI PROVVIGIONE →' : wizardStage === 3 ? 'VEDI RIEPILOGO →' : 'CONTINUA →';
-      $('btnAfterSolutions').textContent = $('btnWizardNext').textContent;
+      $('ledQuoteTabs').hidden = state.ledQuotes.length < 2;
       $('ledConfiguration').value = q.bif ? 'bif' : 'mono';
-      $('ledStaffaggio').value = q.staffType || 'nessuno';
-      $('staffaggioCurrent').textContent = BRACKET_LABELS[q.staffType] || 'Nessuno';
+      const staffChosen = !!BRACKET_LABELS[q.staffType] && !(q.bif && q.staffType === 'parete');
+      $('ledStaffaggio').querySelector('[value="parete"]').disabled = !!q.bif;
+      $('mountType').querySelector('[value="parete"]').disabled = !!q.bif;
+      $('ledStaffaggio').value = staffChosen ? q.staffType : '';
+      $('staffaggioCurrent').textContent = staffChosen ? BRACKET_LABELS[q.staffType] : 'Scelta obbligatoria';
+      $('orderModeChoices').hidden = !staffChosen;
+      $('wallRestriction').hidden = !q.bif;
+      $('wizardOrderCosts').hidden = !staffChosen;
+      $('view-ledwall').dataset.stage = String(wizardStage);
+      const areaRequested = Number(q.base || 0) * Number(q.altezza || 0) / 10000;
+      const family = normalizeProductFamily(q.productFamily);
+      $('ledBuildScene').hidden = family !== 'LEDWALL';
+      $('ledBuildCaption').textContent = (q.bif ? 'Lato A e lato B' : 'Lato A') + (areaRequested > 0 ? ' · ' + areaRequested.toLocaleString('it-IT',{maximumFractionDigits:4}) + ' m² per faccia' : '');
       const costs = orderCosts(q,selected);
       const currentRates = q.pricingVersion === PLANNER_ORDER_PRICING.version;
       const hasService = q.orderMode === 'installation' || (q.staffType && q.staffType !== 'nessuno');
@@ -7423,7 +7708,7 @@
       const acknowledged = !!costs.consent && q.serviceConsent === costs.consent;
       $('confirmServiceWarning').disabled = acknowledged;
       $('confirmServiceWarning').textContent = acknowledged ? 'Confermato' : 'Conferma';
-      $('wizardProvinceField').hidden = !['shipping','installation'].includes(q.orderMode);
+      $('wizardProvinceField').hidden = !staffChosen || !['shipping','installation'].includes(q.orderMode);
       $('wizardProvinceLabel').textContent = q.orderMode === 'shipping' ? 'Provincia di consegna' : 'Provincia di installazione';
       document.querySelectorAll('[data-order-mode]').forEach(button => {
         button.classList.toggle('active',button.dataset.orderMode === q.orderMode);
@@ -7432,29 +7717,42 @@
       updateProvinceHelp();
       $('wizardOrderCosts').innerHTML = (!currentRates ? '<p class="help">Questa riga conserva le tariffe precedenti. Seleziona lo staffaggio o la gestione ordine per applicare il listino per superficie.</p>' : '') + '<div><small>Staffaggio</small><strong>' + serviceAmount(costs.bracket,costs.bracketPending) + '</strong></div><div><small>Installazione</small><strong>' + serviceAmount(costs.installation,costs.installPending) + '</strong></div><div><small>' + (q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta') + '</small><strong>' + serviceAmount(costs.delivery,costs.travelPending) + '</strong></div>';
       $('wizardCommissionProduct').innerHTML = selected ? '<img src="' + productImageFor(selected.nome) + '" alt="" /><div><strong>Prodotto ' + (state.activeLedQuoteIndex + 1) + ' · ' + safe(selected.nome) + '</strong><small>' + selected.displayWidth + ' × ' + selected.displayHeight + ' cm · ' + ledFaceLabel(selected) + '</small></div>' : '';
+      $('commissionServices').innerHTML = $('wizardOrderCosts').innerHTML;
       $('wizardCommissionTotal').innerHTML = '<span>Totale prodotto<small>Provvigione inclusa · IVA esclusa</small></span><strong>' + fmtEuro(selected ? (admin ? selected.prezzoClienteTotale : selected.prezzoAgenteTotale) : 0) + '</strong>';
       if(wizardStage === 4) renderWizardReview();
     }
     function renderWizardReview(){
       const items = selectedLedQuotes();
       const field = (label,value) => '<div><dt>' + safe(label) + '</dt><dd>' + safe(value) + '</dd></div>';
+      $('reviewClient').textContent = [$('clientCompany').value, $('quoteNumber').value && 'N. ' + $('quoteNumber').value].filter(Boolean).join(' · ');
+      const tabs = $('reviewProductTabs');
+      tabs.hidden = items.length < 2;
+      tabs.innerHTML = items.map((item,i) => '<button class="btn soft" type="button" data-review-tab="' + i + '">Prodotto ' + item.quoteNumber + '</button>').join('');
       $('wizardReviewProducts').innerHTML = items.map(item => {
         const q = item.quoteData;
         const costs = orderCosts(q,item);
-        return '<article class="wizard-review-card"><div class="wizard-review-visual"><small>PRODOTTO ' + item.quoteNumber + '</small><img src="' + productImageFor(item.nome) + '" alt="' + safe(item.nome) + '" /><h3>' + safe(item.nome) + '</h3><small>' + safe(PRODUCT_FAMILY_META[normalizeProductFamily(q.productFamily)].label) + '</small></div><div class="wizard-review-details"><button class="btn ghost" type="button" data-review-edit="' + item.quoteIndex + '">✎ Modifica prodotto</button><dl>' +
+        return '<article class="wizard-review-card"><div class="wizard-review-visual"><small>PRODOTTO ' + item.quoteNumber + '</small><img src="' + productImageFor(item.nome) + '" alt="' + safe(item.nome) + '" /><h3>' + safe(item.nome) + '</h3><small>' + safe(ledFaceLabel(item) + ' · ' + item.displayWidth + ' × ' + item.displayHeight + ' cm') + '</small></div><div class="wizard-review-details"><button class="btn ghost" type="button" data-review-edit="' + item.quoteIndex + '">✎ Modifica prodotto</button><details class="review-specs"' + (window.innerWidth > 760 ? ' open' : '') + '><summary>Dettagli configurazione</summary><dl>' +
           field('Misure',item.displayWidth + ' × ' + item.displayHeight + ' cm') +
           field('Configurazione',ledFaceLabel(item)) +
           field(item.tipoCalcolo === 'UNITA' ? 'Quantità' : 'Cabinet',item.totalCab) +
           field('Risoluzione',item.pixelBase && item.pixelHeight ? item.pixelBase + ' × ' + item.pixelHeight + ' px' : '—') +
-          field('Staffaggio',(BRACKET_LABELS[q.staffType] || 'Nessuno') + ' · ' + serviceAmount(costs.bracket,costs.bracketPending)) +
           field('Gestione ordine',ORDER_LABELS[q.orderMode] || item.installLabel || '—') +
           (item.mountLabel ? field('Tipo di posa',item.mountLabel) : '') +
           field('Provincia',q.orderMode === 'pickup' ? 'Ritiro presso la sede' : q.province || '—') +
+          '</dl></details><dl>' +
+          field('Display',fmtEuro((admin ? item.prezzoClienteTotale : item.prezzoAgenteTotale) - (Number(costs.installation)||0) - (Number(costs.delivery)||0) - (Number(costs.bracket)||0) - Number(q.commission || 0))) +
+          field('Staffaggio',(BRACKET_LABELS[q.staffType] || 'Nessuno') + ' · ' + serviceAmount(costs.bracket,costs.bracketPending)) +
           field('Installazione',serviceAmount(costs.installation,costs.installPending)) +
           field(q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta',serviceAmount(costs.delivery,costs.travelPending)) +
           field('Provvigione',fmtEuro(Number(q.commission || 0))) +
           '</dl><div class="wizard-review-price"><span>Totale IVA esclusa' + (costs.warning ? '<br><small>Servizi da definire esclusi</small>' : '') + '</span><strong>' + fmtEuro(admin ? item.prezzoClienteTotale : item.prezzoAgenteTotale) + '</strong></div></div></article>';
       }).join('');
+      function displayReview(index){
+        Array.from($('wizardReviewProducts').children).forEach((card,i) => {card.hidden = i !== index;});
+        tabs.querySelectorAll('button').forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+      }
+      tabs.querySelectorAll('button').forEach(button => button.onclick = () => displayReview(Number(button.dataset.reviewTab)));
+      displayReview(Math.max(0,items.findIndex(item => item.quoteIndex === state.activeLedQuoteIndex)));
       $('wizardReviewProducts').querySelectorAll('[data-review-edit]').forEach(button => button.addEventListener('click',() => { setActiveLedQuote(Number(button.dataset.reviewEdit)); setWizardStage(1); }));
       $('wizardReviewTotal').innerHTML = '<span>' + (items.some(item => item.installPending || item.bracketPending) ? 'Totale parziale · servizi da definire esclusi' : 'Totale preventivo') + '<small>' + items.length + ' prodotti · IVA esclusa</small></span><strong>' + fmtEuro(totalLedAmount()) + '</strong>';
       ['btnLedToGrenke','btnLedToIfis','btnWizardSale'].forEach(id => $(id).disabled = !wizardAllSelected() || !wizardAllManaged());
@@ -7463,15 +7761,21 @@
       saveActiveLedQuoteFromForm();
       if(wizardStage === 0){ if(await applyWizardFamilies()) setWizardStage(1); return; }
       const q = activeLedQuote();
-      if(wizardStage === 1 && !wizardSelected(q)) return wizardError('Inserisci misure valide e seleziona una soluzione prima di continuare.');
+      if(wizardStage === 1 && !confirmedProduct(q)) return wizardError('Inserisci misure valide e seleziona una soluzione prima di continuare.');
       if(wizardStage === 2 && !managedProduct(q)){
+        if(!q.staffType || incompatibleWall(q)) return wizardError('Scegli uno staffaggio e una posa compatibili prima di proseguire.');
         const costs = orderCosts(q,wizardSelected(q));
         if(costs.consent && q.serviceConsent !== costs.consent) return wizardError('Conferma l’avviso per proseguire con i servizi da definire.');
         return wizardError('Completa la gestione ordine, il tipo di posa e la provincia richiesti.');
       }
       if(wizardStage === 3 && (!Number.isFinite(Number(q.commission)) || Number(q.commission) < 0)) return wizardError('Inserisci una provvigione valida, maggiore o uguale a zero.');
+      if(wizardStage === 1){
+        const missing = state.ledQuotes.findIndex(item => !confirmedProduct(item));
+        if(missing >= 0){ setActiveLedQuote(missing); return; }
+        setActiveLedQuote(0); setWizardStage(2); return;
+      }
       if(state.activeLedQuoteIndex < state.ledQuotes.length - 1){ setActiveLedQuote(state.activeLedQuoteIndex + 1); renderProductWizard(); wizardError(''); return; }
-      if(wizardStage === 1 && !wizardAllSelected()) return wizardError('Completa tutti i prodotti prima di passare alla gestione ordine.');
+
       if(wizardStage === 2 && !wizardAllManaged()) return wizardError('Completa la gestione ordine per tutti i prodotti.');
       setActiveLedQuote(0);
       setWizardStage(wizardStage + 1);
@@ -7483,15 +7787,16 @@
       const bif = activeLedQuote().bif;
       scene.classList.toggle('is-bif',bif);
       scene.setAttribute('aria-label',bif ? 'Anteprima animata display bifacciale' : 'Anteprima animata display monofacciale');
-      $('ledBuildCaption').textContent = bif ? 'Bifacciale · due facce, una visione' : 'Monofacciale · la tua visione prende forma';
+      if(wizardReady) renderProductWizard();
     }
     function setOrderMode(mode){
       if(!ORDER_LABELS[mode]) return;
       const q = activeLedQuote();
+      if(!BRACKET_LABELS[q.staffType] || (q.bif && q.staffType === 'parete')) return;
       q.pricingVersion = PLANNER_ORDER_PRICING.version;
       if(q.orderMode !== mode) q.serviceConsent = '';
       q.orderMode = mode;
-      q.staffType = q.staffType || 'nessuno';
+
       if(mode === 'pickup' || !eligibleProvinces(q).some(p => p.name === q.province)) q.province = '';
       loadActiveLedQuoteToForm();
       calcLedwall();
@@ -7499,11 +7804,13 @@
       refreshSaveAction();
     }
     function setupProductWizard(){
+      setupSolutionPages();
       populateProvinces(activeLedQuote());
       $('wizardProductCount').addEventListener('change',renderWizardFamilies);
-      for (const id of ['btnWizardNext','btnAfterSolutions']) $(id).addEventListener('click',nextWizardStage);
+      $('btnWizardNext').addEventListener('click',nextWizardStage);
       $('btnWizardBack').addEventListener('click',() => { if(state.activeLedQuoteIndex > 0 && wizardStage < 4){ setActiveLedQuote(state.activeLedQuoteIndex - 1); renderProductWizard(); }else { setActiveLedQuote(0); setWizardStage(wizardStage - 1); } });
       $('mountType').addEventListener('change',() => {
+        if(activeLedQuote().bif && $('mountType').value === 'parete'){ $('mountType').value = ''; }
         activeLedQuote().mountType = $('mountType').value;
         activeLedQuote().serviceConsent = '';
         calcLedwall(); renderProductWizard(); refreshSaveAction();
@@ -7517,7 +7824,11 @@
       $('ledStaffaggio').addEventListener('change',() => {
         const q = activeLedQuote();
         q.serviceConsent = '';
-        q.staffType = $('ledStaffaggio').value;
+        const value = $('ledStaffaggio').value;
+        if(!BRACKET_LABELS[value] || (q.bif && value === 'parete')) return;
+        q.staffType = value;
+        $('staffaggioPanel').hidden = true;
+        $('btnStaffaggio').setAttribute('aria-expanded','false');
         q.pricingVersion = PLANNER_ORDER_PRICING.version;
         if(q.province && !eligibleProvinces(q).some(p => p.name === q.province)) q.province = '';
         populateProvinces(q);
@@ -7585,7 +7896,7 @@
     function quoteFingerprint(){
       const d = collectDraftPayload('Controllo modifiche',null).data;
       const quotes = d.led.quotes.map(q => {
-        const clean = Object.assign({},q); delete clean.familyDrafts; delete clean.showPotentialSolutions; delete clean.quickProductId;
+        const clean = Object.assign({},q); delete clean.solutionChoice; delete clean.familyDrafts; delete clean.showPotentialSolutions; delete clean.quickProductId;
         return clean;
       });
       return JSON.stringify({anagrafica:d.anagrafica,quotes,financeProvider:d.financeProvider,assistance:d.assistance,grenke:d.grenke,ifis:d.ifis,print:d.print});
@@ -7702,9 +8013,9 @@
 
     function updatePlannerWelcome(busy=false){
       if(!$('plannerWelcomeTitle')) return;
-      $('plannerWelcomeTitle').textContent = 'Seleziona un opzione per continuare.';
-      $('plannerWelcomeNewHelp').textContent = plannerOffline() ? 'Crea un preventivo locale. La numerazione ufficiale richiede una connessione.' : 'Ripulisce il calcolatore, aggiorna i dati e recupera il numero successivo dal database.';
-      $('plannerContinueHelp').textContent = state.plannerStarted ? 'Riprendi il preventivo attualmente memorizzato nella sessione.' : 'Non ci sono ancora preventivi in lavorazione. Inizia con Nuovo preventivo.';
+      $('plannerWelcomeTitle').textContent = 'Seleziona un’opzione per continuare.';
+      $('plannerWelcomeNewHelp').textContent = plannerOffline() ? 'Crea un preventivo locale. La numerazione ufficiale richiede una connessione.' : 'Crea una nuova quotazione numerata.';
+      $('plannerContinueHelp').textContent = state.plannerStarted ? 'Riprendi il preventivo aperto.' : 'Nessun preventivo aperto.';
       ['btnWelcomeNewQuote','btnPlannerNewQuote','btnWelcomeQuickRental','btnWelcomeQuickLeasing'].forEach(id => { if($(id)) $(id).disabled = busy; });
       $('btnWelcomeContinue').disabled = busy || !state.plannerStarted;
       if($('btnOnlineArchiveLoad')) $('btnOnlineArchiveLoad').disabled = busy || plannerOffline();

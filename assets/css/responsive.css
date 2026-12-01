@@ -160,3 +160,18 @@
   .filter-chip { padding-inline: 9px; font-size: 12px; }
   .mobile-records tbody td[data-label] { grid-template-columns: 80px minmax(0, 1fr); gap: 7px; }
 }
+
+/* The Planner owns its working area. Keep the Suite drawer reachable on phones. */
+@media screen {
+  .planner-route .workspace {display:flex;flex-direction:column;min-width:0;height:100vh;height:100dvh;min-height:0;box-sizing:border-box;padding:8px;overflow:hidden}
+  .planner-route .workspace > .topbar {display:none}
+  .planner-route #viewContainer {min-height:0;min-width:0;flex:1;overflow:auto;overscroll-behavior:contain}
+  .planner-route #nativePlannerRoot {min-height:0;height:auto;margin:0;overflow:visible;border:0;box-shadow:none}
+  .planner-route .planner-fast-notice {margin:0 0 5px}
+}
+@media screen and (max-width:900px) {
+  .planner-route .workspace {padding:0 max(4px,env(safe-area-inset-left)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-right))}
+  .planner-route .workspace > .topbar {display:flex;align-items:center;gap:8px;padding:3px 4px;min-height:44px;margin:0;flex:none}
+  .planner-route .topbar-actions,.planner-route #pageSubtitle,.planner-route #pageEyebrow {display:none}
+  .planner-route #pageTitle {font-size:16px;line-height:1.2;margin:0}
+}

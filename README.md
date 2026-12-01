@@ -1,9 +1,9 @@
-# Seemax Management Suite 2.29.2
+# Seemax Management Suite 2.30.0
 
 Questo archivio comprende il sito completo, il Quotation Planner, Pixel Lab, le risorse offline e il progetto Apps Script. I dati aziendali continuano a risiedere nel Foglio Google e negli allegati già collegati. Lo ZIP contiene il software.
 
 
-Le istruzioni per questa versione sono nel file ISTRUZIONI.txt alla radice dello ZIP. La versione dell’interfaccia è 2.29.2 e quella del backend Apps Script è 2.29.0.
+Le istruzioni per questa versione sono nel file ISTRUZIONI.txt alla radice dello ZIP. La versione dell’interfaccia è 2.30.0 e quella del backend Apps Script è 2.29.0.
 
 ## Documentazione storica delle funzionalità
 

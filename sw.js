@@ -1,4 +1,4 @@
-const CACHE = "seemax-management-v2-29-2-planner";
+const CACHE = "seemax-management-v2-30-0-planner";
 const CORE = [
   "./maintenance.html", "./assets/css/maintenance.css", "./assets/js/maintenance.js",
   "./", "./index.html", "./assets/css/app.css", "./assets/js/config.js",

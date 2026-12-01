@@ -156,7 +156,8 @@
       container.innerHTML = "";
       const shadow = container.attachShadow({ mode: "open" });
       shadow.innerHTML = `<style>${scopedCss(styles)}
-        :host{display:block;min-height:720px}.sqp-native-body{min-height:720px;background:transparent}
+        :host{display:block;min-height:0}.sqp-native-body{min-height:0;background:transparent}.sqp-native-body .app{min-height:0}
+        .suite-client-choice span{display:none}.suite-client-choice.suite-client-choice{grid-template-columns:1fr}.suite-client-import.suite-client-import{padding:9px}
         #btnDatabaseRefresh,#btnAgentLogin,#btnAgentLogout{display:none!important}
         .view#view-grenke.active,.view#view-ifis.active{width:100%!important;max-width:none!important;box-sizing:border-box;margin:0!important;padding:24px 20px 38px!important;overflow:visible!important}
         #view-grenke .finance-switch,#view-ifis .finance-switch{margin-bottom:16px!important}
