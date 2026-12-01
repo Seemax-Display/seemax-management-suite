@@ -1108,20 +1108,32 @@
     @keyframes led-frame-in{0%{opacity:0;clip-path:inset(0 100% 90% 0);transform:translateY(18px) rotateY(-10deg)}100%{opacity:1;clip-path:inset(0);transform:translateY(0) rotateY(-10deg)}}@keyframes led-light-on{0%{opacity:0;filter:brightness(.2)}100%{opacity:1;filter:brightness(1)}}@keyframes led-turn{from{transform:rotateY(-10deg)}to{transform:rotateY(170deg)}}
     #wizardSolutions .cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;overflow:clip;padding:10px 8px 18px;margin:0 -8px}#wizardSolutions .product-card{min-width:0;animation:quote-card-enter .6s cubic-bezier(.16,1,.3,1) both;transition:transform .22s,box-shadow .22s;--card-start:-50px;animation-delay:calc(var(--card-index,0) * 65ms)}#wizardSolutions .product-card:nth-child(even){--card-start:50px}.product-card .product-thumb{max-height:135px}.compare-icon{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 12px;border:1px solid #c4d8f3;border-radius:11px;color:#215c9f;background:#f1f7ff;font-size:12px;font-weight:900;cursor:pointer}.compare-icon svg{width:18px;height:18px}.compare-icon:hover{background:#e1eeff}
     @keyframes quote-card-enter{from{opacity:0;translate:var(--card-start) 14px}to{opacity:1;translate:0 0}}@media(hover:hover){#wizardSolutions .product-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px #194a7529}}
-    .wizard-management-grid{display:grid;gap:23px}.placeholder-badge{display:inline-block;color:#9a5b0b;background:#fff8e6;border:1px solid #f2d298;font-size:11px;font-weight:800;border-radius:999px;padding:8px 12px}.staff-toggle{justify-content:space-between;min-width:270px;gap:20px}.staff-toggle span{font-weight:500;font-size:12px}.staff-panel{max-width:480px;margin-top:12px;border:1px solid #dce5ef;background:#f8fbff;padding:18px;border-radius:14px}.staff-panel select{margin-top:9px}
+    .wizard-management-grid{display:grid;gap:23px}.placeholder-badge{display:inline-block;color:#9a5b0b;background:#fff8e6;border:1px solid #f2d298;font-size:11px;font-weight:800;border-radius:999px;padding:8px 12px}
+    #btnStaffaggio{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;width:100%;padding:16px 20px;text-align:left;background:#104da1;color:#fff;border:1px solid #104da1;border-radius:14px;box-shadow:0 3px 8px rgba(10,55,120,.16)}
+    #btnStaffaggio strong{font-size:16px}
+    #staffaggioCurrent{grid-column:1;font-size:14px;color:#e4efff;font-weight:500}
+    #btnStaffaggio i{grid-column:2;grid-row:1/3;justify-self:center;width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+    #btnStaffaggio[aria-expanded=true] i{transform:rotate(225deg)}
+    #btnStaffaggio:hover,#btnStaffaggio[aria-expanded=true]{background:#0b3d82}
+    #btnStaffaggio:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+    .staff-panel{max-width:480px;margin-top:12px;border:1px solid #dce5ef;background:#f8fbff;padding:18px;border-radius:14px}.staff-panel select{margin-top:9px}
     .order-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:11px}.order-choices button{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:20px;border:1px solid #d8e3ef;border-radius:17px;color:#24435e;background:#fff;text-align:left;cursor:pointer}.order-choices button.active{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 1px #2563eb}.order-choices button>span{font-size:24px;color:#2563eb}.order-choices strong{font-size:13px}.order-choices small{font-size:12px;line-height:1.5;color:#73869b}.wizard-costs{display:flex;gap:14px;flex-wrap:wrap}.wizard-costs>div{flex:1;min-width:150px;padding:15px;background:#f0f5fa;border-radius:12px}.wizard-costs small,.wizard-costs strong{display:block}.wizard-costs small{color:#687e93;font-size:11px}.wizard-costs strong{font-size:20px;color:#123d67;margin-top:7px}
     .commission-product{display:flex;align-items:center;gap:18px;background:#f5f9fd;border-radius:16px;padding:16px;margin-bottom:24px}.commission-product img{width:80px;height:65px;object-fit:contain}.commission-product small{display:block;color:#6b7f94;margin-top:7px}
     .wizard-total{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 26px;margin:18px 0;border:1px solid #c3daf6;border-radius:18px;background:linear-gradient(120deg,#edf5ff,#fff);color:#174577}.wizard-total strong{font-size:27px;white-space:nowrap}.wizard-total small{display:block;margin-top:5px;color:#71849b}
     .wizard-review-products{display:grid;gap:16px}.wizard-review-card{display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);gap:24px;padding:24px;border:1px solid #dae4ef;border-radius:20px;background:#fff}.wizard-review-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:14px;background:#f7faff;padding:20px;min-width:0}.wizard-review-visual img{width:100%;max-width:220px;height:150px;object-fit:contain}.wizard-review-visual h3{margin:0;text-align:center}.wizard-review-visual small{color:#6b819a}.wizard-review-details{min-width:0}.wizard-review-details dl{display:grid;grid-template-columns:1fr 1fr;gap:0 15px;margin:14px 0}.wizard-review-details dl>div{padding:10px 0;border-bottom:1px solid #eaf0f6}.wizard-review-details dt{color:#76879b;font-size:11px;margin-bottom:5px}.wizard-review-details dd{margin:0;font-size:13px;font-weight:800;overflow-wrap:anywhere}.wizard-review-price{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:13px}.wizard-review-price strong{font-size:23px;color:#0e539d}
-    .wizard-review-actions{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px}.wizard-review-actions .btn{min-height:56px;font-size:12px;white-space:normal}.wizard-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #dce5ef;margin-top:26px;padding:20px 0}.wizard-footer>span{font-size:12px;color:#71869b;text-align:center}
+    .wizard-review-actions{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px}.wizard-review-actions .btn{min-height:56px;font-size:12px;white-space:normal} .wizard-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:12px;border:1px solid #dce5ef;border-radius:14px;background:white}
+    .wizard-actions .btn,.solutions-action .btn{min-height:44px;white-space:normal}
+    #btnWizardNext{margin-inline-start:auto}
+    #wizardStepNote{font-size:13px;color:#41566f}
+    .solutions-action{display:flex;justify-content:flex-end;margin-top:16px}
     .planner-saving-dialog,.planner-options-dialog,.planner-compare-dialog{box-sizing:border-box;width:min(700px,calc(100vw - 30px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid #dae5ef;border-radius:25px;padding:36px;color:#133653;background:#fff;box-shadow:0 35px 100px #071c4455}.planner-saving-dialog::backdrop,.planner-options-dialog::backdrop,.planner-compare-dialog::backdrop{background:#071a35a6;backdrop-filter:blur(5px)}.planner-saving-dialog{max-width:470px;text-align:center}.planner-saving-dialog h2{margin:12px 0;font-size:25px}.planner-saving-dialog p{font-size:14px;line-height:1.7;color:#637b94}.planner-saving-dialog small{display:block;font-size:12px;color:#8394a5}.planner-saving-dialog progress{width:100%;height:7px;accent-color:#1768d6;margin:10px 0 18px}
     .save-flight{position:relative;display:flex;justify-content:space-between;align-items:center;height:110px;margin:0 10px 22px}.save-computer{font-size:64px;color:#285c9a;position:relative;z-index:1}.save-world{font-size:53px;position:relative;z-index:1}.save-floppy{position:absolute;font-size:31px;left:16%;top:28%;z-index:3;animation:floppy-fly 1.8s infinite cubic-bezier(.45,.05,.3,1)}.save-flight i{position:absolute;border-top:2px dashed #b8d5f6;left:18%;right:17%;top:54%}@keyframes floppy-fly{0%{transform:translate(0,12px) rotate(-20deg);opacity:0}15%{opacity:1}50%{transform:translate(105px,-18px) rotate(12deg)}85%{opacity:1}100%{transform:translate(225px,13px) rotate(25deg);opacity:0}}
     .planner-options-dialog{position:fixed;text-align:center}.saved-options-close{position:absolute;top:14px;right:15px;width:36px;height:36px;border:1px solid #dce5ef;background:#f7faff;border-radius:10px;font-size:22px;color:#61758a}.saved-options-check{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:#e8f9ef;color:#179657;font-size:26px}.planner-options-dialog h2{font-size:28px;margin:12px 0}.planner-options-dialog p{color:#6e839a;font-size:13px}.saved-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}.saved-options-grid button{display:grid;place-items:center;gap:11px;padding:24px 14px;border:1px solid #d7e4f1;border-radius:16px;background:#f9fcff;color:#1a4875;cursor:pointer}.saved-options-grid button:hover{border-color:#2563eb;background:#eff6ff}.saved-options-grid button>span{font-size:28px;color:#2563eb}.saved-options-grid small{font-size:11px;line-height:1.5;color:#718399}.saved-options-grid strong{font-size:13px}
     .planner-compare-dialog{width:min(780px,calc(100vw - 30px));padding:28px}.planner-compare-dialog h2{font-size:24px;margin:9px 0}.planner-compare-dialog .card-head{align-items:flex-start}.compare-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-choice{display:flex;gap:12px;align-items:center;border:1px solid #dce5ef;border-radius:13px;padding:14px;cursor:pointer}.compare-choice:has(input:checked){border-color:#2563eb;background:#eff6ff}.compare-choice img{width:60px;height:55px;object-fit:contain}.compare-choice input{width:18px;min-height:auto;flex:0 0 18px}.compare-choice strong{font-size:13px}.compare-choice small{display:block;font-size:11px;color:#698198;margin-top:5px}
     body.planner-quick-finance .sidebar,body.planner-quick-finance .mobile-tabs,body.planner-quick-finance .db-status-global,body.planner-quick-finance .tutorial-mobile-launch{display:none!important}body.planner-quick-finance .app{display:block}body.planner-quick-finance .main{margin:0;max-width:1450px;margin-inline:auto}.finance-next-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:22px}.finance-switch{display:flex;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){.wizard-family-grid{grid-template-columns:1fr}.wizard-steps{gap:5px}.wizard-steps button{padding:9px 3px;display:grid;justify-items:center;font-size:9px;text-align:center}.wizard-steps button>span{width:24px;height:24px;min-width:24px}.wizard-dimensions-grid{grid-template-columns:1fr;gap:18px}.led-build-scene{min-height:230px}.wizard-hero{padding:22px}.wizard-hero-icon{font-size:48px}.order-choices{grid-template-columns:1fr}.order-choices button{display:grid;grid-template-columns:32px 1fr;gap:6px 10px;padding:15px}.order-choices small{grid-column:2}.order-choices button>span{grid-row:1/3}.wizard-review-card{grid-template-columns:1fr;padding:16px;gap:16px}.wizard-review-visual img{height:110px}.wizard-review-details dl{grid-template-columns:1fr 1fr}.wizard-review-actions{grid-template-columns:1fr}.wizard-footer{flex-wrap:wrap}.wizard-footer>span{order:3;width:100%}.wizard-total{padding:18px}.wizard-total strong{font-size:22px}.saved-options-grid{grid-template-columns:1fr}.saved-options-grid button{grid-template-columns:30px 1fr;text-align:left;justify-items:start;padding:16px}.saved-options-grid small{grid-column:2}.saved-options-grid button>span{grid-row:1/3}.planner-saving-dialog,.planner-options-dialog,.planner-compare-dialog{padding:28px 20px}.compare-choices{grid-template-columns:1fr}#wizardSolutions .cards-grid{grid-template-columns:1fr}}
+    @media(max-width:760px){.wizard-family-grid{grid-template-columns:1fr}.wizard-steps{gap:5px}.wizard-steps button{padding:9px 3px;display:grid;justify-items:center;font-size:9px;text-align:center}.wizard-steps button>span{width:24px;height:24px;min-width:24px}.wizard-dimensions-grid{grid-template-columns:1fr;gap:18px}.led-build-scene{min-height:230px}.wizard-hero{padding:22px}.wizard-hero-icon{font-size:48px}.order-choices{grid-template-columns:1fr}.order-choices button{display:grid;grid-template-columns:32px 1fr;gap:6px 10px;padding:15px}.order-choices small{grid-column:2}.order-choices button>span{grid-row:1/3}.wizard-review-card{grid-template-columns:1fr;padding:16px;gap:16px}.wizard-review-visual img{height:110px}.wizard-review-details dl{grid-template-columns:1fr 1fr}.wizard-review-actions{grid-template-columns:1fr}.wizard-actions{gap:8px}.wizard-actions .btn{font-size:12px;padding:10px}.wizard-actions #wizardStepNote{order:-1;flex-basis:100%}.wizard-total{padding:18px}.wizard-total strong{font-size:22px}.saved-options-grid{grid-template-columns:1fr}.saved-options-grid button{grid-template-columns:30px 1fr;text-align:left;justify-items:start;padding:16px}.saved-options-grid small{grid-column:2}.saved-options-grid button>span{grid-row:1/3}.planner-saving-dialog,.planner-options-dialog,.planner-compare-dialog{padding:28px 20px}.compare-choices{grid-template-columns:1fr}#wizardSolutions .cards-grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){.led-build-object,.led-build-face i,.led-build-face b,#wizardSolutions .product-card,.save-floppy{animation:none!important}.led-build-face i,.led-build-face b{opacity:1}.led-build-scene.is-bif .led-build-object{transform:rotateY(170deg)}#wizardSolutions .product-card{transition:none}#wizardSolutions .product-card:hover{transform:none}.save-floppy{left:48%;top:30%}}
-    @media print{.wizard-hero,.wizard-steps,.wizard-footer,.planner-saving-dialog,.planner-options-dialog,.planner-compare-dialog{display:none!important}}
+    @media print{.wizard-hero,.wizard-steps,.wizard-actions,.solutions-action,.planner-saving-dialog,.planner-options-dialog,.planner-compare-dialog{display:none!important}}
 
   </style>
 </head>
@@ -1213,6 +1225,8 @@
       </section>
 
       <section class="view" id="view-ledwall" data-title="Prodotti" data-subtitle="Configurazione guidata" data-icon="🛍️">
+        <nav id="wizardActions" class="wizard-actions" aria-label="Navigazione configurazione"><button class="btn ghost" id="btnWizardBack" type="button">← Indietro</button><span id="wizardStepNote">Massimo 3 prodotti nello stesso preventivo</span><button class="btn primary" id="btnWizardNext" type="button">CONTINUA →</button></nav>
+        <div id="wizardError" class="notice warn" role="alert" hidden></div>
         <header class="wizard-hero"><div><span class="section-kicker">IL TUO PROSSIMO DISPLAY</span><h2>Una soluzione, passo dopo passo.</h2><p id="wizardIntro">Scegli i prodotti, configura i display e completa la tua offerta.</p></div><span class="wizard-hero-icon" aria-hidden="true">▦</span></header>
         <nav id="wizardSteps" class="wizard-steps" aria-label="Fasi configurazione"></nav>
         <section id="wizardSetup" class="card pad wizard-section">
@@ -1243,11 +1257,12 @@
           <section id="wizardSolutions" class="wizard-section" aria-labelledby="productResultsTitle">
             <div class="result-toolbar"><div><div class="section-kicker">SOLUZIONI DISPONIBILI</div><h2 id="productResultsTitle">Scegli il tuo Ledwall</h2></div><div class="small" id="resultsCount">Inserisci le misure</div></div>
             <div id="ledAlert"></div><div class="cards-grid" id="ledResults"></div>
+            <div class="solutions-action"><button type="button" class="btn primary" id="btnAfterSolutions">GESTIONE PRODOTTO →</button></div>
           </section>
           <section id="wizardManagement" class="card pad wizard-section" hidden>
             <div class="card-head"><div><div class="section-kicker">03 · GESTIONE PRODOTTO</div><h2>Come prepariamo il tuo ordine?</h2><p>Staffaggio, consegna e installazione per ciascun prodotto.</p></div><span class="placeholder-badge" id="orderPricingLabel">Servizi · IVA esclusa</span></div>
             <div class="wizard-management-grid">
-              <div><button class="btn soft staff-toggle" id="btnStaffaggio" type="button" aria-expanded="false" aria-controls="staffaggioPanel">▱ STAFFAGGIO <span id="staffaggioCurrent">Nessuno</span></button>
+              <div><button class="btn soft staff-toggle" id="btnStaffaggio" type="button" aria-expanded="false" aria-controls="staffaggioPanel"><strong>Scegli staffaggio</strong><span id="staffaggioCurrent">Nessuno</span><i aria-hidden="true"></i></button>
                 <div id="staffaggioPanel" class="staff-panel" hidden><label class="label" for="ledStaffaggio">Seleziona staffaggio</label><select id="ledStaffaggio"><option value="parete">Per parete</option><option value="bandiera">Per bandiera</option><option value="totem">Totem (a vetrina)</option><option value="palo">Su pali esistenti</option><option value="nessuno" selected>Nessuno</option></select><p class="help" id="staffaggioPrice"></p></div>
               </div>
               <div><div class="label">Gestione ordine</div><div class="order-choices" role="group" aria-label="Gestione ordine"><button type="button" data-order-mode="shipping"><span aria-hidden="true">▰</span><strong>SPEDIZIONE</strong><small>Consegna in tutta Italia</small></button><button type="button" data-order-mode="installation"><span aria-hidden="true">⚒</span><strong>INSTALLAZIONE</strong><small>Installazione e trasferta</small></button><button type="button" data-order-mode="pickup"><span aria-hidden="true">▣</span><strong>RITIRO CLIENTE</strong><small>Nessun costo di consegna</small></button></div></div>
@@ -1271,8 +1286,6 @@
           <div id="wizardReviewTotal" class="wizard-total"></div>
           <div class="wizard-review-actions"><button class="btn primary" type="button" id="btnLedToGrenke">CALCOLA NOLEGGIO</button><button class="btn soft" type="button" id="btnLedToIfis">CALCOLA LEASING</button><button class="btn dark" type="button" id="btnWizardSale">PROCEDI CON LA VENDITA →</button></div>
         </section>
-        <div id="wizardError" class="notice warn" role="alert" hidden></div>
-        <footer id="wizardFooter" class="wizard-footer"><button class="btn ghost" id="btnWizardBack" type="button">← Indietro</button><span id="wizardFooterNote">Massimo 3 prodotti nello stesso preventivo</span><button class="btn primary" id="btnWizardNext" type="button">CONTINUA →</button></footer>
       </section>
 
       <section class="view" id="view-grenke" data-title="Grenke" data-subtitle="Noleggio operativo" data-icon="💶">
@@ -4070,7 +4083,6 @@
       if(id === 'summary') updateSummary();
       if(id === 'commercial') renderCommercialOperation();
       if(!opts.skipHash) updateHashForView(id);
-      if(!opts.noScroll) window.scrollTo({top:0,behavior: opts.instant ? 'auto' : 'smooth'});
     }
 
     function refreshNav(){
@@ -7364,7 +7376,7 @@
       loadActiveLedQuoteToForm();
       return true;
     }
-    function setWizardStage(stage,options={}){
+    function setWizardStage(stage){
       if(!wizardReady) return;
       wizardStage = Math.max(0,Math.min(4,Number(stage) || 0));
       wizardError('');
@@ -7374,7 +7386,6 @@
         renderWizardFamilies();
       }
       renderProductWizard();
-      if(options.scroll !== false) window.scrollTo({top:0,behavior:'smooth'});
       scheduleActivePlannerSessionSave();
     }
     function renderProductWizard(){
@@ -7392,8 +7403,9 @@
       $('btnWizardNext').hidden = wizardStage === 4;
       $('wizardSteps').innerHTML = WIZARD_STAGES.map((label,i) => '<button type="button" data-wizard-step="' + i + '" class="' + (i < wizardStage ? 'is-done' : '') + '"' + (i === wizardStage ? ' aria-current="step"' : '') + (i > wizardStage ? ' disabled' : '') + '><span>' + (i < wizardStage ? '✓' : i + 1) + '</span>' + label + '</button>').join('');
       $('wizardSteps').querySelectorAll('[data-wizard-step]').forEach(button => button.addEventListener('click',() => setWizardStage(Number(button.dataset.wizardStep))));
-      $('wizardFooterNote').textContent = wizardStage === 0 ? 'Massimo 3 prodotti nello stesso preventivo' : 'Prodotto ' + (state.activeLedQuoteIndex + 1) + ' di ' + state.ledQuotes.length;
+      $('wizardStepNote').textContent = wizardStage === 0 ? 'Massimo 3 prodotti nello stesso preventivo' : 'Prodotto ' + (state.activeLedQuoteIndex + 1) + ' di ' + state.ledQuotes.length;
       $('btnWizardNext').textContent = wizardStage > 0 && wizardStage < 4 && state.activeLedQuoteIndex < state.ledQuotes.length - 1 ? 'PRODOTTO SUCCESSIVO →' : wizardStage === 1 ? 'GESTIONE PRODOTTO →' : wizardStage === 2 ? 'AGGIUNGI PROVVIGIONE →' : wizardStage === 3 ? 'VEDI RIEPILOGO →' : 'CONTINUA →';
+      $('btnAfterSolutions').textContent = $('btnWizardNext').textContent;
       $('ledConfiguration').value = q.bif ? 'bif' : 'mono';
       $('ledStaffaggio').value = q.staffType || 'nessuno';
       $('staffaggioCurrent').textContent = BRACKET_LABELS[q.staffType] || 'Nessuno';
@@ -7489,7 +7501,7 @@
     function setupProductWizard(){
       populateProvinces(activeLedQuote());
       $('wizardProductCount').addEventListener('change',renderWizardFamilies);
-      $('btnWizardNext').addEventListener('click',() => { void nextWizardStage(); });
+      for (const id of ['btnWizardNext','btnAfterSolutions']) $(id).addEventListener('click',nextWizardStage);
       $('btnWizardBack').addEventListener('click',() => { if(state.activeLedQuoteIndex > 0 && wizardStage < 4){ setActiveLedQuote(state.activeLedQuoteIndex - 1); renderProductWizard(); }else { setActiveLedQuote(0); setWizardStage(wizardStage - 1); } });
       $('mountType').addEventListener('change',() => {
         activeLedQuote().mountType = $('mountType').value;
@@ -7554,7 +7566,7 @@
         $('grenkeImportNote').textContent = 'Calcolo autonomo: inserisci liberamente il valore da finanziare.';
         updateGrenkePreview();
       }else if(window.SEEMAX_IFIS && window.SEEMAX_IFIS.applyDraft) window.SEEMAX_IFIS.applyDraft({asset:'',calculated:false,dirty:false});
-      setView(provider,{noScroll:true});
+      setView(provider);
       document.querySelectorAll('[data-finance-summary]').forEach(button => button.hidden = true);
       ['btnImportAgain','btnIfisImportLed'].forEach(id => $(id).hidden = true);
       document.querySelectorAll('[data-finance-back]').forEach(button => button.textContent = '← Torna alle opzioni');
@@ -7831,7 +7843,7 @@
       setupSaveWorkflow();
       setupPlannerWelcome();
       const restoredSession = restoreActivePlannerSession();
-      setView('welcome', {skipHash:true, noScroll:true, instant:true});
+      setView('welcome', {skipHash:true});
       refreshSaveAction();
       setupActivePlannerSession();
       window.addEventListener('hashchange', () => { const hashed = viewFromHash(); if(hashed) setView(hashed, {skipHash:true}); });
