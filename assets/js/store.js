@@ -186,9 +186,31 @@
     return { currentPeriod: monthKey(now), awardPeriod: previousKey, referenceLabel: monthLabel(previousKey), award, history, leaders, isCurrentUserWinner: !!award && String(award.agent_username || "") === username, achievements };
   }
 
+  function demoRankings(db) {
+    return (db.users || []).filter(user => String(user.stato || "ATTIVO").toUpperCase() === "ATTIVO").map(user => {
+      const own = (db.practices || []).filter(item => item.agent_username === user.username);
+      const completed = own.filter(item => item.stato === "Completata");
+      const revenue = completed.reduce((total, item) => total + (Number(item.valore) || 0), 0);
+      const latest = own.slice().sort((a, b) => String(b.creatoIl || b.aggiornatoIl || "").localeCompare(String(a.creatoIl || a.aggiornatoIl || "")))[0] || {};
+      const achievements = agentOfMonth(db.practices, db.users, db.clients, user).achievements;
+      return {
+        username: user.username, nome: user.nome_visualizzato || user.displayName || user.username,
+        nome_profilo: user.nome_profilo, descrizione_profilo: user.descrizione_profilo,
+        ruolo: user.ruolo || user.role || "AGENTE", tema_profilo: user.tema_profilo,
+        colore_profilo: user.colore_profilo, icona_profilo: user.icona_profilo,
+        foto_profilo_rev: user.foto_profilo_rev || "", bacheca_trofei_json: user.bacheca_trofei_json,
+        miglior_fatturato: revenue, fatturato_complessivo: revenue, pratiche_totali: own.length,
+        pratiche_completate: completed.length, ultima_pratica_data: latest.creatoIl || latest.aggiornatoIl || "",
+        ultima_pratica_numero: latest.numero || latest.id || "",
+        achievements: String(user.ruolo || user.role).toUpperCase() === "ADMIN" ? achievements.map(item => ({ ...item, unlocked: true })) : achievements
+      };
+    });
+  }
+
   function bootstrap() {
     const db = loadDatabase();
-    return clone({ ...db, dashboard: dashboard() });
+    const users = (db.users || []).map(user => { const copy = { ...user }; delete copy.foto_profilo; return copy; });
+    return clone({ ...db, users, rankings: demoRankings(db), dashboard: dashboard() });
   }
 
   const TAB_ADMIN = "SEEMAX_MAINT_ADMIN_" + (window.SEEMAX_APP_CONFIG.demoMode ? "demo" : "live") + "_" +

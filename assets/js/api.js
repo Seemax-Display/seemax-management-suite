@@ -821,6 +821,16 @@ async function getAdminContent() {
     return response;
   }
 
+  async function getProfilePhotos(usernames) {
+    if (!session || !usernames.length) return [];
+    if (config.demoMode) {
+      return demo.list("users").filter(user => usernames.includes(user.username) && String(user.stato || "ATTIVO").toUpperCase() === "ATTIVO" && user.foto_profilo_rev && user.foto_profilo)
+        .map(user => ({ username: user.username, revision: user.foto_profilo_rev, photo: user.foto_profilo }));
+    }
+    const response = await retryRead(() => jsonp("management_profile_photos", { ...authParams(), usernames }, 30000));
+    return response.photos || [];
+  }
+
   async function saveProfile(values) {
     const source = values || {};
     const payload = {};
@@ -829,11 +839,16 @@ async function getAdminContent() {
     if (owns("descrizione_profilo")) payload.descrizione_profilo = String(source.descrizione_profilo || "").slice(0, 420);
     if (owns("tema_profilo")) payload.tema_profilo = String(source.tema_profilo || "");
     if (owns("colore_profilo")) payload.colore_profilo = String(source.colore_profilo || "");
+    if (owns("foto_profilo")) payload.foto_profilo = source.foto_profilo;
     if (owns("icona_profilo")) payload.icona_profilo = String(source.icona_profilo || "");
     if (owns("bacheca_trofei_json")) payload.bacheca_trofei_json = String(source.bacheca_trofei_json || "[]");
     if (config.demoMode) {
       const current = demo.list("users").find((user) => String(user.username || "") === String((session || {}).username || "")) || { username: session.username, id: session.username };
+      if (owns("foto_profilo") && payload.foto_profilo !== String(current.foto_profilo || "")) {
+        payload.foto_profilo_rev = payload.foto_profilo ? uid("foto") : "";
+      }
       const saved = demo.upsert("users", { ...current, ...payload });
+      delete saved.foto_profilo;
       session = { ...session, ...saved }; demo.setSession(session);
       return saved;
     }
@@ -1476,5 +1491,5 @@ async function getAdminContent() {
     } finally { controller.abort(); }
   }
 
-  window.SeemaxApi = { openMaintenanceSession, hasMaintenanceAccess: revision => verifiedRevision !== null && verifiedRevision === revision, setMaintenance, inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, getUserCredential, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
+  window.SeemaxApi = { openMaintenanceSession, hasMaintenanceAccess: revision => verifiedRevision !== null && verifiedRevision === revision, setMaintenance, inventory, applyInventorySnapshot: (update) => consumeInventory({inventory:update}, "broadcast"), login, logout, ping, health, bootstrap, cachedBootstrap, bootstrapCacheInfo, saveBootstrapCache, resumeConnectivity, list, getUserCredential, upsert, remove, getSettings, saveSettings, getAdminContent, saveAdminContent, markMessageSeen, saveProfile, getProfilePhotos, verifyVat, updatePracticeDocuments, adjustInventory, nextQuoteNumber, saveQuotation, listQuotations, loadQuotation, deleteQuotation, setPracticeStockWarning, createPracticeFromQuote, markNotificationsRead, nextPracticeNumber, resetDemo, exportDemo, getSession, isFirstAccess, consumeFirstAccess, isAdmin, status, getLastPerformance, localActivities };
 })();

@@ -1,9 +1,21 @@
-# Seemax Management Suite 2.30.0
+# Seemax Management Suite 2.31.0
 
-Questo archivio comprende il sito completo, il Quotation Planner, Pixel Lab, le risorse offline e il progetto Apps Script. I dati aziendali continuano a risiedere nel Foglio Google e negli allegati già collegati. Lo ZIP contiene il software.
+Questo pacchetto contiene la Suite completa, il Quotation Planner, Pixel Lab, le risorse offline e il progetto Apps Script. Le istruzioni per pubblicare la versione 2.31.0 su GitHub Pages e sul deployment Apps Script esistente sono in **ISTRUZIONI.txt**, alla radice dello ZIP.
 
+## Classifiche e foto profilo
 
-Le istruzioni per questa versione sono nel file ISTRUZIONI.txt alla radice dello ZIP. La versione dell’interfaccia è 2.30.0 e quella del backend Apps Script è 2.29.0.
+In **Classifiche** puoi scegliere **Elenco** o **Schede**. L’elenco è la vista iniziale. La Suite ricorda la scelta per ciascun account sul dispositivo.
+
+Ogni riga riporta posizione, nome dell’agente, fatturato, pratiche totali e completate. Il fatturato comprende le pratiche completate. L’ordine è decrescente per fatturato e alfabetico a parità di importo. Tocca una riga per vedere ultima pratica, trofei e ruolo. Da **Apri profilo** puoi consultare la presentazione e la bacheca dell’agente. **Schede** mostra la griglia della versione precedente.
+
+Per aggiungere una foto apri **Il mio profilo → Personalizza profilo → Carica una foto**. Scegli un JPG, PNG o WebP fino a 12 MB, controlla il ritaglio nell’anteprima e premi **Salva profilo**. Puoi sostituirla o usare **Rimuovi foto** e salvare per tornare all’icona o alle iniziali. Gli altri utenti della Suite vedono la foto nella classifica e nel profilo pubblico. Nel database viene salvata una miniatura quadrata da 192 pixel. I campi necessari vengono aggiunti al primo salvataggio della foto.
+
+## Quotation Planner · versione 2.30.2
+
+- Le sezioni hanno transizioni dedicate. Il Planner rispetta la preferenza di movimento ridotto del dispositivo.
+- Su un LED, scegliere **Nessuno** conferma lo staffaggio a 0 € e apre le opzioni dell’ordine. Se richiedi l’installazione con staffe fornite dal cliente, puoi indicare il tipo di posa per applicare il listino. Se lo lasci da definire, la voce compare come **DA DEFINIRE**.
+- Per gli LCD lo staffaggio è disattivato. La posa costa **200 € per schermo LCD** o **400 € per Wallboard**, moltiplicati per la quantità. La trasferta è distinta. Ritiro e spedizione escludono il costo di posa.
+- Le soluzioni usano gli articoli attivi del Catalogo con le rispettive dimensioni, giacenze e voci di listino. Due P4 da 64 × 64 cm formano un display da 128 × 64 cm e 320 × 160 pixel per faccia. Se compare **Prezzo da impostare**, l’amministratore può completare il listino nel Catalogo o assegnare il prezzo cliente per il singolo preventivo.
 
 ## Documentazione storica delle funzionalità
 
@@ -50,7 +62,7 @@ Il lavoro corrente viene conservato passando tra le sezioni della suite. Non vie
 
 1. **Prodotti:** scelta da uno a tre prodotti e della tipologia di ciascuno: Ledwall, Croci e LED Extra, Schermi LCD.
 2. **Misure:** base e altezza in centimetri, configurazione Monofacciale/Bifacciale dall’elenco a discesa, oppure quantità per prodotti a formato fisso. I vincoli modulari esistenti restano applicati. Compaiono le card delle soluzioni.
-3. **Gestione:** staffaggio e scelta tra Spedizione, Installazione e Ritiro cliente per ogni prodotto.
+3. **Gestione.** Per i LED conferma lo staffaggio, anche scegliendo Nessuno. Per gli LCD scegli direttamente Spedizione, Installazione o Ritiro cliente.
 4. **Provvigione:** importo in euro per ciascun prodotto; zero è consentito.
 5. **Riepilogo prodotti:** card con immagine, misure, configurazione, servizi, provincia e importi. Le tre azioni finali sono CALCOLA NOLEGGIO, CALCOLA LEASING e PROCEDI CON LA VENDITA.
 
@@ -58,31 +70,11 @@ Le tab permettono di passare tra i prodotti nella fase corrente. Il percorso con
 
 Sono incluse animazioni di costruzione e accensione del display, rotazione per il bifacciale, ingresso delle card e reazione al passaggio del mouse. Le animazioni rispettano la preferenza del dispositivo per il movimento ridotto.
 
-## Prezzi provvisori
+## Servizi e tariffe in uso
 
-I seguenti importi sono **placeholder richiesti per l’aggiornamento**, tutti IVA esclusa, e non costituiscono il listino definitivo.
+I prezzi dei servizi sono IVA esclusa. Per i LED il Planner usa un listino per tipo di posa e superficie. Le superfici frazionarie passano alla fascia superiore. Oltre le soglie previste, il Planner presenta l’avviso e riporta l’installazione come **DA DEFINIRE**. Se il cliente fornisce lo staffaggio, il costo delle staffe è zero.
 
-| Staffaggio | Prezzo provvisorio per prodotto |
-| --- | ---: |
-| Per parete | € 200 |
-| Per bandiera | € 350 |
-| Per totem | € 450 |
-| Su palo | € 300 |
-| Nessuno | € 0 |
-
-| Gestione ordine | Calcolo provvisorio |
-| --- | --- |
-| Spedizione | € 45 + € 0,18 × distanza convenzionale della provincia da Catania |
-| Installazione | € 300 + € 75 × superficie del prodotto in m², più € 1 × distanza convenzionale |
-| Ritiro cliente | Nessun costo di spedizione, installazione o trasferta |
-
-La scelta di uno staffaggio mantiene il suo prezzo anche con ritiro cliente. Per Spedizione e Installazione è obbligatorio selezionare la provincia.
-
-Le province sono quelle dell’anagrafica italiana già inclusa nel gestionale. Le distanze sono parametri indicativi per il listino provvisorio, non percorsi stradali o preventivi di un corriere. La tariffa cresce con la distanza.
-
-I parametri sono concentrati in `PLANNER_ORDER_PRICING`, nel file `quotation-planner/index.html`. Anche il documento stampabile segnala i prezzi provvisori dei servizi.
-
-Staffaggio, installazione, spedizione/trasferta e provvigione sono sommati una sola volta. Il calcolo dell’assistenza finanziaria continua a considerare il valore dei prodotti, escludendo questi servizi e la provvigione.
+L’installazione è disponibile nelle province siciliane. Per la spedizione si può scegliere una provincia in tutta Italia. La trasferta è calcolata dalla distanza convenzionale della provincia da Catania. Il ritiro cliente azzera il costo di consegna.
 
 ## Confronto Pixel Lab
 

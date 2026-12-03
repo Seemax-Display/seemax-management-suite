@@ -8,6 +8,7 @@ const MODELS = {
  p3:{id:"p3",name:"P3",sheet:"P3",cabW:57,cabH:57,pxW:190,pxH:190,pitch:3,products:["p3-5757"],matrixSource:"Matrice 190 × 190 ripresa dal Quotation Planner. La densità dichiarata di 110.592 px/m² differisce da quella calcolata su 57 × 57 cm."},
  p391:{id:"p391",name:"P3.91",sheet:"P3.91",cabW:50,cabH:50,pxW:128,pxH:128,pitch:3.91,unified:true,products:["p391-50100","p391-5050"],matrixSource:"Un solo modello, passi di 50 cm: 128 px ogni 50 cm. Cabinet 50 × 100 e 50 × 50 composti automaticamente."},
  p4:{id:"p4",name:"P4",sheet:"P4",cabW:96,cabH:96,pxW:240,pxH:240,pitch:4,products:["p4-9696"],matrixSource:"Matrice 240 × 240 ripresa dal Quotation Planner."},
+ "p4-6464":{id:"p4-6464",name:"P4 · 64×64",sheet:"P4 - 0.64x0.64",cabW:64,cabH:64,pxW:160,pxH:160,pitch:4,products:["p4-6464"],matrixSource:"Cabinet da 64 × 64 cm con passo 4 mm: 160 × 160 pixel."},
  floor:{id:"floor",name:"Floor Led P3.91",sheet:"Floor Led P3.91",cabW:50,cabH:100,pxW:128,pxH:256,pitch:3.91,products:["floor-led-50100"],matrixSource:"Matrice 128 × 256 ripresa dal Quotation Planner. La simulazione rappresenta il contenuto, non la posa a pavimento."},
  transparent:{id:"transparent",name:"Transparent Led P3.91",sheet:"Transparent Led P3.91",cabW:100,cabH:100,pxW:256,pxH:256,pitch:3.91,products:["transparent-led-100100"],matrixSource:"Matrice 256 × 256 ripresa dal Quotation Planner. Trasparenza e struttura ottica non sono simulate."}
 };

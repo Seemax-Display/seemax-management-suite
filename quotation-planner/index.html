@@ -1306,7 +1306,109 @@
       #view-anagrafica .card-head{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
       @media(max-width:760px){#wizardManagement .wizard-costs{gap:4px}#wizardManagement .wizard-costs>div{padding:5px}}
     }
-  </style>
+
+@media screen {
+ #wizardDimensions .measure-input{position:relative;display:block}
+ #wizardDimensions .measure-input input{width:100%;height:40px;box-sizing:border-box;padding:5px 2.4rem 5px 9px;margin:0;appearance:textfield;-moz-appearance:textfield}
+ #wizardDimensions .measure-input input::-webkit-inner-spin-button{appearance:none}
+ #wizardDimensions .measure-input span{position:absolute;right:.62rem;top:50%;transform:translateY(-50%);pointer-events:none;color:#40546c;font-size:12px}
+ #wizardDimensions #productBaseField,#wizardDimensions #productHeightField{align-self:end}
+ #wizardDimensions label[for=ledBase],#wizardDimensions label[for=ledHeight]{display:block;white-space:nowrap;line-height:1.35;margin:0 0 3px}
+ #view-ledwall .wizard-section.card,#view-anagrafica .card.pad,#wizardReview .wizard-review-card{border:1px solid #d5e0ec;border-radius:16px;box-shadow:0 5px 16px #132f4c10}
+ #wizardDimensions .card-head,#wizardManagement .card-head,#wizardCommission .card-head,#wizardSetup .card-head,#view-anagrafica .card-head{margin:0 0 8px;padding:6px 10px;border-radius:9px;background:linear-gradient(110deg,#0d2744,#174e78)}
+ #view-ledwall .wizard-section.card .card-head h2,#view-anagrafica .card-head h2{color:#fff;font-size:clamp(16px,1.35vw,22px)}
+ #wizardSolutions .compact-solution{border-color:#d0dfec;background:linear-gradient(155deg,#f3f9ff,#fff 55%);box-shadow:0 5px 14px #0e345014}
+ #wizardSolutions .select-solution{background:linear-gradient(105deg,#1046ad,#2264d6);color:white}
+ #ledBuildScene{background:linear-gradient(150deg,#071d35,#12395a);border:1px solid #214668;min-height:120px}
+ #ledBuildCaption{color:#dbefff}
+ .measure-figure{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:3px;align-items:center;justify-items:center}
+ .measure-figure .quota-x,.measure-figure .quota-y{font-size:10px;color:#d4f3ff;line-height:1.15;white-space:nowrap}
+ .measure-figure .quota-x{grid-row:1;grid-column:2}.measure-figure .quota-y{grid-row:2;grid-column:1;writing-mode:vertical-rl;transform:rotate(180deg)}
+ .measure-figure .led-build-object{grid-column:2;grid-row:2}
+ .measure-figure .led-build-face{width:var(--diagram-w);height:var(--diagram-h);box-sizing:border-box}
+ .measure-figure .led-build-face b{max-width:100%;overflow:hidden}
+ @media(min-width:1200px){#view-ledwall[data-stage="1"] #wizardWorkbench{grid-template-columns:clamp(226px,24%,330px) minmax(0,1fr)}}
+ @media(max-width:760px){#ledBuildScene{min-height:45px}.measure-figure .led-build-face{width:calc(var(--diagram-w)*.65);height:calc(var(--diagram-h)*.65)}#wizardDimensions .card-head,#wizardManagement .card-head,#wizardCommission .card-head,#wizardSetup .card-head,#view-anagrafica .card-head{padding:4px 7px;margin-bottom:4px}}
+ @keyframes qp-data{from{opacity:.55;transform:translateX(-8px)}to{opacity:1;transform:none}}
+ @keyframes qp-cards{from{opacity:.6;transform:translateY(7px)}to{opacity:1;transform:none}}
+ @keyframes qp-frame{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes qp-grid{from{opacity:0}to{opacity:1}}
+ @keyframes qp-glow{0%,100%{box-shadow:0 0 0 0 #2584cc00}45%{box-shadow:0 0 0 3px #389ddd64}}
+ @keyframes qp-review{from{opacity:.65;transform:translateY(14px)}to{opacity:1;transform:none}}
+ @media(prefers-reduced-motion:no-preference){
+ #view-anagrafica.section-entry,.data-group.section-entry{animation:qp-data .22s ease-out both}
+ #wizardSetup.section-entry .wizard-family{animation:qp-cards .22s ease-out backwards}
+ #wizardSetup.section-entry .wizard-family:nth-child(2){animation-delay:40ms}
+ #wizardSetup.section-entry .wizard-family:nth-child(3){animation-delay:80ms}
+ #wizardDimensions.section-entry .led-build-face{animation:qp-frame .20s ease-out both}
+ #wizardDimensions.section-entry .led-build-face i,#wizardDimensions.section-entry .led-build-face b{animation:qp-grid .18s .13s ease-out both!important}
+ #wizardManagement.section-entry,#orderModeChoices.section-entry{animation:qp-cards .24s ease-out both}
+ #wizardCommission.section-entry .wizard-total{animation:qp-cards .24s ease-out}
+ #wizardCommission .wizard-total.value-updated{animation:qp-glow .30s ease-out}
+ #wizardReview.section-entry:not([hidden]),#view-summary.section-entry{animation:qp-review .3s ease-out both}
+ }
+ @media(prefers-reduced-motion:reduce){.led-build-face,.led-build-face b,.led-build-face i,.compact-solution,#wizardReview{animation:none!important;transition:none!important}}
+}
+
+@media screen {
+ #wizardDimensions .measure-input input:focus{border-color:#3475bd;box-shadow:0 0 0 3px #348ad325}
+ #wizardManagement #btnStaffaggio{background:linear-gradient(112deg,#123864,#165b9e);color:white;box-shadow:0 4px 12px #16396729}
+ #wizardManagement #btnStaffaggio span{color:white}
+ #wizardManagement .order-choices button[aria-pressed=true]{border-color:#2872b5;background:#eaf5ff}
+ .measure-figure .quota-x:not(:empty){border-bottom:1px solid #74bad5;padding:0 5px 2px}
+ .measure-figure .quota-y:not(:empty){border-bottom:1px solid #74bad5;padding:1px 2px}
+ #wizardSolutions .solution-head{padding-bottom:4px;border-bottom:1px solid #dfebf7}
+ #wizardSolutions .solution-head img{object-fit:contain}
+ #wizardSolutions .solution-price strong{color:#112e56;font-variant-numeric:tabular-nums}
+ #wizardSolutions .compact-solution:focus-within{border-color:#669bd7}
+ #ledBuildScene .led-build-face i,#ledBuildScene .led-build-face b{opacity:1;animation:none!important}
+ .qp-emoji{font-style:normal;font-weight:400;line-height:1;vertical-align:baseline}
+ @media(min-width:1200px){#ledBuildScene{padding:10px 6px 26px}.led-build-scene>span#ledBuildCaption{bottom:5px}}
+ @media(max-width:760px){#wizardSolutions .solution-head{padding-bottom:0;border-bottom:0}.measure-figure .quota-x,.measure-figure .quota-y{font-size:9px}}
+ @media(prefers-reduced-motion:no-preference){
+   #wizardDimensions.section-entry #ledBuildScene .led-build-face i,#wizardDimensions.section-entry #ledBuildScene .led-build-face b{animation:qp-grid .18s .13s ease-out both!important}
+   #view-grenke.section-entry .finance-switch,#view-ifis.section-entry .finance-switch{animation:qp-data .22s ease-out both}
+   #view-welcome.section-entry .planner-welcome-option{animation:qp-cards .22s ease-out backwards}
+   #view-welcome.section-entry .planner-welcome-option:nth-child(2){animation-delay:25ms}
+   #view-welcome.section-entry .planner-welcome-option:nth-child(3){animation-delay:50ms}
+   #view-welcome.section-entry .planner-welcome-option:nth-child(4){animation-delay:75ms}
+ }
+}
+
+@media screen {
+ #wizardDimensions #productBaseField,#wizardDimensions #productHeightField{min-width:0}
+ #ledBuildScene .measure-figure .led-build-object{width:var(--diagram-w,82px);height:var(--diagram-h,48px)}
+ #ledBuildScene{background-color:#0d2b49;background-image:linear-gradient(90deg,#81cced12 1px,transparent 1px),linear-gradient(#81cced12 1px,transparent 1px),radial-gradient(ellipse at 70% 75%,#1d5777,#0b213a 75%);background-size:12px 12px,12px 12px,100% 100%}
+ #wizardDimensions .measure-input input:focus-visible{outline:2px solid #3b75b5;outline-offset:1px}
+ @media(max-width:760px){#ledBuildScene .measure-figure .led-build-object{width:calc(var(--diagram-w,82px)*.65);height:calc(var(--diagram-h,48px)*.65)}}
+ @media(prefers-reduced-motion:no-preference){
+  @keyframes qp-select{from{opacity:.55;transform:scale(.987)}to{opacity:1;transform:none}}
+  @keyframes qp-fit{from{opacity:.5;transform:translateX(-7px)}to{opacity:1;transform:none}}
+  @keyframes qp-commission{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+  #wizardSetup.section-entry{animation:qp-select .24s ease-out both}
+  #wizardDimensions.section-entry .measure-figure{animation:qp-fit .24s ease-out both}
+  #wizardDimensions.section-entry .measure-figure .quota-x,#wizardDimensions.section-entry .measure-figure .quota-y{animation:qp-grid .25s .12s both}
+  #wizardCommission.section-entry{animation:qp-commission .25s ease-out both}
+  #wizardCommissionTotal.value-updated{animation:qp-glow .3s ease-out}
+  #wizardManagement.section-entry [data-order-mode],#orderModeChoices.section-entry [data-order-mode]{animation:qp-cards .22s ease-out backwards}
+  #wizardManagement.section-entry [data-order-mode="installation"],#orderModeChoices.section-entry [data-order-mode="installation"]{animation-delay:40ms}
+  #wizardManagement.section-entry [data-order-mode="pickup"],#orderModeChoices.section-entry [data-order-mode="pickup"]{animation-delay:80ms}
+  .compact-solution{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+  @media(hover:hover){.compact-solution:hover{transform:translateY(-2px);box-shadow:0 7px 18px #133f681c}}
+ }
+ @media(prefers-reduced-motion:reduce){#ledBuildScene *,#wizardDimensions .compact-solution,.section-entry,.section-entry *,.value-updated{animation:none!important;transition:none!important}}
+}
+
+  
+  #ledInputNotice.catalog-notice{display:block;color:#26476a;padding:8px 0;font-size:.88rem}
+  #btnStaffaggio:disabled{opacity:.68;cursor:default}
+  #btnStaffaggio:disabled i{visibility:hidden}
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes qp-phase-marker{0%{box-shadow:inset 0 -3px 0 #089bb1,0 0 0 3px #8ae8ed8c}100%{box-shadow:inset 0 0 0 transparent,0 0 0 0 transparent}}
+    #wizardSteps .phase-marker{animation:qp-phase-marker .65s ease-out}
+    #wizardWorkbench.section-entry .led-build-face{animation:qp-frame .34s ease-out both}
+  }
+</style>
 </head>
 <body>
   <div class="planner-navstrip no-print"><div class="mobile-tabs no-print" id="mobileTabs"></div>      <div class="db-status-card db-status-global no-print" aria-live="polite">
@@ -1371,7 +1473,7 @@
             <div class="card-head">
               <div>
                 <div class="section-kicker">Anagrafica</div>
-                <h2>Dati cliente</h2>
+                <h2><span class="qp-emoji" aria-hidden="true">👤</span> Dati cliente</h2>
 
               </div>
               <button class="btn soft" type="button" data-go="ledwall">Vai ai Prodotti →</button>
@@ -1407,7 +1509,7 @@
         <div id="wizardError" class="notice warn" role="alert" hidden></div>
         <nav id="wizardSteps" class="wizard-steps" aria-label="Fasi configurazione"></nav>
         <section id="wizardSetup" class="card pad wizard-section">
-          <div class="card-head"><div><div class="section-kicker">01 · PRODOTTI</div><h2>Quanti prodotti vuoi quotare?</h2><p>Prepara fino a tre prodotti, anche di tipologie diverse.</p></div></div>
+          <div class="card-head"><div><div class="section-kicker">01 · PRODOTTI</div><h2><span class="qp-emoji" aria-hidden="true">📦</span> Quanti prodotti vuoi quotare?</h2><p>Prepara fino a tre prodotti, anche di tipologie diverse.</p></div></div>
           <label class="field wizard-count"><span class="label">Numero di prodotti</span><select id="wizardProductCount"><option value="1">1 prodotto</option><option value="2">2 prodotti</option><option value="3">3 prodotti</option></select></label>
           <div id="wizardFamilies" class="wizard-family-grid"></div>
         </section>
@@ -1417,15 +1519,15 @@
             <div class="card-head"><div><div class="section-kicker">02 · MISURE E SOLUZIONI</div><h2 id="productConfigTitle">Configura il display</h2><p id="productConfigIntro">Imposta le misure e scegli una soluzione tra le card.</p></div><button class="btn ghost" type="button" id="btnResetLed">Ripristina</button></div>
             <div class="wizard-dimensions-grid">
               <div class="form-grid">
-                <div class="field full product-config-field is-hidden" id="specialProductField"><label class="label" for="specialProductSelect">Prodotto</label><select id="specialProductSelect"></select><div class="help" id="specialProductHelp"></div></div>
-                <div class="field product-config-field" id="productBaseField"><label class="label" for="ledBase">Base (cm)</label><input id="ledBase" type="number" min="1" step="1" placeholder="Es. 200" /></div>
-                <div class="field product-config-field" id="productHeightField"><label class="label" for="ledHeight">Altezza (cm)</label><input id="ledHeight" type="number" min="1" step="1" placeholder="Es. 150" /></div>
+                <div class="field full product-config-field is-hidden" id="specialProductField"><label class="label" for="specialProductSelect">Modello a catalogo</label><select id="specialProductSelect"></select><div class="help" id="specialProductHelp"></div></div>
+                <div class="field product-config-field" id="productBaseField"><label class="label" for="ledBase">Base</label><div class="measure-input"><input id="ledBase" aria-label="Base in centimetri" type="number" min="1" step="1" placeholder="Es. 200" /><span aria-hidden="true">cm</span></div></div>
+                <div class="field product-config-field" id="productHeightField"><label class="label" for="ledHeight">Altezza</label><div class="measure-input"><input id="ledHeight" aria-label="Altezza in centimetri" type="number" min="1" step="1" placeholder="Es. 150" /><span aria-hidden="true">cm</span></div></div>
                 <div class="field full product-config-field is-hidden" id="productQuantityField"><label class="label" for="productQuantity">Quantità</label><input id="productQuantity" type="number" min="1" step="1" value="1" /><div class="help">Numero di pezzi da includere nel preventivo.</div></div>
                 <div class="field full product-config-field" id="productBifField"><label class="label" for="ledConfiguration">Configurazione</label><select id="ledConfiguration"><option value="mono">Monofacciale</option><option value="bif">Bifacciale</option></select><input id="ledBif" type="checkbox" hidden /></div>
 
               </div>
               <div class="led-build-scene" id="ledBuildScene" role="img" aria-label="Anteprima animata display monofacciale">
-                <div class="led-build-shadow"></div><div class="led-build-object"><div class="led-build-face led-build-front"><i></i><b>SEEMAX</b></div><div class="led-build-face led-build-back"><i></i><b>SEEMAX</b></div></div>
+                <div class="measure-figure"><span class="quota-x" aria-hidden="true"></span><span class="quota-y" aria-hidden="true"></span><div class="led-build-object"><div class="led-build-face led-build-front"><i></i><b>SEEMAX</b></div><div class="led-build-face led-build-back"><i></i><b>SEEMAX</b></div></div></div>
                 <span id="ledBuildCaption">Monofacciale · lato A</span>
               </div>
             </div>
@@ -1439,19 +1541,19 @@
           <section id="wizardManagement" class="card pad wizard-section" hidden>
             <div class="card-head"><div><div class="section-kicker">03 · GESTIONE PRODOTTO</div><h2>Gestione prodotto</h2><p>Staffaggio, consegna e installazione per ciascun prodotto.</p></div><span class="placeholder-badge" id="orderPricingLabel">Servizi · IVA esclusa</span></div>
             <div class="wizard-management-grid">
-              <div><button class="btn soft staff-toggle" id="btnStaffaggio" type="button" aria-expanded="false" aria-controls="staffaggioPanel"><strong>Scegli staffaggio</strong><span id="staffaggioCurrent">Scelta obbligatoria</span><i aria-hidden="true"></i></button>
+              <div><button class="btn soft staff-toggle" id="btnStaffaggio" type="button" aria-expanded="false" aria-controls="staffaggioPanel"><strong><span class="qp-emoji" aria-hidden="true">🔧</span> Scegli staffaggio</strong><span id="staffaggioCurrent">Scelta obbligatoria</span><i aria-hidden="true"></i></button>
                 <div id="staffaggioPanel" class="staff-panel" hidden><label class="label" for="ledStaffaggio">Seleziona staffaggio</label><select id="ledStaffaggio"><option value="" disabled selected>Seleziona lo staffaggio…</option><option value="parete">Per parete</option><option value="bandiera">Per bandiera</option><option value="totem">Totem (a vetrina)</option><option value="palo">Su pali esistenti</option><option value="nessuno">Nessuno</option></select><p class="help" id="staffaggioPrice"></p></div>
               </div>
-              <p id="wallRestriction" class="help" hidden>La posa a parete non è disponibile per un display bifacciale.</p><div id="orderModeChoices" hidden><div class="label">Gestione ordine</div><div class="order-choices" role="group" aria-label="Gestione ordine"><button type="button" data-order-mode="shipping"><span aria-hidden="true">▰</span><strong>SPEDIZIONE</strong><small>Consegna in tutta Italia</small></button><button type="button" data-order-mode="installation"><span aria-hidden="true">⚒</span><strong>INSTALLAZIONE</strong><small>Installazione e trasferta</small></button><button type="button" data-order-mode="pickup"><span aria-hidden="true">▣</span><strong>RITIRO CLIENTE</strong><small>Nessun costo di consegna</small></button></div></div>
+              <p id="wallRestriction" class="help" hidden>La posa a parete non è disponibile per un display bifacciale.</p><div id="orderModeChoices" hidden><div class="label">Gestione ordine</div><div class="order-choices" role="group" aria-label="Gestione ordine"><button type="button" data-order-mode="shipping"><span aria-hidden="true">🚚</span><strong>SPEDIZIONE</strong><small>Consegna in tutta Italia</small></button><button type="button" data-order-mode="installation"><span aria-hidden="true">🛠️</span><strong>INSTALLAZIONE</strong><small>Installazione e trasferta</small></button><button type="button" data-order-mode="pickup"><span aria-hidden="true">📦</span><strong>RITIRO CLIENTE</strong><small>Nessun costo di consegna</small></button></div></div>
               <div id="wizardProvinceField" hidden><label class="label" for="ledProvince" id="wizardProvinceLabel">Provincia di consegna</label><select id="ledProvince"></select><div class="help" id="provinceHelp"></div></div>
-              <label id="mountTypeField" hidden>Tipo di posa senza fornitura dello staffaggio<select id="mountType"><option value="">Seleziona il tipo di posa</option><option value="parete">A parete</option><option value="bandiera">A bandiera</option><option value="palo">Su pali esistenti</option><option value="totem">Totem (a vetrina)</option></select></label>
+              <label id="mountTypeField" hidden>Tipo di posa (facoltativo)<select id="mountType"><option value="">Da definire</option><option value="parete">A parete</option><option value="bandiera">A bandiera</option><option value="palo">Su pali esistenti</option><option value="totem">Totem (a vetrina)</option></select></label>
               <div id="serviceWarning" class="notice warn" hidden><p role="alert" id="serviceWarningText"></p><button class="btn soft" type="button" id="confirmServiceWarning">Conferma</button></div>
               <div id="wizardOrderCosts" class="wizard-costs" aria-live="polite"></div>
             </div>
             <div hidden><div id="productInstallField"><select id="ledInstall"><option value="personalizza">Da personalizzare</option></select><span id="productInstallHelp"></span></div><div id="ledInstallCustomField"><input id="ledInstallCustom" type="number" value="0" /></div></div>
           </section>
           <section id="wizardCommission" class="card pad wizard-section" hidden>
-            <div class="card-head"><div><div class="section-kicker">04 · PROVVIGIONE</div><h2>Completa il valore della tua offerta.</h2><p>Inserisci la provvigione per ogni prodotto. Puoi lasciare zero.</p></div></div>
+            <div class="card-head"><div><div class="section-kicker">04 · PROVVIGIONE</div><h2><span class="qp-emoji" aria-hidden="true">💶</span> Completa il valore della tua offerta.</h2><p>Inserisci la provvigione per ogni prodotto. Puoi lasciare zero.</p></div></div>
             <div id="wizardCommissionProduct" class="commission-product"></div>
             <label class="field wizard-count"><span class="label" for="ledCommission">Valore provvigionale (€ · IVA esclusa)</span><input id="ledCommission" type="number" min="0" step="0.01" value="0" /></label>
             <details class="commission-services"><summary>Dettaglio servizi</summary><div id="commissionServices" class="wizard-costs"></div></details>
@@ -1460,7 +1562,7 @@
         </div>
         <dialog id="solutionDetailsDialog" aria-labelledby="solutionDetailTitle" class="planner-options-dialog"><div class="detail-title"><h2 id="solutionDetailTitle">Dettagli prodotto</h2><button class="btn ghost" type="button" id="closeSolutionDetails" aria-label="Chiudi dettagli">Chiudi ×</button></div><div id="solutionDetailBody"></div></dialog>
         <section id="wizardReview" class="wizard-section" hidden>
-          <div class="card-head"><div><div class="section-kicker">05 · RIEPILOGO PRODOTTI</div><h2>Riepilogo preventivo</h2><p id="reviewClient"></p></div></div>
+          <div class="card-head"><div><div class="section-kicker">05 · RIEPILOGO PRODOTTI</div><h2><span class="qp-emoji" aria-hidden="true">🧾</span> Riepilogo preventivo</h2><p id="reviewClient"></p></div></div>
           <nav id="reviewProductTabs" aria-label="Prodotto nel riepilogo"></nav>
           <div id="wizardReviewProducts" class="wizard-review-products"></div>
           <div id="wizardReviewTotal" class="wizard-total"></div>
@@ -1944,9 +2046,9 @@
           'Transparent Led P3.91':{description:'Transparent LED P3.91 Indoor / Outdoor composto da cabinet modulari trasparenti 1,00 × 1,00 m.',rows:[['🅿️ PIXEL PITCH','3.91'],['📥 MODALITÀ DI UTILIZZO','Indoor / Outdoor'],['🔲 DENSITÀ PIXEL','65.536 pixel/m²'],['🟩 LED STANDARD','SMD1415'],['🔘 SCALA DI GRIGI','16348'],['🌡️ TEMPERATURA OPERATIVA','dai -20° a +60°'],['📐 MISURA CABINET','1,00×1,00 m'],['🔋 CONSUMO MEDIO','280W/m²'],['🪫 CONSUMO MASSIMO','800W/m²'],['⏳ VITA MEDIA (ORE)','> 100.000'],['♻️ CERTIFICAZIONE','CCC/CE/ROHS'],['🛣️ VISIBILITÀ','3,00 m'],['🔆 LUMINOSITÀ','>4500cd/m²'],['🔄 FREQUENZA AGGIORNAMENTO','1920 - 3840 Hz']]},
           'Floor Led P3.91':{description:'Floor Led P3.91 Indoor / Outdoor composto da cabinet modulari calpestabili 0,50 × 1,00 m.',rows:[['🅿️ PIXEL PITCH','3.91'],['📥 MODALITÀ DI UTILIZZO','Indoor / Outdoor'],['🔲 DENSITÀ PIXEL','65.536 pixel/m²'],['🟩 LED STANDARD','SMD1415'],['🔘 SCALA DI GRIGI','16348'],['🌡️ TEMPERATURA OPERATIVA','dai -20° a +60°'],['📐 MISURA CABINET','0,50×1,00 m'],['🔋 CONSUMO MEDIO','280W/m²'],['🪫 CONSUMO MASSIMO','800W/m²'],['⏳ VITA MEDIA (ORE)','> 100.000'],['♻️ CERTIFICAZIONE','CCC/CE/ROHS'],['🛣️ VISIBILITÀ','3,00 m'],['🔆 LUMINOSITÀ','>4500cd/m²'],['🔄 FREQUENZA AGGIORNAMENTO','1920 - 3840 Hz']]},
           'Totem LCD Indoor':{description:'SMX 430-CP è la soluzione Indoor touch, rapida, tecnologicamente avanzata e altamente personalizzabile.',rows:[['💡 RETROILLUMINAZIONE','LED, colori vividi e uniformi'],['🌡️ DISSIPAZIONE','Ottimizzata per funzionamento continuo'],['🖼️ DESIGN','Bordi sottili, elegante e robusto'],['🛡️ VETRO','Temperato rinforzato 4 mm con serigrafia'],['⏳ DURATA PANNELLO','Fino a 30.000 ore'],['💻 SISTEMI SUPPORTATI','Android e Windows, con opzioni a scelta'],['📡 CONNETTIVITÀ','Ingresso AC, Wi-Fi integrato e antenna Wi-Fi'],['👆 TOUCH','Capacitive Touch tattile e responsivo'],['⚙️ GESTIONE','Semplice da controllare e personalizzare'],['🤖 SISTEMA OPERATIVO','Android 10']]},
-          'Window Shop LCD':{description:'LCD ad alta luminosità pensato per vetrine, negozi, showroom e comunicazione retail.',rows:[['🖥️ QUALITÀ VIDEO','Full HD'],['🤖 SISTEMA OPERATIVO','Android'],['🔆 LUMINOSITÀ','2000 cd/m²'],['↔️ LARGHEZZA TOTALE','65 cm'],['↕️ ALTEZZA TOTALE','176 cm'],['📺 AREA SCHERMO','112 cm'],['▰ BASE','44 cm'],['📏 SPESSORE','7 cm'],['📍 POSIZIONAMENTO','A terra · costo 0 €']]},
-          'LCD Rotating Display':{description:'Display touch mobile progettato per adattarsi allo spazio e ai contenuti in orientamento verticale o orizzontale.',rows:[['📺 DISPLAY','Touch Full HD 32 pollici'],['🔄 ORIENTAMENTO','Verticale e orizzontale'],['🤖 SISTEMA OPERATIVO','Android 13'],['🧠 MEMORIA RAM','8 GB'],['💾 ARCHIVIAZIONE','128 GB'],['🔋 ALIMENTAZIONE','Batteria integrata'],['🛞 MOBILITÀ','Base circolare con ruote'],['📍 POSIZIONAMENTO','A terra · costo 0 €']]},
-          'LCD Wall Board':{description:'Display interattivo professionale per didattica, riunioni e comunicazione informativa, installabile a parete.',rows:[['🔁 SISTEMI','Android 13 e Windows 10 Pro 64 bit 22H2'],['⚙️ PROCESSORE','Intel Core i7-8550U @ 1,80 GHz'],['🧠 MEMORIA RAM','16 GB'],['🎞️ GRAFICA','Intel UHD Graphics 620'],['🧩 DIRECTX','DirectX 12'],['👆 TOUCH','Fino a 20 punti'],['🔌 CONNESSIONI FRONTALI','USB Touch, HDMI, 3× USB, USB-C'],['📍 INSTALLAZIONE','Solo fornitura 0 € oppure a parete 350 €']]}
+          'Window Shop LCD':{description:'LCD ad alta luminosità pensato per vetrine, negozi, showroom e comunicazione retail.',rows:[['🖥️ QUALITÀ VIDEO','Full HD'],['🤖 SISTEMA OPERATIVO','Android'],['🔆 LUMINOSITÀ','2000 cd/m²'],['↔️ LARGHEZZA TOTALE','65 cm'],['↕️ ALTEZZA TOTALE','176 cm'],['📺 AREA SCHERMO','112 cm'],['▰ BASE','44 cm'],['📏 SPESSORE','7 cm'],['📍 POSIZIONAMENTO','A terra']]},
+          'LCD Rotating Display':{description:'Display touch mobile progettato per adattarsi allo spazio e ai contenuti in orientamento verticale o orizzontale.',rows:[['📺 DISPLAY','Touch Full HD 32 pollici'],['🔄 ORIENTAMENTO','Verticale e orizzontale'],['🤖 SISTEMA OPERATIVO','Android 13'],['🧠 MEMORIA RAM','8 GB'],['💾 ARCHIVIAZIONE','128 GB'],['🔋 ALIMENTAZIONE','Batteria integrata'],['🛞 MOBILITÀ','Base circolare con ruote'],['📍 POSIZIONAMENTO','A terra']]},
+          'LCD Wall Board':{description:'Display interattivo professionale per didattica, riunioni e comunicazione informativa, installabile a parete.',rows:[['🔁 SISTEMI','Android 13 e Windows 10 Pro 64 bit 22H2'],['⚙️ PROCESSORE','Intel Core i7-8550U @ 1,80 GHz'],['🧠 MEMORIA RAM','16 GB'],['🎞️ GRAFICA','Intel UHD Graphics 620'],['🧩 DIRECTX','DirectX 12'],['👆 TOUCH','Fino a 20 punti'],['🔌 CONNESSIONI FRONTALI','USB Touch, HDMI, 3× USB, USB-C'],['📍 POSIZIONAMENTO','A parete']]}
         });
 
         function canonicalProductName(name){
@@ -1962,8 +2064,9 @@
           return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
         }
     
-        function productImageFor(name){
-          return PRODUCT_IMAGES[name] || PRODUCT_IMAGES[canonicalProductName(name)] || productPlaceholder(name);
+        function productImageFor(item){
+          const name = item.nome;
+          return safe(item.imageUrl || PRODUCT_IMAGES[name] || PRODUCT_IMAGES[canonicalProductName(name)] || productPlaceholder(name));
         }
     
         function techSheetFor(name){
@@ -2061,6 +2164,7 @@
     // =============================
     // STATO APP
     // =============================
+    const CURRENT_SERVICE_PRICING = '2.30.2';
     const state = {
       view:'welcome',
       plannerStarted:false,
@@ -2068,7 +2172,7 @@
       quickFinance:false,
       activeLedQuoteIndex:0,
       ledQuotes:[{
-        productFamily:'LEDWALL', productId:'', quantity:'1', base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.28.0',staffType:'',solutionChoice:'',orderMode:'',manualClientPrices:{},
+        productFamily:'LEDWALL', productId:'', quantity:'1', base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:CURRENT_SERVICE_PRICING,staffType:'',solutionChoice:'',orderMode:'',manualClientPrices:{},
         ledResults:[], allLedResults:[], showPotentialSolutions:false, selectedLedIndex:null
       }],
       ledResults:[],
@@ -2185,7 +2289,10 @@
 
     function dbNumber(value, fallback=null){
       if(value === null || value === undefined || value === '') return fallback;
-      const normalized = String(value).replace('€','').replace(/\./g,'').replace(',','.').trim();
+      if(typeof value === 'number') return Number.isFinite(value) ? value : fallback;
+      let normalized = String(value).replace(/[€\s]/g,'');
+      if(!normalized) return fallback;
+      if(normalized.includes(',')) normalized = normalized.replace(/\./g,'').replace(',','.');
       const n = Number(normalized);
       return Number.isFinite(n) ? n : fallback;
     }
@@ -2289,65 +2396,65 @@
     }
 
     function applyDatabaseProducts(products){
-      if(!Array.isArray(products) || !products.length) return false;
+      if(!Array.isArray(products)) return false;
       const defaultsByKey = new Map(LOCAL_PRODUCT_DEFAULTS.map(model => [localProductKey(model), model]));
       const merged = [];
       products.forEach(row => {
-        const rowKey = localProductKey({id:row.id, nome:row.nome, cabX:row.cabX, cabY:row.cabY});
-        const base = defaultsByKey.get(rowKey);
-        if(!base) return;
-        const model = {...base};
-        const baseName = model.nome;
-        const priceAgent = dbNumber(row.prezzoAgente, null);
-        const priceClient = dbNumber(row.prezzoCliente, null);
-        const priceChina = dbNumber(row.prezzoCina, null);
-        const promoAgent = dbNumber(row.prezzoPromoAgenti, null);
-        const promoClient = dbNumber(row.prezzoPromoClienti, null);
-        if(priceAgent !== null && priceAgent > 0) model.prezzoAgente = priceAgent;
-        if(priceClient !== null && priceClient > 0) model.prezzoCliente = priceClient;
-        if(priceChina !== null && priceChina >= 0) model.prezzoCina = priceChina;
-        model.prezzoPromoAgenti = promoAgent;
-        model.prezzoPromoClienti = promoClient;
-        model.infoAdmin = dbText(row.infoAdmin, model.infoAdmin);
-        model.infoAgenti = dbText(row.infoAgenti, model.infoAgenti);
-        model.icon = dbText(row.icon, model.icon || '🖥️');
-        model.productId = dbText(row.id, stockProductIdForItem(model));
-        model.nome = dbText(row.nome, model.nome);
-        model.descrizione = dbText(row.descrizione, model.descrizione || PRODUCT_DESCRIPTIONS[baseName] || '');
-        model.imageUrl = catalogAssetUrl(dbText(row.immagine_url, '')) || PRODUCT_IMAGES[baseName] || '';
-        model.sku = dbText(row.sku, '');
-        model.tipoCalcolo = dbText(row.tipo_calcolo, model.tipoCalcolo || 'MODULARE').toUpperCase();
-        model.unitaMagazzino = dbText(row.unita_magazzino, model.unitaMagazzino || 'CABINET').toUpperCase();
-        model.formatoLabel = dbText(row.formato_label, model.formatoLabel || '');
-        model.installationOptions = parseInstallationOptions(row.installazione_opzioni_json, model.installationOptions);
-        model.installationDefault = dbText(row.installazione_predefinita, model.installationDefault || (model.installationOptions[0] && model.installationOptions[0].value) || '');
-        const catalogTab = dbText(row.catalogo_tab, '').toUpperCase();
-        model.productFamily = catalogTab === 'LCD' ? 'LCD' : (catalogTab === 'ALTRI_LED' ? 'EXTRA_LED' : model.productFamily || 'LEDWALL');
-        model.giacenzaAttuale = Math.max(0, dbNumber(row.giacenza_attuale, 0));
-        model.statoGiacenza = dbText(row.stato_giacenza, model.giacenzaAttuale > 0 ? 'DISPONIBILE' : 'NON DISPONIBILE');
-        if(model.imageUrl) PRODUCT_IMAGES[model.nome] = model.imageUrl;
-        if(model.descrizione) PRODUCT_DESCRIPTIONS[model.nome] = model.descrizione;
-        if(model.nome !== baseName && TECH_SHEETS[baseName] && !TECH_SHEETS[model.nome]) TECH_SHEETS[model.nome] = TECH_SHEETS[baseName];
-        const technicalSheet = TECH_SHEETS[canonicalProductName(model.nome)] || TECH_SHEETS[baseName];
-        if(technicalSheet){
-          const techFields = [
-            ['pixel pitch','tech_pixel_pitch'],['certificazione','tech_certificazione'],['modalità','tech_utilizzo'],['densità pixel','tech_densita_pixel'],
-            ['led standard','tech_led_standard'],['materiale cabinet','tech_materiale_cabinet'],['peso cabinet','tech_peso_cabinet'],['scala di grigi','tech_scala_grigi'],
-            ['temperatura','tech_temperatura'],['misura','tech_misura'],['dimensioni','tech_misura'],['valore ip','tech_ip'],['consumo medio','tech_consumo_medio'],['consumo massimo','tech_consumo_massimo'],
-            ['vita media','tech_vita_media'],['visibilità','tech_visibilita'],['luminosità','tech_luminosita'],['frequenza aggiornamento','tech_refresh']
-          ];
-          techFields.forEach(([keyword, fieldName]) => {
-            const value = dbText(row[fieldName], '');
-            if(!value) return;
-            const target = technicalSheet.rows.find(specRow => String(specRow[0] || '').toLowerCase().includes(keyword));
-            if(target) target[1] = value;
-          });
-        }
+        if(!row || /^(no|false|0|inattivo|disattivato)$/i.test(String(row.attivo ?? '').trim())) return;
+        const id = dbText(row.id);
+        const name = dbText(row.nome);
+        if(!name) return;
+        const base = (id ? defaultsByKey.get('id:' + id.toLowerCase()) :
+          LOCAL_PRODUCT_DEFAULTS.find(item => item.nome === name && item.cabX === dbNumber(row.cabX) && item.cabY === dbNumber(row.cabY))) || {};
+        const source = [id,name,row.categoria].join(' ');
+        const tab = dbText(row.catalogo_tab).toUpperCase();
+        const inferred = /lcd|totem/i.test(source) ? 'LCD' : /croce|cross|floor|transparent/i.test(source) ? 'EXTRA_LED' : 'LEDWALL';
+        const family = ({LEDWALL:'LEDWALL',LCD:'LCD',ALTRI_LED:'EXTRA_LED'})[tab] || base.productFamily || inferred;
+        const mode = dbText(row.tipo_calcolo,base.tipoCalcolo).toUpperCase();
+        const calculation = ['MODULARE','MODULARE_ESATTO','UNITA'].includes(mode) ? mode :
+          family === 'LCD' || /croce|cross/i.test(source) ? 'UNITA' : /floor|transparent/i.test(source) ? 'MODULARE_ESATTO' : 'MODULARE';
+        const x = dbNumber(row.cabX,base.cabX || 0), y = dbNumber(row.cabY,base.cabY || 0);
+        if(calculation !== 'UNITA' && !(x > 0 && y > 0)) return;
+        const model = {...base, fromCatalog:true, nome:name, productId:id || base.productId || dbText(row.sku) || [name,x,y].join('-'),
+          productFamily:family, tipoCalcolo:calculation, cabX:x, cabY:y, allowBif:calculation !== 'UNITA' && (base.allowBif ?? family === 'LEDWALL'),
+          prezzoAgente:Math.max(0,dbNumber(row.prezzoAgente,0)), prezzoCliente:Math.max(0,dbNumber(row.prezzoCliente,0)),
+          prezzoCina:Math.max(0,dbNumber(row.prezzoCina,0)), prezzoPromoAgenti:dbNumber(row.prezzoPromoAgenti), prezzoPromoClienti:dbNumber(row.prezzoPromoClienti),
+          infoAdmin:dbText(row.infoAdmin,base.infoAdmin), infoAgenti:dbText(row.infoAgenti,base.infoAgenti),
+          icon:dbText(row.icon,base.icon || '🖥️'), sku:dbText(row.sku), descrizione:dbText(row.descrizione,base.descrizione || PRODUCT_DESCRIPTIONS[base.nome] || ''),
+          imageUrl:catalogAssetUrl(dbText(row.immagine_url)) || PRODUCT_IMAGES[base.nome] || '',
+          unitaMagazzino:dbText(row.unita_magazzino,calculation === 'UNITA' ? 'PEZZI' : 'CABINET').toUpperCase(),
+          formatoLabel:dbText(row.formato_label,base.formatoLabel || (x && y ? x + ' × ' + y + ' cm' : '')),
+          giacenzaAttuale:Math.max(0,dbNumber(row.giacenza_attuale,0))};
+        model.statoGiacenza = dbText(row.stato_giacenza,model.giacenzaAttuale ? 'DISPONIBILE' : 'NON DISPONIBILE');
+        model.installationOptions = parseInstallationOptions(row.installazione_opzioni_json,base.installationOptions);
+        model.installationDefault = dbText(row.installazione_predefinita,base.installationDefault || model.installationOptions[0]?.value || '');
+        const pitchValue = String(row.tech_pixel_pitch || '').match(/\d+(?:[.,]\d+)?/) || name.match(/\bP\s*(\d+(?:[.,]\d+)?)/i)?.slice(1);
+        const pitch = pitchValue && dbNumber(pitchValue[0]);
+        const originalPitch = Number(String(base.nome || '').match(/\bP\s*(\d+(?:[.]\d+)?)/i)?.[1]);
+        const originalSpec = base.cabX === x && base.cabY === y && (!pitch || !originalPitch || pitch === originalPitch) &&
+          (SPECIAL_PIXEL_SPECS[base.productId] || PIXEL_SPECS[base.nome]);
+        model.pixelSpec = originalSpec || (pitch > 0 && x > 0 && y > 0 && family !== 'LCD'
+          ? {b:Math.round(x * 10 / pitch),h:Math.round(y * 10 / pitch)} : {b:0,h:0});
+        const template = base.cabX === x && base.cabY === y && TECH_SHEETS[base.nome];
+        const rows = template ? template.rows.map(pair => pair.slice()) : [];
+        const specs = [
+          ['pixel pitch','tech_pixel_pitch'],['certificazione','tech_certificazione'],['modalità','tech_utilizzo'],['densità pixel','tech_densita_pixel'],
+          ['led standard','tech_led_standard'],['materiale cabinet','tech_materiale_cabinet'],['peso cabinet','tech_peso_cabinet'],['scala di grigi','tech_scala_grigi'],
+          ['temperatura','tech_temperatura'],['dimensioni','tech_misura'],['valore ip','tech_ip'],['consumo medio','tech_consumo_medio'],
+          ['consumo massimo','tech_consumo_massimo'],['vita media','tech_vita_media'],['visibilità','tech_visibilita'],['luminosità','tech_luminosita'],['frequenza aggiornamento','tech_refresh']
+        ];
+        specs.forEach(([label,field]) => {
+          const value = dbText(row[field],field === 'tech_misura' && x && y ? x + ' × ' + y + ' cm' : field === 'tech_pixel_pitch' && pitch ? String(pitch) : '');
+          if(!value) return;
+          const previous = rows.find(pair => pair[0].toLowerCase().includes(label) || (field === 'tech_misura' && /misura/i.test(pair[0])));
+          if(previous) previous[1] = value;
+          else rows.push([label.toLocaleUpperCase('it-IT'),value]);
+        });
+        model.techSheet = {description:model.descrizione || template?.description || '',rows};
         model.prezzo = model.prezzoAgente;
         model.info = admin ? model.infoAdmin : model.infoAgenti;
         merged.push(model);
       });
-      if(!merged.length) return false;
       const defaultOrder = new Map(LOCAL_PRODUCT_DEFAULTS.map((model, index) => [String(model.productId || stockProductIdForItem(model)), index]));
       const ordered = merged.slice().sort((a,b) => (defaultOrder.get(String(a.productId)) ?? 999) - (defaultOrder.get(String(b.productId)) ?? 999));
       ledwalls.splice(0, ledwalls.length, ...ordered.filter(model => model.productFamily === 'LEDWALL'));
@@ -2407,9 +2514,14 @@
       return true;
     }
 
+    function modularModelsFor(q,base,height){
+      return ledwalls.filter(model => (!q.productId || model.productId === q.productId) &&
+        (!q.bif || model.allowBif) && model.tipoCalcolo !== 'UNITA' && (model.tipoCalcolo !== 'MODULARE_ESATTO' ||
+        (isExactModuleMultiple(base,model.cabX) && isExactModuleMultiple(height,model.cabY))));
+    }
     function rebuildLedQuoteFromDatabase(q, index){
       q.productFamily = normalizeProductFamily(q.productFamily);
-      if(q.productFamily !== 'LEDWALL'){
+      if(q.productFamily !== 'LEDWALL' || quoteUsesQuantity(q)){
         const model = quoteProductModel(q);
         const result = buildSpecialProductResult(model, q, index);
         q.showPotentialSolutions = false;
@@ -2433,7 +2545,7 @@
       const provvigione = Math.max(0, Number(q.commission || 0));
       const manualInstall = Math.max(0, Number(q.installCustom || 0));
       const installMultiplier = tipoInst === 'autonoma' ? 1 : installImpactFactor(installSequenceIndex(index));
-      let results = ledwalls.map(model => applyOrderPricing(buildLedResult(model, base, altezza, bif, tipoInst, extraKm, provvigione, installMultiplier, manualInstall),q));
+      let results = modularModelsFor(q,base,altezza).map(model => applyOrderPricing(buildLedResult(model, base, altezza, bif, tipoInst, extraKm, provvigione, installMultiplier, manualInstall),q));
       const perfectMatches = results.filter(r => r.perfectMatch);
       const unified = buildUnifiedPlan(results, base, altezza, bif, tipoInst, extraKm, perfectMatches, provvigione, installMultiplier, manualInstall);
       if(unified) results.push(applyOrderPricing(unified,q));
@@ -2450,9 +2562,7 @@
       q.showPotentialSolutions = false;
       q.allLedResults = results;
       q.ledResults = compatibleResults.length ? compatibleResults : results;
-      const selectedName = prevSelected ? prevSelected.nome : '';
-      const selectedUnified = prevSelected ? !!prevSelected.unified : false;
-      const selectedIndex = q.ledResults.findIndex(r => r.nome === selectedName && !!r.unified === selectedUnified);
+      const selectedIndex = prevSelected ? q.ledResults.findIndex(r => resultIdentity(r) === resultIdentity(prevSelected)) : -1;
       q.selectedLedIndex = selectedIndex >= 0 ? selectedIndex : (q.ledResults.length ? 0 : null);
     }
 
@@ -2473,7 +2583,7 @@
       const patchApplied = applyDatabasePatchNotes(config.patchNotes, dbConfigVersion);
       databaseState.loadedAt = new Date().toLocaleString('it-IT');
       rebuildAllLedQuotesFromDatabase();
-      setDatabaseStatus('online', productsApplied ? 'Dati caricati aggiornati al 02/07/2026' : 'Dati online recuperati, ma nessun prodotto compatibile è stato aggiornato.');
+      setDatabaseStatus('online', productsApplied ? 'Catalogo sincronizzato con il gestionale' : 'Dati online recuperati, ma nessun prodotto compatibile è stato aggiornato.');
       /* Nel Management Suite le Patch Notes vengono orchestrate dalla shell
          principale: il Planner integrato non deve aprire un secondo popup. */
       if(patchApplied && !window.SEEMAX_NATIVE_CONTEXT) showPatchNotes(false);
@@ -2507,7 +2617,7 @@
         if(btn) btn.hidden = true;
         applyDatabaseConfig({
           ok:true,
-          prodotti:nativeContext.products,
+          prodotti:nativeContext.hasCatalogSnapshot === false ? undefined : nativeContext.products,
           impostazioni:nativeContext.settings || {},
           patchNotes:nativeContext.patchNotes || {},
           version:nativeContext.version || 'management-suite'
@@ -4105,7 +4215,7 @@
 
     function quoteProductModel(q){
       const family = normalizeProductFamily(q && q.productFamily);
-      return family === 'LEDWALL' ? null : productById(q && q.productId, family);
+      return productById(q && q.productId, family);
     }
 
     function quoteUsesQuantity(q){
@@ -4145,7 +4255,7 @@
 
     function quoteSupportsBifacial(q){
       const family = normalizeProductFamily(q && q.productFamily);
-      if(family === 'LEDWALL') return true;
+      if(family === 'LEDWALL' && !q.productId) return true;
       const model = quoteProductModel(q);
       return !!(model && model.allowBif);
     }
@@ -4211,10 +4321,12 @@
 
     function initNavigation(){
       document.querySelectorAll('[data-data-tab]').forEach(button => button.addEventListener('click',() => {
+        const changed = button.getAttribute('aria-pressed') !== 'true';
         document.querySelectorAll('[data-data-tab]').forEach(tab => {
           const active = tab === button;
           tab.setAttribute('aria-pressed',String(active));
           $('data-' + tab.dataset.dataTab).hidden = !active;
+          if(active && changed) animatePlannerSection($('data-' + tab.dataset.dataTab),'section-entry');
         });
       }));
       const side = $('sideNav');
@@ -4280,6 +4392,7 @@
       refreshNav();
       if(id === 'summary') updateSummary();
       if(id === 'commercial') renderCommercialOperation();
+      syncPlannerScene();
       if(!opts.skipHash) updateHashForView(id);
     }
 
@@ -4336,7 +4449,7 @@
       productFamily = normalizeProductFamily(productFamily);
       return {
         productFamily, productId:'', quickProductId:'', quantity:'1', familyDrafts:{},
-        base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:'2.28.0',staffType:'',solutionChoice:'',orderMode:'',manualClientPrices:{},
+        base:'', altezza:'', bif:false, install:'personalizza', installCustom:'0', province:'', commission:'0', pricingVersion:CURRENT_SERVICE_PRICING,staffType:'',solutionChoice:'',orderMode:'',manualClientPrices:{},
         ledResults:[], allLedResults:[], showPotentialSolutions:false, selectedLedIndex:null
       };
     }
@@ -4369,7 +4482,7 @@
     function saveActiveLedQuoteFromForm(){
       const q = activeLedQuote();
       q.productFamily = normalizeProductFamily(q.productFamily);
-      q.productId = q.productFamily === 'LEDWALL' ? '' : (($('specialProductSelect') && $('specialProductSelect').value) || q.productId || '');
+      q.productId = $('specialProductSelect').value;
       q.quantity = $('productQuantity') ? $('productQuantity').value : (q.quantity || '1');
       q.base = $('ledBase') ? $('ledBase').value : '';
       q.altezza = $('ledHeight') ? $('ledHeight').value : '';
@@ -4395,7 +4508,7 @@
       $('btnStaffaggio').setAttribute('aria-expanded','false');
       q.productFamily = normalizeProductFamily(q.productFamily);
       applyProductFamilyUi(q);
-      if($('specialProductSelect') && q.productFamily !== 'LEDWALL') $('specialProductSelect').value = q.productId || '';
+      if($('specialProductSelect')) $('specialProductSelect').value = q.productId || '';
       if($('productQuantity')) $('productQuantity').value = q.quantity || '1';
       if($('ledBase')) $('ledBase').value = q.base || '';
       if($('ledHeight')) $('ledHeight').value = q.altezza || '';
@@ -4655,24 +4768,26 @@
       q.productFamily = family;
       if($('productFamilyCurrent')) $('productFamilyCurrent').textContent = `${meta.icon} ${meta.label}`;
       if($('productFamilyCurrentHelp')) $('productFamilyCurrentHelp').textContent = meta.help;
-      if($('productConfigTitle')) $('productConfigTitle').textContent = meta.title;
+      if($('productConfigTitle')) $('productConfigTitle').textContent = '📐 ' + meta.title;
       if($('productConfigIntro')) $('productConfigIntro').textContent = meta.intro;
 
       const special = family !== 'LEDWALL';
       const select = $('specialProductSelect');
-      if(special && select){
+      if(select){
         const products = productsForFamily(family);
-        if(q.productId && !products.some(product => String(product.productId) === String(q.productId))) q.productId = '';
-        select.innerHTML = `<option value="">Seleziona un prodotto...</option>` + products.map(product => `<option value="${safe(product.productId)}">${safe(product.nome)}</option>`).join('');
+        const missing = q.productId && !products.some(product => String(product.productId) === String(q.productId));
+        const first = special ? 'Seleziona un prodotto…' : 'Tutti i modelli modulari';
+        select.innerHTML = '<option value="">' + first + '</option>' + (missing ? '<option value="' + safe(q.productId) + '" disabled>Articolo non disponibile</option>' : '') + products.map(product =>
+          '<option value="' + safe(product.productId) + '">' + safe(product.nome + (!special && product.cabX && product.cabY ? ' · ' + product.cabX + ' × ' + product.cabY + ' cm' : '')) + '</option>').join('');
         select.value = q.productId || '';
       }
-      const model = special ? quoteProductModel(q) : null;
+      const model = quoteProductModel(q);
       const usesQuantity = !!model && String(model.tipoCalcolo || '').toUpperCase() === 'UNITA';
-      const usesDimensions = family === 'LEDWALL' || (!!model && !usesQuantity);
+      const usesDimensions = !usesQuantity && (family === 'LEDWALL' || !!model);
       const supportsBif = quoteSupportsBifacial(q);
       configureInstallationSelect(q);
       const supportsInstall = quoteSupportsInstallation(q);
-      setProductConfigFieldVisible('specialProductField', special);
+      setProductConfigFieldVisible('specialProductField', true);
       setProductConfigFieldVisible('productBaseField', usesDimensions);
       setProductConfigFieldVisible('productHeightField', usesDimensions);
       setProductConfigFieldVisible('productQuantityField', usesQuantity);
@@ -4689,6 +4804,7 @@
         $('ledHeight').placeholder = model && model.tipoCalcolo === 'MODULARE_ESATTO' ? `Multipli di ${stepY} cm` : 'Es. 150';
       }
       if($('specialProductHelp')){
+        $('specialProductHelp').hidden = !special;
         $('specialProductHelp').textContent = model
           ? (usesQuantity ? `Formato fisso ${model.formatoLabel || 'predefinito'} · indica il numero di pezzi.` : `Dimensioni consentite a multipli esatti del cabinet ${model.formatoLabel || `${model.cabX}×${model.cabY} cm`}.`)
           : 'Scegli il prodotto da quotare.';
@@ -4730,10 +4846,10 @@
       if($('specialProductSelect')) $('specialProductSelect').addEventListener('change', () => {
         const q = activeLedQuote();
         q.productId = $('specialProductSelect').value;
-        q.base = '';
-        q.altezza = '';
-        q.quantity = '1';
-        q.bif = false;
+        q.solutionChoice = '';
+        if(q.productFamily !== 'LEDWALL'){
+          q.base = ''; q.altezza = ''; q.quantity = '1'; q.bif = false;
+        }
         q.ledResults = [];
         q.allLedResults = [];
         q.selectedLedIndex = null;
@@ -4791,12 +4907,13 @@
     }
 
     function calcLedwall(){
+      const q = activeLedQuote();
       const previousResult = getSelectedLed();
       const previousIdentity = resultIdentity(previousResult);
       toggleCustomInstallField();
       updateProvinceHelp();
       saveActiveLedQuoteFromForm();
-      if(normalizeProductFamily(activeLedQuote().productFamily) !== 'LEDWALL'){
+      if(normalizeProductFamily(activeLedQuote().productFamily) !== 'LEDWALL' || quoteUsesQuantity(activeLedQuote())){
         calcSpecialProduct();
         return;
       }
@@ -4820,7 +4937,7 @@
         return;
       }
 
-      let results = ledwalls.map(model => applyOrderPricing(buildLedResult(model, base, altezza, bif, tipoInst, extraKm, provvigione, installMultiplier, manualInstall), activeLedQuote()));
+      let results = modularModelsFor(q,base,altezza).map(model => applyOrderPricing(buildLedResult(model, base, altezza, bif, tipoInst, extraKm, provvigione, installMultiplier, manualInstall), activeLedQuote()));
       const perfectMatches = results.filter(r => r.perfectMatch);
       const rotatedMatches = results.filter(r => r.rotatedMatch);
       const bestMatch = results.reduce((prev,curr) => curr.diff < prev.diff ? curr : prev, results[0]);
@@ -4840,7 +4957,7 @@
       state.allLedResults = results;
       state.ledResults = (hasCompatible && !state.showPotentialSolutions) ? compatibleResults : results;
       const previousIndex = state.ledResults.findIndex(result => resultIdentity(result) === previousIdentity);
-      state.selectedLedIndex = previousIndex >= 0 ? previousIndex : 0;
+      state.selectedLedIndex = previousIndex >= 0 ? previousIndex : (results.length ? 0 : null);
 
       let alertHtml = '';
       if(hasCompatible){
@@ -4850,7 +4967,7 @@
         }
       } else if(rotatedMatches.length > 0){
         alertHtml = '<div class="notice warn">⚠️ È possibile ruotare alcuni cabinet verticali in orientamento orizzontale per ottenere questa misura, ma non è consigliato.</div>';
-      } else if(perfectMatches.length === 0){
+      } else if(bestMatch){
         alertHtml = `<div class="notice warn">Per questa misura ti consigliamo un <strong>${safe(bestMatch.nome)}</strong> con misure realizzabili ${bestMatch.displayWidth} × ${bestMatch.displayHeight} cm.</div>`;
       }
       const insufficient = state.ledResults.filter(result => stockAvailabilityForResult(result).some(line => line.richiesti > line.disponibili));
@@ -4880,6 +4997,14 @@
     function buildSpecialProductResult(model, q, quoteIndex){
       if(!model) return null;
       const calculationMode = String(model.tipoCalcolo || 'UNITA').toUpperCase();
+      if(calculationMode === 'MODULARE'){
+        const width = Number(q.base), height = Number(q.altezza);
+        if(!(width > 0 && height > 0 && model.cabX > 0 && model.cabY > 0)) return null;
+        const mode = q.install || 'personalizza';
+        const multiplier = mode === 'autonoma' ? 1 : installImpactFactor(installSequenceIndex(quoteIndex));
+        return applyOrderPricing(buildLedResult(model,width,height,!!q.bif,mode,(PROVINCE_KM[q.province] || 0) * COSTO_KM,
+          Number(q.commission) || 0,multiplier,Number(q.installCustom) || 0),q);
+      }
       const usesQuantity = calculationMode === 'UNITA';
       const quantity = Math.max(1, Math.floor(Number(q.quantity || 1)));
       const base = usesQuantity ? Number(model.cabX || 0) : Number(q.base || 0);
@@ -4912,7 +5037,7 @@
       const prezzoClienteBase = totalCab * prezzoClienteUnitEff;
       const prezzoAgenteBase = totalCab * prezzoAgenteUnitEff;
       const costoCinaBase = totalCab * Number(model.prezzoCina || 0);
-      const pixelSpec = SPECIAL_PIXEL_SPECS[model.productId] || {b:0,h:0};
+      const pixelSpec = model.pixelSpec || SPECIAL_PIXEL_SPECS[model.productId] || {b:0,h:0};
       const pixelBase = usesQuantity ? pixelSpec.b : cols * pixelSpec.b;
       const pixelHeight = usesQuantity ? pixelSpec.h : rows * pixelSpec.h;
       return applyOrderPricing({
@@ -5049,7 +5174,7 @@
       const areaMq = (displayWidth/100) * (displayHeight/100);
       const baseInstall = installationBaseCost(areaMq, tipoInst, manualInstall);
       const extraInstall = Math.round(baseInstall * installMultiplier);
-      const pxSpec = PIXEL_SPECS[model.nome] || {b:0,h:0};
+      const pxSpec = model.pixelSpec || PIXEL_SPECS[model.nome] || {b:0,h:0};
       const pxBaseCab = rotated ? pxSpec.h : pxSpec.b;
       const pxHeightCab = rotated ? pxSpec.b : pxSpec.h;
       const pixelBase = cols * pxBaseCab;
@@ -5074,10 +5199,10 @@
     }
 
     function buildUnifiedPlan(results, base, altezza, bif, tipoInst, extraKm, perfectMatches, provvigione, installMultiplier, manualInstall){
-      const rectModel = results.find(r => r.nome === 'P3.91' && r.cabX === 50 && r.cabY === 100);
-      const sqModel = results.find(r => r.nome === 'P3.91 - 0.50x0.50' && r.cabX === 50 && r.cabY === 50);
+      const rectModel = results.find(r => stockProductIdForItem(r) === 'p391-50100' && r.cabX === 50 && r.cabY === 100);
+      const sqModel = results.find(r => stockProductIdForItem(r) === 'p391-5050' && r.cabX === 50 && r.cabY === 50);
       const condMisure = (base % 50 === 0) && (altezza % 100 === 50) && (altezza >= 150);
-      const hasSquarePerfect = perfectMatches.some(r => r.nome === 'P3.91 - 0.50x0.50');
+      const hasSquarePerfect = perfectMatches.some(r => stockProductIdForItem(r) === 'p391-5050');
       if(!(condMisure && rectModel && sqModel && hasSquarePerfect)) return null;
       const colsU = base / 50;
       const rectRowsU = (altezza - 50) / 100;
@@ -5198,7 +5323,7 @@
       const family = normalizeProductFamily(q.productFamily);
       const familyMeta = PRODUCT_FAMILY_META[family];
       const usesQuantity = quoteUsesQuantity(q);
-      const isReady = family === 'LEDWALL' ? !!(num('ledBase') && num('ledHeight')) : (usesQuantity ? num('productQuantity') >= 1 : !!(num('ledBase') && num('ledHeight')));
+      const isReady = usesQuantity ? num('productQuantity') >= 1 : !!(num('ledBase') && num('ledHeight'));
       const activeSelected = getSelectedLed();
       const selectedList = selectedLedQuotes();
       const financeBlocked = !selectedList.length || (wizardStage === 4 && (!wizardAllSelected() || !wizardAllManaged()));
@@ -5206,6 +5331,8 @@
       if($('btnLedToIfis')) $('btnLedToIfis').disabled = financeBlocked;
       $('btnImportAgain').disabled = selectedList.length === 0;
       if($('btnIfisImportLed')) $('btnIfisImportLed').disabled = selectedList.length === 0;
+      const missingModels = !productsForFamily(family).length;
+      $('ledInputNotice').classList.toggle('catalog-notice',missingModels || (isReady && !state.ledResults.length));
       if(!isReady || !state.ledResults.length){
         $('solutionPages').hidden = true;
         solutionPage = 0;
@@ -5223,7 +5350,8 @@
         $('resultsCount').textContent = usesQuantity ? 'Inserisci la quantità' : 'Inserisci le misure';
         $('ledResults').innerHTML = '<div class="notice" style="grid-column:1/-1">Nessun risultato da mostrare. Le soluzioni migliori appariranno qui dopo il primo calcolo.</div>';
         if(!isReady) $('ledAlert').innerHTML = '';
-        $('ledInputNotice').textContent = 'Inserisci i dati del prodotto per visualizzare le soluzioni disponibili.';
+        $('ledInputNotice').textContent = missingModels ? 'Nessun articolo attivo in questa categoria.' :
+          isReady ? 'Nessuna soluzione disponibile per il modello e le misure scelti.' : 'Inserisci i dati del prodotto per visualizzare le soluzioni disponibili.';
         updateQuickCommercialValues();
         return;
       }
@@ -5241,14 +5369,25 @@
       $('ledResults').innerHTML = state.ledResults.map((r,i) => productCardHtml(r,i)).join('');
       renderSolutionPage();
       document.querySelectorAll('[data-select-led]').forEach(btn => btn.addEventListener('click', () => {
+        if(!hasDisplayPrice(q,state.ledResults[Number(btn.dataset.selectLed)])) return;
         state.selectedLedIndex = Number(btn.dataset.selectLed);
         saveActiveLedQuoteFromForm();
+        if(isLcdQuote(q) && !fixedLcdPricing(q)){
+          q.pricingVersion = CURRENT_SERVICE_PRICING;
+          q.staffType = 'nessuno'; q.mountType = ''; q.serviceConsent = '';
+          calcLedwall();
+        }
         q.solutionChoice = solutionSignature(q,wizardSelected(q));
         updateSideStatus();
         void nextWizardStage();
       }));
       document.querySelectorAll('[data-transfer-led]').forEach(btn => btn.addEventListener('click', () => {state.selectedLedIndex = Number(btn.dataset.transferLed); saveActiveLedQuoteFromForm(); transferLedToGrenke();}));
       document.querySelectorAll('[data-product-details]').forEach(button => button.onclick = () => openSolutionDetails(Number(button.dataset.productDetails)));
+      document.querySelectorAll('[data-set-price]').forEach(button => button.onclick = () => {
+        openSolutionDetails(Number(button.dataset.setPrice));
+        showDetailTab('commercial');
+        $('solutionDetailBody').querySelector('[data-admin-client-price]')?.focus();
+      });
       document.querySelectorAll('[data-toggle-potentials]').forEach(btn => {
         btn.onclick = () => {
           const hasCompatible = state.allLedResults.some(r => r.perfectMatch);
@@ -5263,7 +5402,8 @@
           updateSideStatus();
         };
       });
-      $('ledInputNotice').textContent = 'Seleziona una soluzione e prosegui con la gestione del prodotto.';
+      $('ledInputNotice').textContent = fixedLcdPricing(q) ? 'Posa su richiesta · ' + fmtEuro0(lcdInstallationRate(q,activeSelected)) + ' per schermo.' :
+        'Seleziona una soluzione e prosegui con la gestione del prodotto.';
       document.querySelectorAll('[data-compare-led]').forEach(button => button.addEventListener('click',() => openPlannerComparison(Number(button.dataset.compareLed))));
       updateQuickCommercialValues();
     }
@@ -5307,11 +5447,14 @@
           ${layoutDetails ? '<section data-detail-pane="modules" hidden><div class="layout-box" data-stock-layout="'+i+'">'+layoutHtml(r)+'</div></section>' : ''}`;
       }
       return `<article data-solution-card style="--card-index:0" class="product-card compact-solution ${selected ? 'selected' : ''}">
-        <div class="solution-head"><img src="${productImageFor(r.nome)}" alt=""><div><h3>${safe(r.nome)}</h3><span class="tag ${status[1]}">${status[0]}</span></div></div>
-        <div class="solution-price"><span>${admin ? 'Prezzo cliente' : safe(APP_CONFIG.priceLabel)}</span>${renderPriceValue(price, originalPrice, mainPricePromo)}${promoVisible ? '<small>Promo</small>' : ''}</div>
+        <div class="solution-head"><img src="${productImageFor(r)}" alt=""><div><h3>${safe(r.nome)}</h3><span class="tag ${status[1]}">${status[0]}</span></div></div>
+        <div class="solution-price"><span>${admin ? 'Prezzo cliente' : safe(APP_CONFIG.priceLabel)}</span>${hasDisplayPrice(activeLedQuote(),r) ? renderPriceValue(price, originalPrice, mainPricePromo) : '<strong>Prezzo da impostare</strong>'}${promoVisible ? '<small>Promo</small>' : ''}</div>
         <div class="solution-specs">${measureMetric}${pixelMetric}<div class="pm"><span>${quantityLabel}</span><strong data-stock-count="${i}">${r.totalCab.toLocaleString('it-IT')}</strong></div></div>
-        <div class="solution-links"><button class="btn ghost" type="button" data-product-details="${i}">Dettagli tecnici</button><button type="button" class="btn soft" data-compare-led="${i}" ${pixelModelFor(r) ? '' : 'hidden'} aria-label="Compara ${safe(r.nome)} in Pixel Lab">Compara</button></div>
-        <button class="btn primary select-solution" type="button" data-select-led="${i}">SELEZIONA PRODOTTO</button></article>`;
+        <div class="solution-links"><button class="btn ghost" type="button" data-product-details="${i}"><span class="qp-emoji" aria-hidden="true">📋</span> Dettagli tecnici</button><button type="button" class="btn soft" data-compare-led="${i}" ${pixelModelFor(r) ? '' : 'hidden'} aria-label="Compara ${safe(r.nome)} in Pixel Lab"><span class="qp-emoji" aria-hidden="true">⚖️</span> Compara</button></div>
+        ${!hasDisplayPrice(activeLedQuote(),r) ? (admin
+          ? '<button class="btn soft" type="button" data-set-price="' + i + '">Imposta prezzo cliente</button>'
+          : '<small>Il prezzo agente va completato nel catalogo.</small>') : ''}
+        <button class="btn primary select-solution" type="button" data-select-led="${i}" ${hasDisplayPrice(activeLedQuote(),r) ? '' : 'disabled'}>SELEZIONA PRODOTTO</button></article>`;
     }
 
     function layoutHtml(r){
@@ -6429,7 +6572,7 @@
     }
 
     function waitForQuoteImagesThenPrint(){
-      const incomplete = state.ledQuotes.findIndex(q => incompatibleWall(q) || (q.pricingVersion === PLANNER_ORDER_PRICING.version && !managedProduct(q)));
+      const incomplete = state.ledQuotes.findIndex(q => incompatibleWall(q) || (usesSurfaceList(q) && !managedProduct(q)));
       if(incomplete >= 0){
         setView('ledwall'); setActiveLedQuote(incomplete); setWizardStage(2);
         wizardError('Completa la gestione ordine e conferma gli eventuali servizi da definire prima della stampa.');
@@ -6505,9 +6648,9 @@
       if(!selectedItems.length) return '';
       if(selectedItems.length === 1){
         const r = selectedItems[0];
-        return `<div class="product-hero"><img src="${productImageFor(r.nome)}" alt="${safe(r.nome)}" /></div>`;
+        return `<div class="product-hero"><img src="${productImageFor(r)}" alt="${safe(r.nome)}" /></div>`;
       }
-      return `<div class="product-hero"><div class="multi-product-strip">${selectedItems.map(r => `<figure><img src="${productImageFor(r.nome)}" alt="${safe(r.nome)}" /><figcaption>Prodotto ${r.quoteNumber}<br>${safe(r.nome)}</figcaption></figure>`).join('')}</div></div>`;
+      return `<div class="product-hero"><div class="multi-product-strip">${selectedItems.map(r => `<figure><img src="${productImageFor(r)}" alt="${safe(r.nome)}" /><figcaption>Prodotto ${r.quoteNumber}<br>${safe(r.nome)}</figcaption></figure>`).join('')}</div></div>`;
     }
 
     function financialPrintHtml(provider){
@@ -6552,11 +6695,11 @@
       const unique = [];
       const seen = new Set();
       selectedItems.forEach(item => {
-        const key = canonicalProductName(item.nome);
+        const key = item.productId || item.nome;
         if(!seen.has(key)){ seen.add(key); unique.push(item); }
       });
       return unique.map(item => {
-        const sheet = techSheetFor(item.nome);
+        const sheet = item.techSheet || techSheetFor(item.nome);
         const rows = [];
         for(let i=0;i<sheet.rows.length;i+=2){
           const a = sheet.rows[i];
@@ -6568,9 +6711,9 @@
         rows.unshift(`<tr><td><span>🧩 RISOLUZIONE PIXEL</span><br>${safe(resolutionText)}</td><td><span>📐 ${item.tipoCalcolo === 'UNITA' ? 'FORMATO PRODOTTO' : 'MISURA CONFIGURATA'}</span><br>${safe(configuredFormat)}</td></tr>`);
         const resolutionSentence = item.pixelBase && item.pixelHeight ? ` La risoluzione in pixel per la realizzazione dei media/grafiche è di <strong>${safe(resolutionText)}</strong>, in base alla misura configurata.` : '';
         return `<section class="print-page technical-page">
-          <div class="tech-title">Scheda tecnica ${safe(canonicalProductName(item.nome))}</div>
+          <div class="tech-title">Scheda tecnica ${safe(item.nome)}</div>
           <p class="tech-description">${safe(sheet.description)}${resolutionSentence}</p>
-          <div class="tech-image-box"><h3>Immagine prodotto</h3><div class="tech-image-inner"><img src="${productImageFor(item.nome)}" alt="${safe(item.nome)}" /></div></div>
+          <div class="tech-image-box"><h3>Immagine prodotto</h3><div class="tech-image-inner"><img src="${productImageFor(item)}" alt="${safe(item.nome)}" /></div></div>
           <table class="features-table"><tbody>${rows.join('')}</tbody></table>
         </section>`;
       }).join('');
@@ -6684,7 +6827,7 @@
 
       const notes = val('projectNotes');
       const partial = selectedItems.some(item => item.bracketPending || item.installPending);
-      const provisionalNotice = partial ? '<div class="quote-note"><strong>Totale parziale.</strong> Gli importi dei servizi indicati come DA DEFINIRE sono esclusi dal totale e saranno quotati separatamente.</div>' : selectedItems.some(item => item.pricingVersion && item.pricingVersion !== PLANNER_ORDER_PRICING.version) ? '<div class="quote-note"><strong>Servizi quotati con prezzi provvisori:</strong> staffaggio, spedizione, installazione e trasferta da confermare.</div>' : '';
+      const provisionalNotice = partial ? '<div class="quote-note"><strong>Totale parziale.</strong> Gli importi dei servizi indicati come DA DEFINIRE sono esclusi dal totale e saranno quotati separatamente.</div>' : selectedItems.some(item => item.pricingVersion && !usesSurfaceList(item)) ? '<div class="quote-note"><strong>Servizi quotati con prezzi provvisori:</strong> staffaggio, spedizione, installazione e trasferta da confermare.</div>' : '';
       const quotePage = `<section class="print-page quote-page">
         <div class="quote-band"><img src="${BRAND_ASSETS.aifilLogo}" alt="AIFIL"><div class="brand-center"><img class="quote-logo-main" src="${BRAND_ASSETS.seemaxLogo}" alt="Seemax"><small>Display your vision</small></div><div style="text-align:center;font-weight:950">LED LAB<br/>COMPANY</div></div>
         <div class="quote-top-grid">
@@ -7457,7 +7600,7 @@
 
     // Tariffe provvisorie, concentrate qui per la successiva sostituzione.
     const PLANNER_ORDER_PRICING = {
-      version:'2.28.0',
+      version:CURRENT_SERVICE_PRICING,
       brackets:{parete:200,bandiera:350,totem:450,palo:300,nessuno:0},
       shippingBase:45, shippingPerKm:0.18, installationBase:300, installationPerMq:75, travelPerKm:1
     };
@@ -7499,13 +7642,30 @@
       totem: "La dimensione che si sta cercando di quotare per questo tipo di installazione potrebbe comportare problemi di stabilità della struttura o rischi. E' consigliato richiedere un supporto dallo staff Seemax."
     };
     const SICILIAN_PROVINCES = DELIVERY_PROVINCES.filter(p => ['AG','CL','CT','EN','ME','PA','RG','SR','TP'].includes(p.code));
+    function usesSurfaceList(q){
+      return q.pricingVersion === '2.28.0' || q.pricingVersion === CURRENT_SERVICE_PRICING;
+    }
+    function isLcdQuote(q){
+      return normalizeProductFamily(q.productFamily) === 'LCD';
+    }
+    function fixedLcdPricing(q){
+      return isLcdQuote(q) && q.pricingVersion === CURRENT_SERVICE_PRICING;
+    }
+    function lcdInstallationRate(q,item){
+      const model = item || quoteProductModel(q) || {};
+      const wallboard = /wall[\s_-]*board/i.test([q.productId,model.nome,model.sku].join(' '));
+      return wallboard ? 400 : 200;
+    }
+    function hasStaffChoice(q){
+      return isLcdQuote(q) || (Object.hasOwn(BRACKET_LABELS,q.staffType) && !(q.bif && q.staffType === 'parete'));
+    }
     function eligibleProvinces(q){
-      return q.orderMode === 'installation' && q.pricingVersion === PLANNER_ORDER_PRICING.version ? SICILIAN_PROVINCES : DELIVERY_PROVINCES;
+      return q.orderMode === 'installation' && usesSurfaceList(q) ? SICILIAN_PROVINCES : DELIVERY_PROVINCES;
     }
     function populateProvinces(q){
       const list = q.orderMode === 'installation' ? SICILIAN_PROVINCES : DELIVERY_PROVINCES;
       const select = $('ledProvince');
-      const historic = q.orderMode === 'installation' && q.pricingVersion !== PLANNER_ORDER_PRICING.version &&
+      const historic = q.orderMode === 'installation' && !usesSurfaceList(q) &&
         q.province && !list.some(p => p.name === q.province) ? q.province : '';
       const scope = list === SICILIAN_PROVINCES ? 'sicily:' + historic : 'italy';
       if(select.dataset.scope !== scope){
@@ -7523,6 +7683,14 @@
     }
     function appliedServiceCosts(q,item,province){
       const install = q.orderMode === 'installation';
+      const distance = province ? province.distance : 0;
+      const shipping = q.orderMode === 'shipping' && province
+        ? Math.round((PLANNER_ORDER_PRICING.shippingBase + distance * PLANNER_ORDER_PRICING.shippingPerKm) * 100) / 100 : 0;
+      if(fixedLcdPricing(q)){
+        const quantity = Math.max(1, Math.floor(Number(q.quantity) || 1));
+        return {bracket:0, installation:install ? lcdInstallationRate(q,item) * quantity : 0,
+          delivery:install ? distance * COSTO_KM : shipping, rate:install ? COSTO_KM : 0};
+      }
       const supply = !!q.staffType && q.staffType !== 'nessuno';
       const type = supply ? q.staffType : q.mountType;
       // I centimetri dei cabinet possono generare errori binari al confine fra due fasce.
@@ -7530,12 +7698,12 @@
       const rates = SERVICE_RATES[type];
       const row = rates && area > 0 ? rates[Math.ceil(area) - 1] : null;
       const pending = !row && !!rates && !!item && (install || supply);
-      const distance = province ? province.distance : 0;
+      const unspecified = !isLcdQuote(q) && install && q.staffType === 'nessuno' && !type;
       return {
         bracket: supply && row ? row[1] : 0,
         installation: install && row ? row[0] : 0,
-        delivery: q.orderMode === 'shipping' && province ? Math.round((PLANNER_ORDER_PRICING.shippingBase + distance * PLANNER_ORDER_PRICING.shippingPerKm) * 100) / 100 : install && row ? distance * row[2] : 0,
-        bracketPending: pending && supply, installPending: pending && install, travelPending: pending && install && distance > 0,
+        delivery: install && row ? distance * row[2] : shipping,
+        bracketPending: pending && supply, installPending: (pending && install) || unspecified, travelPending: ((pending && install) || unspecified) && distance > 0,
         warning: pending ? (install ? SERVICE_WARNINGS[type] : 'Lo staffaggio supera le superfici a listino. Richiedi una quotazione allo staff Seemax.') : '',
         consent: pending ? [type, area, q.orderMode].join('|') : '',
         rate: row && install ? row[2] : 0
@@ -7547,16 +7715,15 @@
     function managedProduct(q){
       if(incompatibleWall(q)) return false;
       if(!q.pricingVersion) return true;
-      if(!Object.prototype.hasOwnProperty.call(BRACKET_LABELS,q.staffType)) return false;
+      if(!hasStaffChoice(q)) return false;
       if(!q.orderMode || (q.orderMode !== 'pickup' && !eligibleProvinces(q).some(p => p.name === q.province))) return false;
-      if(q.pricingVersion === PLANNER_ORDER_PRICING.version && q.orderMode === 'installation' && q.staffType === 'nessuno' && !q.mountType) return false;
       const costs = orderCosts(q,wizardSelected(q));
       return !costs.consent || q.serviceConsent === costs.consent;
     }
     function orderCosts(q,item){
       if(!q.pricingVersion) return {bracket:0,installation:Number(item && item.margineInstallazione || 0),delivery:Number(item && item.margineKm || 0),legacy:true};
       const province = eligibleProvinces(q).find(p => p.name === q.province);
-      if(q.pricingVersion === PLANNER_ORDER_PRICING.version) return appliedServiceCosts(q,item,province);
+      if(usesSurfaceList(q)) return appliedServiceCosts(q,item,province);
       const distance = province ? province.distance : 0;
       const p = PLANNER_ORDER_PRICING;
       return {
@@ -7583,7 +7750,7 @@
       result.staffaggioCost = costs.bracket;
       result.staffaggioLabel = BRACKET_LABELS[q.staffType] || 'Nessuno';
       result.staffaggioType = q.staffType || 'nessuno';
-      result.mountLabel = q.pricingVersion === PLANNER_ORDER_PRICING.version && q.orderMode === 'installation'
+      result.mountLabel = !isLcdQuote(q) && usesSurfaceList(q) && q.orderMode === 'installation'
         ? BRACKET_LABELS[q.staffType === 'nessuno' ? q.mountType : q.staffType] || '' : '';
       result.installPending = !!costs.installPending;
       result.bracketPending = !!costs.bracketPending;
@@ -7599,7 +7766,7 @@
         result.installAutonoma = false;
         result.installazioneBase = costs.installation;
         result.installMultiplier = 1;
-        result.installImpactLabel = q.pricingVersion === PLANNER_ORDER_PRICING.version ? 'Listino per superficie' : 'Prezzo provvisorio';
+        result.installImpactLabel = fixedLcdPricing(q) ? 'Tariffa LCD per schermo' : usesSurfaceList(q) ? 'Listino per superficie' : 'Prezzo provvisorio';
       }
       result.margineCliente = result.prezzoClienteTotale - extras - Number(result.costoCinaBase || 0) + Number(q.commission || 0);
       result.margineAgente = result.prezzoAgenteTotale - extras - Number(result.costoCinaBase || 0) + Number(q.commission || 0);
@@ -7617,9 +7784,19 @@
     function solutionSignature(q,r){
       return r ? JSON.stringify([resultIdentity(r),q.base,q.altezza,q.quantity,!!q.bif,r.displayWidth,r.displayHeight]) : '';
     }
+    function hasDisplayPrice(q,r){
+      if(!r) return false;
+      if(admin && r.prezzoClienteManuale) return Number(q.manualClientPrices?.[resultIdentity(r)]) > 0;
+      if(!r.fromCatalog && !r.stockPlan) return true;
+      const unit = admin ? effectiveClientUnitPrice : effectiveAgentUnitPrice;
+      if(r.stockPlan){
+        return [['p391-50100',r.rectCab],['p391-5050',r.sqCab]].every(([id,count]) => !count || unit(productById(id,'LEDWALL') || {}) > 0);
+      }
+      return unit(r) > 0;
+    }
     function confirmedProduct(q){
       const r = wizardSelected(q);
-      return !!r && q.solutionChoice === solutionSignature(q,r);
+      return hasDisplayPrice(q,r) && q.solutionChoice === solutionSignature(q,r);
     }
     function incompatibleWall(q){
       return q.bif && (q.staffType === 'parete' || (q.orderMode === 'installation' && q.staffType === 'nessuno' && q.mountType === 'parete'));
@@ -7649,6 +7826,66 @@
       loadActiveLedQuoteToForm();
       return true;
     }
+
+    // Il cambio di fase genera una transizione; la digitazione aggiorna soltanto i valori.
+    let plannerMotionTarget = '';
+    const plannerMotionTimers = new WeakMap();
+    const sceneAnimations = new WeakMap();
+    const categoryMotion = {
+      'view-welcome':['0px','18px',.985],
+      'view-anagrafica':['-22px','0px',1],
+      wizardSetup:['0px','16px',.975],
+      wizardWorkbench:['-18px','8px',.985],
+      wizardManagement:['0px','24px',1],
+      wizardCommission:['0px','-16px',.98],
+      wizardReview:['0px','34px',1],
+      'view-summary':['0px','30px',1],
+      'view-grenke':['-18px','0px',.99],
+      'view-ifis':['16px','0px',.99]
+    };
+    function animatePlannerSection(element,effect){
+      if(!element || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      const timers = plannerMotionTimers.get(element) || {};
+      window.clearTimeout(timers[effect]);
+      element.classList.remove(effect);
+      void element.offsetWidth;
+      element.classList.add(effect);
+      if(effect === 'section-entry' && typeof element.animate === 'function'){
+        sceneAnimations.get(element)?.cancel();
+        const [x,y,scale] = categoryMotion[element.id] || ['-14px','0px',1];
+        const animation = element.animate([
+          {opacity:.25,transform:'translate(' + x + ',' + y + ') scale(' + scale + ')'},
+          {opacity:1,transform:'translate(0,0) scale(1)'}
+        ],{duration:480,easing:'cubic-bezier(.18,.72,.24,1)'});
+        sceneAnimations.set(element,animation);
+      }
+      timers[effect] = window.setTimeout(() => element.classList.remove(effect),680);
+      plannerMotionTimers.set(element,timers);
+    }
+    function syncPlannerScene(){
+      if(!wizardReady) return;
+      const stages = ['wizardSetup','wizardWorkbench','wizardManagement','wizardCommission','wizardReview'];
+      const target = state.view === 'ledwall' ? stages[wizardStage] : 'view-' + state.view;
+      const key = target + (state.view === 'ledwall' && wizardStage > 0 && wizardStage < 4 ? '/' + state.activeLedQuoteIndex : '');
+      if(key === plannerMotionTarget) return;
+      plannerMotionTarget = key;
+      animatePlannerSection($(target),'section-entry');
+      const marker = state.view === 'ledwall' ? $('wizardSteps').querySelector('[aria-current="step"]') : null;
+      if(marker) animatePlannerSection(marker,'phase-marker');
+    }
+    function updateDimensionGraphic(q){
+      const scene = $('ledBuildScene');
+      if(!scene) return;
+      const width = Number(q.base), height = Number(q.altezza);
+      const measured = Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0;
+      const label = n => (n/100).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:3}) + ' m';
+      scene.querySelector('.quota-x').textContent = measured ? label(width) : '';
+      scene.querySelector('.quota-y').textContent = measured ? label(height) : '';
+      const scale = measured ? Math.min((q.bif ? 66 : 100)/width,64/height) : 1;
+      scene.style.setProperty('--diagram-w',(measured ? Math.max(12,width*scale) : 82) + 'px');
+      scene.style.setProperty('--diagram-h',(measured ? Math.max(12,height*scale) : 48) + 'px');
+    }
+
     function setWizardStage(stage){
       if(!wizardReady) return;
       wizardStage = Math.max(0,Math.min(4,Number(stage) || 0));
@@ -7681,27 +7918,35 @@
       $('btnWizardNext').textContent = wizardStage > 0 && wizardStage < 4 && state.activeLedQuoteIndex < state.ledQuotes.length - 1 ? 'PRODOTTO SUCCESSIVO →' : wizardStage === 1 ? 'GESTIONE PRODOTTO →' : wizardStage === 2 ? 'AGGIUNGI PROVVIGIONE →' : wizardStage === 3 ? 'VEDI RIEPILOGO →' : 'CONTINUA →';
       $('ledQuoteTabs').hidden = state.ledQuotes.length < 2;
       $('ledConfiguration').value = q.bif ? 'bif' : 'mono';
-      const staffChosen = !!BRACKET_LABELS[q.staffType] && !(q.bif && q.staffType === 'parete');
+      const lcd = isLcdQuote(q);
+      const staffChosen = hasStaffChoice(q);
+      $('btnStaffaggio').querySelector('strong').lastChild.textContent = lcd ? ' Staffaggio' : ' Scegli staffaggio';
+      $('btnStaffaggio').disabled = lcd;
+      $('ledStaffaggio').disabled = lcd;
+      if(lcd){ $('staffaggioPanel').hidden = true; $('btnStaffaggio').setAttribute('aria-expanded','false'); }
       $('ledStaffaggio').querySelector('[value="parete"]').disabled = !!q.bif;
       $('mountType').querySelector('[value="parete"]').disabled = !!q.bif;
-      $('ledStaffaggio').value = staffChosen ? q.staffType : '';
-      $('staffaggioCurrent').textContent = staffChosen ? BRACKET_LABELS[q.staffType] : 'Scelta obbligatoria';
+      $('ledStaffaggio').value = lcd ? 'nessuno' : (staffChosen ? q.staffType : '');
+      $('staffaggioCurrent').textContent = lcd ? 'Non previsto per gli LCD' : staffChosen ? BRACKET_LABELS[q.staffType] : 'Scelta obbligatoria';
+      const revealOrder = staffChosen && $('orderModeChoices').hidden;
       $('orderModeChoices').hidden = !staffChosen;
+      if(revealOrder) animatePlannerSection($('orderModeChoices'),'section-entry');
       $('wallRestriction').hidden = !q.bif;
       $('wizardOrderCosts').hidden = !staffChosen;
       $('view-ledwall').dataset.stage = String(wizardStage);
+      updateDimensionGraphic(q);
       const areaRequested = Number(q.base || 0) * Number(q.altezza || 0) / 10000;
       const family = normalizeProductFamily(q.productFamily);
       $('ledBuildScene').hidden = family !== 'LEDWALL';
       $('ledBuildCaption').textContent = (q.bif ? 'Lato A e lato B' : 'Lato A') + (areaRequested > 0 ? ' · ' + areaRequested.toLocaleString('it-IT',{maximumFractionDigits:4}) + ' m² per faccia' : '');
       const costs = orderCosts(q,selected);
-      const currentRates = q.pricingVersion === PLANNER_ORDER_PRICING.version;
+      const currentRates = usesSurfaceList(q);
       const hasService = q.orderMode === 'installation' || (q.staffType && q.staffType !== 'nessuno');
       const area = Number(Number(selected?.areaMq || 0).toFixed(8));
-      const band = currentRates && hasService && area > 0 && !costs.warning ? ' · Fascia ' + Math.ceil(area) + ' m²' : '';
-      $('orderPricingLabel').textContent = (currentRates ? 'Listino per superficie' + band : 'Listino precedente') + ' · IVA esclusa';
+      const band = !lcd && currentRates && hasService && area > 0 && !costs.warning ? ' · Fascia ' + Math.ceil(area) + ' m²' : '';
+      $('orderPricingLabel').textContent = (fixedLcdPricing(q) ? 'Posa LCD · ' + fmtEuro0(lcdInstallationRate(q,selected)) + ' per schermo' : currentRates ? 'Listino per superficie' + band : 'Listino precedente') + ' · IVA esclusa';
       $('staffaggioPrice').textContent = 'Staffaggio: ' + serviceAmount(costs.bracket,costs.bracketPending);
-      $('mountTypeField').hidden = q.pricingVersion !== PLANNER_ORDER_PRICING.version || q.staffType !== 'nessuno' || q.orderMode !== 'installation';
+      $('mountTypeField').hidden = lcd || !usesSurfaceList(q) || q.staffType !== 'nessuno' || q.orderMode !== 'installation';
       $('mountType').value = q.mountType || '';
       $('serviceWarning').hidden = !costs.warning;
       $('serviceWarningText').textContent = costs.warning || '';
@@ -7716,10 +7961,11 @@
       });
       updateProvinceHelp();
       $('wizardOrderCosts').innerHTML = (!currentRates ? '<p class="help">Questa riga conserva le tariffe precedenti. Seleziona lo staffaggio o la gestione ordine per applicare il listino per superficie.</p>' : '') + '<div><small>Staffaggio</small><strong>' + serviceAmount(costs.bracket,costs.bracketPending) + '</strong></div><div><small>Installazione</small><strong>' + serviceAmount(costs.installation,costs.installPending) + '</strong></div><div><small>' + (q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta') + '</small><strong>' + serviceAmount(costs.delivery,costs.travelPending) + '</strong></div>';
-      $('wizardCommissionProduct').innerHTML = selected ? '<img src="' + productImageFor(selected.nome) + '" alt="" /><div><strong>Prodotto ' + (state.activeLedQuoteIndex + 1) + ' · ' + safe(selected.nome) + '</strong><small>' + selected.displayWidth + ' × ' + selected.displayHeight + ' cm · ' + ledFaceLabel(selected) + '</small></div>' : '';
+      $('wizardCommissionProduct').innerHTML = selected ? '<img src="' + productImageFor(selected) + '" alt="" /><div><strong>Prodotto ' + (state.activeLedQuoteIndex + 1) + ' · ' + safe(selected.nome) + '</strong><small>' + selected.displayWidth + ' × ' + selected.displayHeight + ' cm · ' + ledFaceLabel(selected) + '</small></div>' : '';
       $('commissionServices').innerHTML = $('wizardOrderCosts').innerHTML;
       $('wizardCommissionTotal').innerHTML = '<span>Totale prodotto<small>Provvigione inclusa · IVA esclusa</small></span><strong>' + fmtEuro(selected ? (admin ? selected.prezzoClienteTotale : selected.prezzoAgenteTotale) : 0) + '</strong>';
       if(wizardStage === 4) renderWizardReview();
+      if(state.view === 'ledwall' && $('view-ledwall').classList.contains('active')) syncPlannerScene();
     }
     function renderWizardReview(){
       const items = selectedLedQuotes();
@@ -7731,7 +7977,7 @@
       $('wizardReviewProducts').innerHTML = items.map(item => {
         const q = item.quoteData;
         const costs = orderCosts(q,item);
-        return '<article class="wizard-review-card"><div class="wizard-review-visual"><small>PRODOTTO ' + item.quoteNumber + '</small><img src="' + productImageFor(item.nome) + '" alt="' + safe(item.nome) + '" /><h3>' + safe(item.nome) + '</h3><small>' + safe(ledFaceLabel(item) + ' · ' + item.displayWidth + ' × ' + item.displayHeight + ' cm') + '</small></div><div class="wizard-review-details"><button class="btn ghost" type="button" data-review-edit="' + item.quoteIndex + '">✎ Modifica prodotto</button><details class="review-specs"' + (window.innerWidth > 760 ? ' open' : '') + '><summary>Dettagli configurazione</summary><dl>' +
+        return '<article class="wizard-review-card"><div class="wizard-review-visual"><small>PRODOTTO ' + item.quoteNumber + '</small><img src="' + productImageFor(item) + '" alt="' + safe(item.nome) + '" /><h3>' + safe(item.nome) + '</h3><small>' + safe(ledFaceLabel(item) + ' · ' + item.displayWidth + ' × ' + item.displayHeight + ' cm') + '</small></div><div class="wizard-review-details"><button class="btn ghost" type="button" data-review-edit="' + item.quoteIndex + '">✎ Modifica prodotto</button><details class="review-specs"' + (window.innerWidth > 760 ? ' open' : '') + '><summary>Dettagli configurazione</summary><dl>' +
           field('Misure',item.displayWidth + ' × ' + item.displayHeight + ' cm') +
           field('Configurazione',ledFaceLabel(item)) +
           field(item.tipoCalcolo === 'UNITA' ? 'Quantità' : 'Cabinet',item.totalCab) +
@@ -7745,7 +7991,7 @@
           field('Installazione',serviceAmount(costs.installation,costs.installPending)) +
           field(q.orderMode === 'shipping' ? 'Spedizione' : 'Trasferta',serviceAmount(costs.delivery,costs.travelPending)) +
           field('Provvigione',fmtEuro(Number(q.commission || 0))) +
-          '</dl><div class="wizard-review-price"><span>Totale IVA esclusa' + (costs.warning ? '<br><small>Servizi da definire esclusi</small>' : '') + '</span><strong>' + fmtEuro(admin ? item.prezzoClienteTotale : item.prezzoAgenteTotale) + '</strong></div></div></article>';
+          '</dl><div class="wizard-review-price"><span>Totale IVA esclusa' + ((costs.installPending || costs.bracketPending) ? '<br><small>Servizi da definire esclusi</small>' : '') + '</span><strong>' + fmtEuro(admin ? item.prezzoClienteTotale : item.prezzoAgenteTotale) + '</strong></div></div></article>';
       }).join('');
       function displayReview(index){
         Array.from($('wizardReviewProducts').children).forEach((card,i) => {card.hidden = i !== index;});
@@ -7763,10 +8009,10 @@
       const q = activeLedQuote();
       if(wizardStage === 1 && !confirmedProduct(q)) return wizardError('Inserisci misure valide e seleziona una soluzione prima di continuare.');
       if(wizardStage === 2 && !managedProduct(q)){
-        if(!q.staffType || incompatibleWall(q)) return wizardError('Scegli uno staffaggio e una posa compatibili prima di proseguire.');
+        if(!hasStaffChoice(q) || incompatibleWall(q)) return wizardError('Scegli uno staffaggio e una posa compatibili prima di proseguire.');
         const costs = orderCosts(q,wizardSelected(q));
         if(costs.consent && q.serviceConsent !== costs.consent) return wizardError('Conferma l’avviso per proseguire con i servizi da definire.');
-        return wizardError('Completa la gestione ordine, il tipo di posa e la provincia richiesti.');
+        return wizardError('Seleziona la gestione ordine e, per la spedizione o l’installazione, la provincia.');
       }
       if(wizardStage === 3 && (!Number.isFinite(Number(q.commission)) || Number(q.commission) < 0)) return wizardError('Inserisci una provvigione valida, maggiore o uguale a zero.');
       if(wizardStage === 1){
@@ -7792,7 +8038,8 @@
     function setOrderMode(mode){
       if(!ORDER_LABELS[mode]) return;
       const q = activeLedQuote();
-      if(!BRACKET_LABELS[q.staffType] || (q.bif && q.staffType === 'parete')) return;
+      if(!hasStaffChoice(q)) return;
+      if(isLcdQuote(q)){ q.staffType = 'nessuno'; q.mountType = ''; }
       q.pricingVersion = PLANNER_ORDER_PRICING.version;
       if(q.orderMode !== mode) q.serviceConsent = '';
       q.orderMode = mode;
@@ -7805,6 +8052,7 @@
     }
     function setupProductWizard(){
       setupSolutionPages();
+      $('ledCommission').addEventListener('change',() => animatePlannerSection($('wizardCommissionTotal'),'value-updated'));
       populateProvinces(activeLedQuote());
       $('wizardProductCount').addEventListener('change',renderWizardFamilies);
       $('btnWizardNext').addEventListener('click',nextWizardStage);
@@ -7825,7 +8073,7 @@
         const q = activeLedQuote();
         q.serviceConsent = '';
         const value = $('ledStaffaggio').value;
-        if(!BRACKET_LABELS[value] || (q.bif && value === 'parete')) return;
+        if(isLcdQuote(q) || !BRACKET_LABELS[value] || (q.bif && value === 'parete')) return;
         q.staffType = value;
         $('staffaggioPanel').hidden = true;
         $('btnStaffaggio').setAttribute('aria-expanded','false');
@@ -7966,7 +8214,7 @@
     }
     function pixelModelFor(result){
       const id = stockProductIdForItem(result);
-      return ({'p19-50100':'p19','p25-6464':'p25','p3-5757':'p3','p391-50100':'p391','p391-5050':'p391','P391_UNIFIED':'p391','p4-9696':'p4','floor-led-50100':'floor','transparent-led-100100':'transparent'})[id] || (result.unified ? 'p391' : '');
+      return ({'p19-50100':'p19','p25-6464':'p25','p3-5757':'p3','p391-50100':'p391','p391-5050':'p391','P391_UNIFIED':'p391','p4-9696':'p4','p4-6464':'p4-6464','floor-led-50100':'floor','transparent-led-100100':'transparent'})[id] || (result.unified ? 'p391' : '');
     }
     function openPlannerComparison(index){
       const clicked = state.ledResults[index];
@@ -7979,7 +8227,7 @@
         if(!pixelModelFor(result) || seen.has(key)) return false;
         seen.add(key); return true;
       });
-      $('plannerCompareChoices').innerHTML = comparisonPool.map((result,i) => '<label class="compare-choice"><input type="checkbox" value="' + i + '"' + (i === 0 ? ' checked' : '') + ' /><img src="' + productImageFor(result.nome) + '" alt="" /><span><strong>' + safe(result.nome) + '</strong><small>' + result.displayWidth + ' × ' + result.displayHeight + ' cm · ' + result.pixelBase + ' × ' + result.pixelHeight + ' px</small></span></label>').join('');
+      $('plannerCompareChoices').innerHTML = comparisonPool.map((result,i) => '<label class="compare-choice"><input type="checkbox" value="' + i + '"' + (i === 0 ? ' checked' : '') + ' /><img src="' + productImageFor(result) + '" alt="" /><span><strong>' + safe(result.nome) + '</strong><small>' + result.displayWidth + ' × ' + result.displayHeight + ' cm · ' + result.pixelBase + ' × ' + result.pixelHeight + ' px</small></span></label>').join('');
       const update = () => {
         const checks = Array.from($('plannerCompareChoices').querySelectorAll('input'));
         const count = checks.filter(input => input.checked).length;

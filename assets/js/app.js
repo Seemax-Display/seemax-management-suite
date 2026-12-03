@@ -219,6 +219,125 @@
     return { theme, color, icon, rgb };
   }
 
+  const profilePhotoCache = new Map();
+  const pendingProfilePhotos = new Set();
+
+  function validProfilePhoto(value) {
+    return typeof value === "string" && value.length <= 24023 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+  }
+
+  function profileAvatarContent(user, fallback, draft) {
+    const revision = String(user.foto_profilo_rev || "");
+    const photo = draft === undefined ? profilePhotoCache.get(revision) : draft;
+    if (photo) return `<img class="agent-profile-photo" src="${esc(photo)}" alt="" decoding="async">`;
+    if (revision && draft === undefined) {
+      return `<span data-avatar-revision="${esc(revision)}" data-avatar-user="${esc(user.username)}">${esc(fallback)}</span>`;
+    }
+    return esc(fallback);
+  }
+
+  function paintProfilePhoto(node) {
+    const photo = profilePhotoCache.get(node.dataset.avatarRevision);
+    if (!photo) return false;
+    const image = document.createElement("img");
+    image.className = "agent-profile-photo";
+    image.alt = "";
+    image.decoding = "async";
+    image.src = photo;
+    node.replaceWith(image);
+    return true;
+  }
+
+  async function loadProfilePhotos(root) {
+    const needed = new Map();
+    for (const node of root.querySelectorAll("[data-avatar-revision]")) {
+      const revision = node.dataset.avatarRevision;
+      if (!paintProfilePhoto(node) && !pendingProfilePhotos.has(revision)) needed.set(revision, node.dataset.avatarUser);
+    }
+    const entries = Array.from(needed);
+    for (const [revision] of entries) pendingProfilePhotos.add(revision);
+    for (let start = 0; start < entries.length; start += 8) {
+      const batch = new Map(entries.slice(start, start + 8));
+      try {
+        const photos = await api.getProfilePhotos(Array.from(batch.values()));
+        for (const item of photos) {
+          if (batch.get(item.revision) === item.username && validProfilePhoto(item.photo)) profilePhotoCache.set(item.revision, item.photo);
+        }
+        document.querySelectorAll("[data-avatar-revision]").forEach(paintProfilePhoto);
+      } catch (_) {
+        // La classifica resta utilizzabile con le iniziali anche durante una riconnessione.
+      } finally {
+        for (const revision of batch.keys()) pendingProfilePhotos.delete(revision);
+      }
+    }
+  }
+
+  async function makeProfilePhoto(file) {
+    const supported = file.type ? ["image/jpeg", "image/png", "image/webp"].includes(file.type.toLowerCase()) : /\.(jpe?g|png|webp)$/i.test(file.name);
+    if (!supported) throw new Error("Scegli una foto JPG, PNG o WebP.");
+    if (!file.size || file.size > 12 * 1024 * 1024) throw new Error("Scegli un’immagine fino a 12 MB.");
+    const url = URL.createObjectURL(file);
+    try {
+      const image = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("Impossibile leggere l’immagine. Prova con un altro file."));
+        img.src = url;
+      });
+      const side = Math.min(image.naturalWidth, image.naturalHeight);
+      if (!side) throw new Error("L’immagine è vuota.");
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 192;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, 192, 192);
+      ctx.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, 192, 192);
+      for (const quality of [0.86, 0.72, 0.55, 0.38, 0.22]) {
+        const data = canvas.toDataURL("image/jpeg", quality);
+        if (validProfilePhoto(data)) return data;
+      }
+      throw new Error("Impossibile ridimensionare la foto. Prova con un altro file.");
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  async function selectProfilePhoto(input) {
+    const form = input.form;
+    const file = input.files[0];
+    if (!file) return;
+    const job = Symbol();
+    form.photoJob = job;
+    const submit = form.querySelector('[type="submit"]');
+    const status = form.querySelector("[data-photo-status]");
+    submit.disabled = true;
+    status.textContent = "Preparazione dell’anteprima…";
+    try {
+      const photo = await makeProfilePhoto(file);
+      if (!form.isConnected || form.photoJob !== job) return;
+      form.photoDraft = photo;
+      status.textContent = "Foto pronta. Premi Salva profilo per applicarla.";
+    } catch (error) {
+      if (form.isConnected && form.photoJob === job) status.textContent = error.message;
+    } finally {
+      if (form.isConnected && form.photoJob === job) {
+        form.photoJob = null;
+        submit.disabled = false;
+        input.value = "";
+        updateProfileCustomizerPreview();
+      }
+    }
+  }
+
+  function removeProfilePhoto() {
+    const form = $("profileForm");
+    if (!form) return;
+    form.photoJob = null;
+    form.photoDraft = "";
+    form.querySelector('[type="submit"]').disabled = false;
+    form.querySelector("#profilePhotoFile").value = "";
+    form.querySelector("[data-photo-status]").textContent = "Foto rimossa dall’anteprima. Premi Salva profilo per confermare.";
+    updateProfileCustomizerPreview();
+  }
+
   function profileDisplayName(user, session) {
     return String((user || {}).nome_profilo || (user || {}).nome_visualizzato || (user || {}).displayName || (session || {}).displayName || (session || {}).username || "Utente");
   }
@@ -749,6 +868,7 @@
 
   function applyWorkspaceSnapshot(snapshot) {
     state.data = snapshot;
+    setUser();
     state.data.activities = api.localActivities ? api.localActivities() : (state.data.activities || []);
     mergeLocalPlannerPractices();
     updateLocalDashboard();
@@ -861,7 +981,10 @@
     if (!user) return;
     $("userName").textContent = user.displayName || user.nome_visualizzato || user.username;
     $("userRole").textContent = String(user.role || user.ruolo || "AGENTE").toUpperCase();
-    $("userInitials").textContent = initials(user.displayName || user.nome_visualizzato || user.username);
+    const owner = (state.data?.users || []).find(item => item.username === user.username) || user;
+    const avatar = $("userInitials");
+    avatar.innerHTML = profileAvatarContent(owner, initials(user.displayName || user.nome_visualizzato || user.username));
+    void loadProfilePhotos(avatar);
   }
 
   function tutorialStorageKey() {
@@ -1453,6 +1576,9 @@
     state.offlinePlannerOnly = false;
     document.body.classList.remove("offline-planner-only");
     state.practiceLayout = "";
+    expandedRankingUser = "";
+    rankingLayout = "list";
+    try { if (localStorage.getItem(rankingLayoutKey()) === "cards") rankingLayout = "cards"; } catch (_) { /* La memoria locale è facoltativa. */ }
     resetListingStateForSession();
     $("loginScreen").classList.add("is-hidden");
     $("app").classList.remove("is-hidden");
@@ -1520,7 +1646,7 @@
     state.offlinePlannerOnly = true;
     document.body.classList.add("offline-planner-only");
     const cached = api.cachedBootstrap ? api.cachedBootstrap() : null;
-    state.data = cached || { clients: [], practices: [], products: [], documents: [], activities: [], users: [], rankings: [], notifications: [], movements: [], settings: {}, patchNotes: {}, dashboard: { totals: {}, revenue: {}, pipeline: [], recentPractices: [], nextActivities: [] } };
+    state.data = cached || { noOfflineCatalog: true, clients: [], practices: [], products: [], documents: [], activities: [], users: [], rankings: [], notifications: [], movements: [], settings: {}, patchNotes: {}, dashboard: { totals: {}, revenue: {}, pipeline: [], recentPractices: [], nextActivities: [] } };
     state.data.activities = [];
     $("loginScreen").classList.add("is-hidden");
     $("app").classList.remove("is-hidden");
@@ -1585,6 +1711,7 @@
     }
     const renders = { dashboard: renderDashboard, practices: renderPractices, clients: renderClients, catalog: renderCatalog, planner: renderPlanner, documents: renderDocuments, activities: renderActivities, rankings: renderRankings, users: renderUsers, settings: renderSettings, profile: renderProfile };
     $("viewContainer").innerHTML = renders[state.route]();
+    if (state.route === "rankings" || state.route === "profile") void loadProfilePhotos($("viewContainer"));
     if (state.route === "planner" && window.SeemaxNativePlanner) {
       window.SeemaxNativePlanner.mount($("nativePlannerRoot"), {
         session: api.getSession(),
@@ -1593,7 +1720,8 @@
         settings: state.data.settings || {},
         patchNotes: state.data.patchNotes || {},
         version: config.version,
-        offlineOnly: state.offlinePlannerOnly
+        offlineOnly: state.offlinePlannerOnly,
+        hasCatalogSnapshot: !state.data.noOfflineCatalog
       });
     }
     if (animate) {
@@ -1792,7 +1920,7 @@
     const highest = stats.highest;
     return `<div class="profile-page">
       <section class="profile-hero profile-theme-${appearance.theme} ${(((state.data.dashboard || {}).agentOfMonth || {}).isCurrentUserWinner) ? "gold" : ""}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}">
-        <div class="profile-avatar ${appearance.icon ? "uses-icon" : ""}">${esc(appearance.icon || initials(displayName))}</div>
+        <div class="profile-avatar ${appearance.icon ? "uses-icon" : ""}">${profileAvatarContent(user, appearance.icon || initials(displayName))}</div>
         <div class="profile-identity"><span class="section-kicker">Profilo Seemax</span><h2>${esc(displayName)}</h2><p>${esc(user.descrizione_profilo || "Aggiungi una descrizione per raccontare il tuo ruolo, il tuo metodo di lavoro o i tuoi obiettivi professionali.")}</p><div><span>${badge(user.ruolo || user.role || "AGENTE")}</span>${((state.data.dashboard || {}).agentOfMonth || {}).isCurrentUserWinner ? `<em>🏆 AGENTE DEL MESE</em>` : ""}</div></div>
         <button class="btn white profile-edit-button" data-action="edit-profile">✦ Personalizza profilo</button>
       </section>
@@ -1818,7 +1946,11 @@
     const colorOptions = PROFILE_COLORS.map((item) => `<label class="profile-color-choice" title="${esc(item.label)}"><input type="radio" name="colore_profilo" value="${item.value}" ${appearance.color === item.value ? "checked" : ""}><span style="--choice-color:${item.value}"></span><small>${esc(item.label)}</small></label>`).join("");
     const iconOptions = PROFILE_ICONS.map((item) => `<label class="profile-icon-choice" title="${esc(item.label)}"><input type="radio" name="icona_profilo" value="${esc(item.value)}" ${appearance.icon === item.value ? "checked" : ""}><span>${item.value ? esc(item.value) : esc(initials(displayName))}</span><small>${esc(item.label)}</small></label>`).join("");
     const body = `<form id="profileForm">
-      <div id="profileCustomizerPreview" class="profile-customizer-preview profile-theme-${appearance.theme}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}"><div class="profile-avatar ${appearance.icon ? "uses-icon" : ""}" data-profile-preview-avatar>${esc(appearance.icon || initials(displayName))}</div><div><span>ANTEPRIMA PROFILO</span><h3 data-profile-preview-name>${esc(displayName)}</h3><p data-profile-preview-description>${esc(user.descrizione_profilo || "Aggiungi una descrizione personale.")}</p></div></div>
+      <div id="profileCustomizerPreview" class="profile-customizer-preview profile-theme-${appearance.theme}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}"><div class="profile-avatar ${appearance.icon ? "uses-icon" : ""}" data-profile-preview-avatar>${profileAvatarContent(user, appearance.icon || initials(displayName))}</div><div><span>ANTEPRIMA PROFILO</span><h3 data-profile-preview-name>${esc(displayName)}</h3><p data-profile-preview-description>${esc(user.descrizione_profilo || "Aggiungi una descrizione personale.")}</p></div></div>
+      <fieldset class="profile-customizer-section profile-photo-controls"><legend>Foto profilo</legend>
+        <label for="profilePhotoFile">Carica una foto</label><small id="profilePhotoHint">JPG, PNG o WebP fino a 12 MB. La foto è visibile agli altri utenti nella classifica.</small>
+        <div><input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="profilePhotoHint"><button type="button" class="btn ghost" data-action="remove-profile-photo" ${user.foto_profilo_rev ? "" : "hidden"}>Rimuovi foto</button></div>
+        <p data-photo-status role="status" aria-live="polite"></p></fieldset>
       <div class="profile-personal-fields">
         <label>Nome mostrato nel profilo<input name="nome_profilo" maxlength="80" value="${esc(user.nome_profilo || "")}" placeholder="${esc(officialName)}"><small>Lascia vuoto per utilizzare il nome ufficiale: ${esc(officialName)}.</small></label>
         <label>La tua descrizione<textarea name="descrizione_profilo" maxlength="420" placeholder="Racconta qualcosa di te…">${esc(user.descrizione_profilo || "")}</textarea><small>Massimo 420 caratteri.</small></label>
@@ -1849,7 +1981,10 @@
     preview.style.setProperty("--profile-accent", selected.color);
     preview.style.setProperty("--profile-accent-rgb", selected.rgb);
     const avatar = preview.querySelector("[data-profile-preview-avatar]");
-    avatar.textContent = selected.icon || initials(name);
+    avatar.innerHTML = profileAvatarContent(user, selected.icon || initials(name), form.photoDraft);
+    const hasPhoto = form.photoDraft === undefined ? !!user.foto_profilo_rev : !!form.photoDraft;
+    form.querySelector('[data-action="remove-profile-photo"]').hidden = !hasPhoto;
+    void loadProfilePhotos(avatar);
     avatar.classList.toggle("uses-icon", !!selected.icon);
     preview.querySelector("[data-profile-preview-name]").textContent = name;
     preview.querySelector("[data-profile-preview-description]").textContent = description;
@@ -1913,7 +2048,14 @@
     const session = api.getSession() || {};
     const index = (state.data.users || []).findIndex((user) => String(user.username || "") === String(session.username || ""));
     if (index >= 0) state.data.users[index] = { ...state.data.users[index], ...(saved || {}) };
+    const ranking = (state.data.rankings || []).find(row => row.username === session.username);
+    if (ranking && saved) {
+      for (const field of ["nome_profilo", "descrizione_profilo", "tema_profilo", "colore_profilo", "icona_profilo", "bacheca_trofei_json", "foto_profilo_rev"]) {
+        if (Object.prototype.hasOwnProperty.call(saved, field)) ranking[field] = saved[field];
+      }
+    }
     Object.assign(session, saved || {});
+    setUser();
     scheduleBootstrapCache();
   }
 
@@ -2386,16 +2528,68 @@
     renderRoute();
   }
 
+  let expandedRankingUser = "";
+  let rankingLayout = "list";
+
+  function rankingLayoutKey() {
+    return `SEEMAX_RANKING_LAYOUT_${String((api.getSession() || {}).username || "")}`;
+  }
+
+  function setRankingLayout(layout) {
+    rankingLayout = layout === "cards" ? "cards" : "list";
+    try { localStorage.setItem(rankingLayoutKey(), rankingLayout); } catch (_) { /* La scelta resta valida nella sessione. */ }
+    renderRoute();
+    document.querySelector(`[data-action="ranking-layout"][data-layout="${rankingLayout}"]`)?.focus({ preventScroll: true });
+  }
+
+  function toggleRankingDetails(username) {
+    expandedRankingUser = expandedRankingUser === username ? "" : username;
+    for (const button of document.querySelectorAll('[data-action="ranking-details"]')) {
+      const expanded = button.dataset.id === expandedRankingUser;
+      button.setAttribute("aria-expanded", String(expanded));
+      $(button.getAttribute("aria-controls")).hidden = !expanded;
+    }
+  }
+
+  function rankingListRow(row, index, appearance, publicName, trophies) {
+    const name = row.nome || row.nome_visualizzato || publicName;
+    const expanded = expandedRankingUser === row.username;
+    const count = value => value == null ? "—" : String(Number(value) || 0);
+    const detailId = `rank-details-${index + 1}`;
+    return `<li class="rank-line" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}">
+      <button type="button" class="rank-line-button" data-action="ranking-details" data-id="${esc(row.username)}" aria-controls="${detailId}" aria-expanded="${expanded}">
+        <span class="rank-line-place" aria-label="Posizione ${index + 1}">${index + 1}°</span>
+        <span class="rank-line-avatar" aria-hidden="true">${profileAvatarContent(row, appearance.icon || initials(name))}</span>
+        <span class="rank-line-name"><strong>${esc(name)}</strong><small>@${esc(row.username)}</small></span>
+        <span class="rank-line-stats">
+        <span class="rank-line-stat rank-line-revenue"><small>Fatturato</small><strong>${euros(row.miglior_fatturato || 0)}</strong></span>
+        <span class="rank-line-stat rank-line-total"><small>Pratiche totali</small><strong>${count(row.pratiche_totali)}</strong></span>
+        <span class="rank-line-stat rank-line-complete"><small>Completate</small><strong>${count(row.pratiche_completate)}</strong></span>
+        </span>
+        <span class="rank-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="rank-details" id="${detailId}" ${expanded ? "" : "hidden"}>
+        <dl><div><dt>Ultima pratica</dt><dd>${row.ultima_pratica_data ? dateIt(row.ultima_pratica_data) : "—"}${row.ultima_pratica_numero ? ` · ${esc(row.ultima_pratica_numero)}` : ""}</dd></div><div><dt>Trofei sbloccati</dt><dd>${count(trophies)}</dd></div><div><dt>Ruolo</dt><dd>${esc(row.ruolo || "AGENTE")}</dd></div></dl>
+        <button type="button" class="btn soft" data-action="open-ranking-profile" data-id="${esc(row.username)}">Apri profilo <span aria-hidden="true">→</span></button>
+      </div></li>`;
+  }
+
   function renderRankings() {
     const rows = (state.data.rankings || []).slice().sort((a, b) => Number(b.miglior_fatturato || 0) - Number(a.miglior_fatturato || 0) || String(a.nome || a.username || "").localeCompare(String(b.nome || b.username || ""), "it"));
     const cards = rows.map((row, index) => {
       const appearance = profileAppearance(row);
       const name = row.nome_profilo || row.nome || row.nome_visualizzato || row.username || "Utente";
       const trophies = Array.isArray(row.achievements) ? row.achievements.filter((item) => item.unlocked).length : null;
+      if (rankingLayout === "list") return rankingListRow(row, index, appearance, name, trophies);
       const practiceStats = row.pratiche_totali != null ? `<div><dt>Pratiche totali</dt><dd>${Number(row.pratiche_totali) || 0}<small>${Number(row.pratiche_completate) || 0} completate</small></dd></div>` : "";
-      return `<button class="ranking-card profile-theme-${appearance.theme}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}" data-action="open-ranking-profile" data-id="${esc(row.username)}"><span class="ranking-position" aria-label="Posizione ${index + 1}">${index + 1}</span><span class="profile-avatar ${appearance.icon ? "uses-icon" : ""}">${esc(appearance.icon || initials(name))}</span><div class="ranking-identity"><small>${esc(row.ruolo || "AGENTE")}</small><h3>${esc(name)}</h3><p>@${esc(row.username || "utente")}</p></div><dl><div><dt>Fatturato complessivo</dt><dd>${euros(row.miglior_fatturato || 0)}</dd></div>${practiceStats}<div><dt>Ultima pratica</dt><dd>${dateIt(row.ultima_pratica_data)}${row.ultima_pratica_numero ? `<small>${esc(row.ultima_pratica_numero)}</small>` : ""}</dd></div>${trophies != null ? `<div><dt>Trofei sbloccati</dt><dd>${trophies}</dd></div>` : ""}</dl><em>Apri profilo</em></button>`;
+      return `<button class="ranking-card profile-theme-${appearance.theme}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}" data-action="open-ranking-profile" data-id="${esc(row.username)}"><span class="ranking-position" aria-label="Posizione ${index + 1}">${index + 1}</span><span class="profile-avatar ${appearance.icon ? "uses-icon" : ""}">${profileAvatarContent(row, appearance.icon || initials(name))}</span><div class="ranking-identity"><small>${esc(row.ruolo || "AGENTE")}</small><h3>${esc(name)}</h3><p>@${esc(row.username || "utente")}</p></div><dl><div><dt>Fatturato complessivo</dt><dd>${euros(row.miglior_fatturato || 0)}</dd></div>${practiceStats}<div><dt>Ultima pratica</dt><dd>${dateIt(row.ultima_pratica_data)}${row.ultima_pratica_numero ? `<small>${esc(row.ultima_pratica_numero)}</small>` : ""}</dd></div>${trophies != null ? `<div><dt>Trofei sbloccati</dt><dd>${trophies}</dd></div>` : ""}</dl><em>Apri profilo</em></button>`;
     }).join("");
-    return `<section class="ranking-intro"><span>🏆</span><div><span class="section-kicker">Community Seemax</span><h2>Classifiche e profili</h2><p>Consulta i risultati pubblici, le bacheche e i traguardi degli utenti del Management Suite.</p></div></section><div class="ranking-grid">${cards || emptyState("Classifica in preparazione", "I profili appariranno dopo il prossimo aggiornamento del database.")}</div>`;
+    return `<section class="ranking-intro"><span>🏆</span><div><span class="section-kicker">Community Seemax</span><h2>Classifiche e profili</h2><p>Consulta i risultati pubblici, le bacheche e i traguardi degli utenti del Management Suite.</p></div></section>
+      <div class="ranking-toolbar"><p><strong>${rows.length}</strong> ${rows.length === 1 ? "partecipante" : "partecipanti"}</p><div class="rank-view-options" role="group" aria-label="Visualizzazione classifica">
+        <button type="button" data-action="ranking-layout" data-layout="list" aria-pressed="${rankingLayout === "list"}"><span aria-hidden="true">📋</span> Elenco</button>
+        <button type="button" data-action="ranking-layout" data-layout="cards" aria-pressed="${rankingLayout === "cards"}"><span aria-hidden="true">🗂️</span> Schede</button>
+      </div></div>
+      ${!rows.length ? emptyState("Classifica in preparazione", "I profili appariranno dopo il prossimo aggiornamento del database.") : rankingLayout === "list" ? `<ol class="ranking-list" aria-label="Classifica per fatturato">${cards}</ol>` : `<div class="ranking-grid">${cards}</div>`}`;
   }
 
   function openRankingProfile(username) {
@@ -2408,7 +2602,7 @@
     let boardIds = [];
     try { boardIds = JSON.parse(row.bacheca_trofei_json || "[]"); } catch (error) { boardIds = []; }
     const board = boardIds.filter((id) => unlocked.has(id)).map((id) => achievements.find((item) => item.id === id)).filter(Boolean).map((item) => `<article class="profile-trophy"><span>${esc(item.icon || "🏅")}</span><div><small>RICONOSCIMENTO</small><strong>${esc(item.title)}</strong><p>${esc(item.description)}</p></div></article>`).join("");
-    const body = `<div class="public-profile"><section class="profile-hero profile-theme-${appearance.theme}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}"><div class="profile-avatar ${appearance.icon ? "uses-icon" : ""}">${esc(appearance.icon || initials(name))}</div><div class="profile-identity"><span class="section-kicker">Profilo Seemax</span><h2>${esc(name)}</h2><p>${esc(row.descrizione_profilo || "Profilo professionale Seemax.")}</p><div>${badge(row.ruolo || "AGENTE")}</div></div></section><section class="profile-stats-grid"><article><span>💶</span><div><small>Fatturato complessivo</small><strong>${euros(row.miglior_fatturato || 0)}</strong><p>${esc(row.miglior_periodo || "Totale delle pratiche completate")}</p></div></article><article><span>📋</span><div><small>Ultima pratica inserita</small><strong>${dateIt(row.ultima_pratica_data)}</strong><p>${esc(row.ultima_pratica_numero || "Nessuna pratica")}</p></div></article></section><section class="panel profile-board-panel"><div class="panel-head"><div><span class="section-kicker">Bacheca pubblica</span><h3>Trofei</h3></div></div><div class="profile-trophy-board">${board || `<div class="profile-board-empty"><span>✨</span><h3>Nessun trofeo in evidenza</h3><p>La bacheca di questo utente è ancora vuota.</p></div>`}</div></section></div>`;
+    const body = `<div class="public-profile"><section class="profile-hero profile-theme-${appearance.theme}" style="--profile-accent:${appearance.color};--profile-accent-rgb:${appearance.rgb}"><div class="profile-avatar ${appearance.icon ? "uses-icon" : ""}">${profileAvatarContent(row, appearance.icon || initials(name))}</div><div class="profile-identity"><span class="section-kicker">Profilo Seemax</span><h2>${esc(name)}</h2><p>${esc(row.descrizione_profilo || "Profilo professionale Seemax.")}</p><div>${badge(row.ruolo || "AGENTE")}</div></div></section><section class="profile-stats-grid"><article><span>💶</span><div><small>Fatturato complessivo</small><strong>${euros(row.miglior_fatturato || 0)}</strong><p>${esc(row.miglior_periodo || "Totale delle pratiche completate")}</p></div></article><article><span>📋</span><div><small>Ultima pratica inserita</small><strong>${dateIt(row.ultima_pratica_data)}</strong><p>${esc(row.ultima_pratica_numero || "Nessuna pratica")}</p></div></article></section><section class="panel profile-board-panel"><div class="panel-head"><div><span class="section-kicker">Bacheca pubblica</span><h3>Trofei</h3></div></div><div class="profile-trophy-board">${board || `<div class="profile-board-empty"><span>✨</span><h3>Nessun trofeo in evidenza</h3><p>La bacheca di questo utente è ancora vuota.</p></div>`}</div></section></div>`;
     openModal(name, body, { wide: true, kicker: "Profilo utente" });
   }
 
@@ -2486,6 +2680,7 @@
     const closeButton = options.dismissible === false ? "" : `<button class="icon-btn" data-action="close-modal" aria-label="Chiudi">×</button>`;
     $("modalRoot").innerHTML = `<div class="modal-layer"><section class="${esc(panelClasses)}" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><div><span class="section-kicker">${esc(options.kicker || "Seemax Management")}</span><h2 id="modalTitle">${esc(title)}</h2>${options.subtitle ? `<p>${esc(options.subtitle)}</p>` : ""}</div>${closeButton}</header><div class="modal-body">${body}</div></section></div>`;
     document.body.classList.add("modal-open");
+    void loadProfilePhotos($("modalRoot"));
     setTimeout(() => $("modalRoot").querySelector("input,select,textarea,button")?.focus(), 30);
   }
 
@@ -4289,6 +4484,9 @@
       "new-activity": () => openActivity(), "new-activity-date": () => openActivity(null, data.date || ""), "edit-activity": () => openActivity(id), "delete-activity": () => removeEntity("activities", id),
       "set-activity-status": () => setActivityStatus(id, data.status), "activity-month": () => shiftActivityMonth(Number(data.direction || 0)),
       "open-activities": () => { closeModal(); go("activities"); },
+      "ranking-layout": () => setRankingLayout(data.layout),
+      "ranking-details": () => toggleRankingDetails(id),
+      "remove-profile-photo": removeProfilePhoto,
       "open-ranking-profile": () => openRankingProfile(id),
       "toggle-user-credential": toggleUserCredential,
       "new-user": () => openUser(), "edit-user": () => openUser(id), "delete-user": () => removeEntity("users", id),
@@ -4362,6 +4560,7 @@
 
   document.addEventListener("change", (event) => {
     if (event.target.matches("select,input[type='file']") || (event.target.matches("input[type='checkbox'],input[type='radio']") && !event.target.closest(".choice-card"))) haptic("select");
+    if (event.target.id === "profilePhotoFile") { void selectProfilePhoto(event.target); return; }
     if (event.target.closest("#profileForm")) { updateProfileCustomizerPreview(); return; }
     if (event.target.id === "practiceSort") { state.practiceSort = event.target.value; state.practicePage = 1; renderRoute(); }
     if (event.target.id === "practiceDirection") { state.practiceDirection = event.target.value; state.practicePage = 1; renderRoute(); }
@@ -4555,7 +4754,11 @@
     }
     if (event.target.id === "profileForm") {
       event.preventDefault();
-      const description = String(event.target.elements.descrizione_profilo.value || "").trim();
+      const form = event.target;
+      if (form.photoJob || form.dataset.saving === "1") return;
+      form.dataset.saving = "1";
+      const photoDraft = form.photoDraft;
+      const description = String(form.elements.descrizione_profilo.value || "").trim();
       setLoading(true, "Salvataggio profilo…");
       try {
         const saved = await api.saveProfile({
@@ -4563,13 +4766,15 @@
           descrizione_profilo: description,
           tema_profilo: event.target.elements.tema_profilo.value,
           colore_profilo: event.target.elements.colore_profilo.value,
-          icona_profilo: event.target.elements.icona_profilo.value
+          icona_profilo: form.elements.icona_profilo.value,
+          ...(photoDraft === undefined ? {} : { foto_profilo: photoDraft })
         });
+        if (photoDraft && saved.foto_profilo_rev) profilePhotoCache.set(saved.foto_profilo_rev, photoDraft);
         applySavedProfile(saved);
         closeModal(); go("profile");
-        celebrateSuccess("✨", "Profilo personalizzato", "Nome pubblico, descrizione e stile della card sono stati salvati.");
+        celebrateSuccess("✨", "Profilo personalizzato", "Le modifiche al tuo profilo sono state salvate.");
       } catch (error) { toast(error.message, "danger"); }
-      finally { setLoading(false); }
+      finally { delete form.dataset.saving; setLoading(false); }
       return;
     }
     if (event.target.id === "profileBoardForm") {
