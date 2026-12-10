@@ -7,10 +7,12 @@
   <meta name="description" content="Gestionale commerciale e operativo per Seemax Display.">
   <title>Seemax Management Suite</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/seemax-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/seemax-apple-180.png">
   <link rel="stylesheet" href="assets/css/app.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/maintenance.css">
+  <link rel="stylesheet" href="assets/css/launch-intro.css">
   <link rel="stylesheet" href="assets/css/pixel-lab-launch.css">
 </head>
 <body class="checking-maintenance">
@@ -18,11 +20,7 @@
   <div id="loginScreen" class="login-screen">
     <section class="login-card" aria-labelledby="loginTitle">
       <div class="login-brand">
-        <div class="brand-mark" aria-hidden="true">S</div>
-        <div>
-          <span>Seemax Display</span>
-          <strong>Management Suite</strong>
-        </div>
+        <img src="assets/brand/suite-on-light.webp" width="2048" height="597" alt="Seemax Management Suite">
       </div>
       <div class="login-copy">
         <span class="eyebrow">Accesso riservato</span>
@@ -38,7 +36,7 @@
       <p id="loginError" class="form-error" role="alert"></p>
     </section>
     <aside class="login-feature-panel" aria-label="Funzioni principali">
-      <div class="feature-orbit"><span>CRM</span><span>LED</span><span>PDF</span><span>€</span><strong>S</strong></div>
+      <div class="feature-orbit"><span>CRM</span><span>LED</span><span>PDF</span><span>€</span><strong aria-hidden="true"><img src="assets/icons/seemax-192.png" alt=""></strong></div>
       <div>
         <span class="eyebrow light">Seemax for Business</span>
         <h2>Dal primo contatto all’installazione.</h2>
@@ -55,8 +53,7 @@
     <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Chiudi menu" tabindex="-1" hidden></button>
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-mark small">S</div>
-        <div><span>Seemax Display</span><strong>Management Suite</strong></div>
+        <img src="assets/brand/suite-on-dark.webp" width="2048" height="597" alt="Seemax Management Suite">
         <button id="closeSidebar" class="icon-btn mobile-only" aria-label="Chiudi menu">×</button>
       </div>
       <nav id="mainNav" class="main-nav" aria-label="Navigazione principale"></nav>
@@ -107,7 +104,7 @@
   </aside>
   <div id="loadingLayer" class="loading-layer is-hidden" role="progressbar" aria-live="polite" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <section class="loading-progress-card">
-      <div class="loading-progress-brand"><span>S</span><div><small>SEEMAX MANAGEMENT</small><strong id="loadingProgressTitle">Operazione in corso…</strong></div><em id="loadingProgressPercent">0%</em></div>
+      <div class="loading-progress-brand"><img src="assets/icons/seemax-192.png" width="45" height="45" alt=""><div><small>SEEMAX MANAGEMENT</small><strong id="loadingProgressTitle">Operazione in corso…</strong></div><em id="loadingProgressPercent">0%</em></div>
       <div class="loading-progress-track"><b id="loadingProgressBar"></b></div>
       <p id="loadingProgressDetail">Preparazione della sessione…</p>
       <small class="loading-progress-estimate">Avanzamento stimato · i dati già disponibili vengono mostrati appena possibile</small>
@@ -127,6 +124,7 @@
   <script src="assets/js/p391-layout.js"></script>
   <script src="assets/js/work-order.js"></script>
   <script src="assets/js/pixel-lab.js"></script>
+  <script src="assets/js/launch-intro.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

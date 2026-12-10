@@ -6,6 +6,9 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
 
+  const suiteEmblem = typeof document === "undefined" ? "assets/icons/seemax-192.png"
+    : new URL("assets/icons/seemax-192.png", document.baseURI).href;
+
   function esc(value) {
     return String(value === undefined || value === null ? "" : value).replace(/[&<>"']/g, function (char) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char];
@@ -101,7 +104,7 @@
   .sheet{width:210mm;min-height:297mm;margin:0 auto;padding:10mm;overflow:hidden;background:#fbfcfe;box-shadow:0 18px 55px rgba(15,35,63,.18)}
   .header{position:relative;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;height:24mm;overflow:hidden;border-radius:5mm;padding:0 6mm;color:#fff;background:radial-gradient(circle at 13% 10%,rgba(47,168,245,.28),transparent 28%),linear-gradient(110deg,var(--navy),#0b376e)}
   .header:before{content:"";position:absolute;inset:0 0 auto;height:.8mm;background:var(--cyan)}
-  .brand{display:grid;grid-template-columns:12mm 1fr;gap:3.5mm;align-items:center}.brand-mark{display:grid;place-items:center;width:12mm;height:12mm;border-radius:3.4mm;color:#fff;background:linear-gradient(145deg,#2fa8f5,#1768e5 58%,#0e3974);box-shadow:inset 0 1px rgba(255,255,255,.35);font-size:6mm;font-weight:900}.brand strong,.brand small{display:block}.brand strong{font-size:4mm;letter-spacing:.02em}.brand small{margin-top:1.5mm;color:#b9d3f5;font-size:2mm;font-weight:700;letter-spacing:.08em}
+  .brand{display:grid;grid-template-columns:12mm 1fr;gap:3.5mm;align-items:center}.brand-mark{display:block;width:12mm;height:12mm;object-fit:contain}.brand strong,.brand small{display:block}.brand strong{font-size:4mm;letter-spacing:.02em}.brand small{margin-top:1.5mm;color:#b9d3f5;font-size:2mm;font-weight:700;letter-spacing:.08em}
   .document-head{text-align:right}.document-head h1{margin:0;font-size:7mm;line-height:1;letter-spacing:-.025em}.document-head p{margin:2mm 0 2.6mm;color:#c8daf1;font-size:2.5mm}.status{display:inline-flex;align-items:center;gap:2mm;border-radius:999px;padding:1.5mm 3.2mm;color:var(--green);background:#dff7ec;font-size:2.1mm;font-weight:900;letter-spacing:.04em}.status i{width:1.7mm;height:1.7mm;border-radius:50%;background:var(--green)}
   .meta{display:grid;grid-template-columns:repeat(4,1fr);height:10mm;margin-top:3mm;border:1px solid #cfe0f5;border-radius:3mm;background:var(--ice)}.meta>div{display:grid;align-content:center;padding:0 4mm}.meta>div+div{border-left:1px solid #c9d9ec}.meta small,.meta strong{display:block}.meta small{color:var(--muted);font-size:1.8mm;font-weight:800;letter-spacing:.06em}.meta strong{margin-top:.8mm;color:var(--navy);font-size:2.8mm}
   .card{margin-top:3.4mm;border:1px solid var(--line);border-radius:3.5mm;padding:4mm;background:#fff}.section-title{display:grid;grid-template-columns:6mm auto 1fr;align-items:center;gap:2.2mm;margin-bottom:3.2mm}.section-title>span{display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;color:#fff;background:var(--blue);font-size:2.1mm;font-weight:900}.section-title>strong{color:var(--navy);font-size:2.7mm;letter-spacing:.025em}.section-title>small{justify-self:end;color:var(--muted);font-size:2mm;font-weight:400}
@@ -120,7 +123,7 @@
   <div class="print-actions"><button type="button" onclick="window.print()">Stampa / Salva PDF</button><button type="button" class="secondary" onclick="window.close()">Chiudi</button></div>
   <main class="sheet${products.length > 2 ? " compact" : ""}">
     <header class="header">
-      <div class="brand"><span class="brand-mark">S</span><div><strong>${esc(brand)}</strong><small>${esc(legalName)}</small></div></div>
+      <div class="brand"><img class="brand-mark" src="${esc(suiteEmblem)}" alt=""><div><strong>${esc(brand)}</strong><small>${esc(legalName)}</small></div></div>
       <div class="document-head"><h1>COMMESSA D'ORDINE</h1><p>Documento operativo per preparazione tecnica</p><span class="status"><i></i> PRATICA ACCETTATA</span></div>
     </header>
     <section class="meta">

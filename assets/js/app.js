@@ -1593,6 +1593,7 @@
        prosegue in background e non blocca l'accesso né ricostruisce un modulo
        che l'utente abbia già iniziato a compilare. */
     const cached = fallbackCached;
+    let openingCheck;
     try {
       if (!cached) {
         await loadAll(true, { force: !!options.forceFresh });
@@ -1604,13 +1605,16 @@
            chiudersi subito usando la cache validata. La sincronizzazione
            prosegue davvero in background e aggiorna la vista soltanto quando
            non esiste un modulo attivo. */
-        void loadAll(false, { force: !!options.forceFresh, recovery: true }).then(() => {
+        openingCheck = loadAll(false, { force: !!options.forceFresh, recovery: true }).then(() => {
           requestRouteRender();
+          return true;
         }).catch(() => {
           setConnectionState();
           toast("Dati locali disponibili. Il database verrà aggiornato al prossimo collegamento.", "warning");
+          return false;
         });
       }
+      if (options.opening) await window.SeemaxLaunchIntro?.playOnce(openingCheck);
       scheduleStartupExperience();
     } catch (error) {
       if (fallbackCached && String(error.code || "") !== "BACKEND_VERSION_MISMATCH") {
@@ -4926,10 +4930,19 @@
     const ready = await window.SeemaxMaintenance.enterSuite();
     if (!ready) return;
     window.SeemaxSuite = { requestPracticeImport };
-    if (isInstalledApp() && typeof navigator !== "undefined" && navigator.onLine === false) { openOfflinePlanner(); return; }
+    if (isInstalledApp() && navigator.onLine === false) {
+      openOfflinePlanner();
+      await window.SeemaxLaunchIntro?.playOnce();
+      return;
+    }
     const navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
     const manualReload = navigation ? navigation.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
-    if (api.getSession()) await showApp({ forceFresh: manualReload }); else showLogin();
+    if (api.getSession()) {
+      await showApp({ forceFresh: manualReload, opening: true });
+    } else {
+      showLogin();
+      await window.SeemaxLaunchIntro?.playOnce();
+    }
   }
 
   boot();

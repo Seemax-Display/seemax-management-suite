@@ -1,4 +1,4 @@
-const CACHE = "seemax-management-v2-31-1-planner";
+const CACHE = "seemax-management-v2-32-0-brand";
 const CORE = [
   "./maintenance.html", "./assets/css/maintenance.css", "./assets/js/maintenance.js",
   "./", "./index.html", "./assets/css/app.css", "./assets/js/config.js",
@@ -10,6 +10,10 @@ const CORE = [
   "./assets/css/pixel-lab-launch.css", "./assets/css/pixel-lab.css",
   "./pixel-lab/index.html", "./assets/pixel-lab/default-marina.png",
   "./assets/icons/icon.svg", "./manifest.webmanifest",
+  "./assets/css/launch-intro.css", "./assets/js/launch-intro.js",
+  "./assets/brand/seemax-emblem.webp", "./assets/brand/suite-on-light.webp", "./assets/brand/suite-on-dark.webp",
+  "./assets/icons/seemax-32.png", "./assets/icons/seemax-192.png", "./assets/icons/seemax-512.png",
+  "./assets/icons/seemax-maskable-512.png", "./assets/icons/seemax-apple-180.png",
   "./quotation-planner/index.html",
   "./assets/catalog/p19.png", "./assets/catalog/p25.png",
   "./assets/catalog/p3.jpg", "./assets/catalog/p391-50100.png",
@@ -28,7 +32,7 @@ const CORE = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE.map(path => path === './' || /\.(?:js|css|html)$/.test(path) ? new Request(path, { cache: 'reload' }) : path))).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE.map(path => path === './' || /\.(?:js|css|html|webmanifest|svg)$/.test(path) ? new Request(path, { cache: 'reload' }) : path))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()));

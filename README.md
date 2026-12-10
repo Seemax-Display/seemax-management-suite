@@ -1,6 +1,12 @@
-# Seemax Management Suite 2.31.1
+# Seemax Management Suite 2.32.0
 
 Il PACK contiene la Suite, il Quotation Planner, Pixel Lab, le risorse offline e Apps Script. Le istruzioni per pubblicare l’aggiornamento sono in **ISTRUZIONI.txt** alla radice dello ZIP.
+
+## Icona e apertura della Suite
+
+L’emblema SEEMAX con la lente turchese identifica l’app installata e la scheda del browser. La schermata di accesso e quella di manutenzione usano il logo per fondi chiari, mentre il menu laterale usa il logo per fondi scuri.
+
+Alla prima apertura di una sessione, la Suite esegue i controlli di disponibilità e mostra l’animazione prima dell’accesso o del ritorno al lavoro. Dura 3,6 secondi. Con la preferenza di movimento ridotto appare il marchio per circa 0,6 secondi. Tornando da un’altra app, ricaricando la pagina o navigando nel Planner si riprende direttamente il lavoro. Se il gestionale è bloccato per manutenzione, si apre il relativo avviso.
 
 ## Quotation Planner
 
