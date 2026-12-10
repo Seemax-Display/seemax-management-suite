@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Seemax Quotation Planner | Prodotti + Grenke + IFIS</title>
   <style>
     :root{
@@ -807,21 +807,6 @@
     }
     .tutorial-launch:hover{background:linear-gradient(135deg,#fde047,#ffffff 52%,#bfdbfe)}
     .tutorial-hint{display:block;color:rgba(255,255,255,.78);font-size:11px;line-height:1.35;text-align:center}
-    .tutorial-mobile-launch{
-      display:none;
-      position:fixed!important;
-      right:calc(14px + env(safe-area-inset-right, 0px));
-      bottom:calc(18px + env(safe-area-inset-bottom, 0px));
-      z-index:2147483647!important;
-      border-radius:999px;
-      box-shadow:0 16px 34px rgba(15,23,42,.28);
-      min-height:52px;
-      padding:13px 17px;
-      align-items:center;
-      justify-content:center;
-      pointer-events:auto!important;
-      -webkit-tap-highlight-color:transparent;
-    }
     .tutorial-layer.hidden{display:none}
     .tutorial-dim{position:fixed;inset:0;background:rgba(8,26,49,.62);z-index:9000;backdrop-filter:blur(2px)}
     .tutorial-highlight{
@@ -842,16 +827,6 @@
     .tutorial-actions .btn{padding:9px 12px;border-radius:12px;font-size:12px}
     .tutorial-end-options{display:grid;gap:8px;margin-top:10px}
     .tutorial-end-options .btn{width:100%}
-    @media (max-width:1120px), (hover:none), (pointer:coarse){
-      .tutorial-mobile-launch{
-        display:inline-flex!important;
-        visibility:visible!important;
-        opacity:1!important;
-      }
-    }
-
-
-
     /* OTTIMIZZAZIONE MOBILE IFIS + NAVIGAZIONE RAPIDA */
     @media (max-width:1120px){
       .card-head button[data-go],
@@ -1408,17 +1383,149 @@
     #wizardSteps .phase-marker{animation:qp-phase-marker .65s ease-out}
     #wizardWorkbench.section-entry .led-build-face{animation:qp-frame .34s ease-out both}
   }
+/* Navigazione del Planner, comune alla Suite e alla pagina autonoma. */
+@media screen {
+  .planner-navstrip,body.integrated-suite .planner-navstrip {
+    position:sticky;top:0;display:flex;align-items:center;gap:6px;
+    background:#081a31;border-radius:10px;padding:3px 6px;z-index:75
+  }
+  .planner-home {
+    flex:none;background:#163858;color:#fff;border:1px solid #6390b6;
+    border-radius:9px;min-height:40px;padding:6px 12px;font-weight:750;cursor:pointer
+  }
+  .planner-navstrip #mobileTabs {position:static;background:transparent}
+  .planner-navstrip .db-status-global {margin:0 0 0 auto;padding:0;border:0;background:transparent}
+  .planner-navstrip .planner-tools>summary {color:white}
+  .planner-navstrip .planner-tools[open] .db-status-actions {
+    max-height:65vh;max-height:65dvh;overflow-y:auto;overscroll-behavior:contain
+  }
+  body.planner-welcome-active .planner-navstrip {display:none!important}
+  body.planner-quick-finance .planner-navstrip,body.integrated-suite.planner-quick-finance .planner-navstrip {display:flex}
+  body.planner-quick-finance [data-finance-back] {display:none}
+  .summary-options .checkline input,.lite-finance-attach .checkline input {
+    flex:0 0 18px;width:18px;height:18px;min-width:18px;min-height:18px;
+    box-sizing:border-box;margin:0;padding:0;accent-color:var(--brand-2)
+  }
+  .planner-home:focus-visible {outline:3px solid #a8d7ff;outline-offset:1px}
+}
+
+@media screen and (max-width:900px) {
+  body {-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body:not(.management-native):not(.sqp-ios-print) {
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)
+  }
+  .app,.main,.view,.grenke-panel,.ifis-panel,.form-row,.ifis-field {min-width:0}
+  .view input:not([type="checkbox"]):not([type="radio"]),.view select,.view textarea,
+  .draft-modal-panel input:not([type="checkbox"]),.draft-modal-panel select {font-size:16px}
+  .draft-modal-panel,.sqp-dialog-panel {
+    max-width:calc(100% - max(16px,env(safe-area-inset-left)) - max(16px,env(safe-area-inset-right)));
+    top:calc(var(--app-viewport-top,0px) + var(--app-viewport-height,100dvh) / 2);
+    max-height:min(760px,calc(var(--app-viewport-height,100dvh) - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom))));
+    overscroll-behavior:contain
+  }
+  .agent-quote-item,.agent-quote-top>div {min-width:0;overflow-wrap:anywhere}
+  .planner-navstrip .planner-tools>summary,.planner-home {min-height:44px}
+}
+
+@media screen and (max-width:600px) {
+  .planner-navstrip,body.integrated-suite .planner-navstrip {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;padding:3px 6px
+  }
+  .planner-home {grid-area:1/1;justify-self:start}
+  .planner-navstrip .db-status-global {grid-area:1/2}
+  .planner-navstrip #mobileTabs,body.integrated-suite .planner-navstrip #mobileTabs {
+    grid-area:2/1/3/-1;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+    gap:4px;padding:0 0 3px;overflow:visible
+  }
+  body.planner-quick-finance .planner-navstrip #mobileTabs {display:none!important}
+  .planner-navstrip #mobileTabs button {min-width:0;min-height:38px;white-space:normal;line-height:1.15;font-size:12px;padding:4px 2px}
+  .planner-data-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .planner-data-tabs .btn {padding:5px 3px;min-width:0;min-height:40px;font-size:13px}
+  #view-anagrafica .card-head {gap:5px}
+  .planner-welcome-option {min-width:0;grid-template-columns:38px minmax(0,1fr);padding:8px 10px;min-height:64px}
+  .planner-welcome-option .planner-welcome-icon {width:34px;height:34px}
+  .planner-welcome-option strong,.planner-welcome-option small {overflow-wrap:anywhere}
+  #view-ledwall .wizard-steps {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  #wizardSteps button {
+    grid-column:span 2;display:grid;place-content:center;text-align:center;min-width:0;
+    min-height:34px;padding:4px;font-size:12px;line-height:1.2;white-space:normal
+  }
+  #wizardSteps button:nth-child(n+4) {grid-column:span 3}
+  .wizard-actions {flex-wrap:wrap;gap:4px}
+  .wizard-actions .btn {max-width:100%;min-height:40px}
+  .wizard-actions #wizardStepNote {min-width:0}
+  #wizardManagement .card-head {flex-direction:column;align-items:flex-start;gap:4px;padding:8px}
+  #orderPricingLabel {max-width:100%;white-space:normal;font-size:12px;line-height:1.3;border-radius:8px;padding:3px 7px}
+  .order-choices {display:flex;flex-wrap:wrap;gap:5px}
+  .order-choices button {
+    flex:1 1 122px;min-width:0;min-height:44px;flex-direction:row;gap:6px;padding:6px;
+    text-align:center;white-space:normal
+  }
+  .order-choices button strong {min-width:0;font-size:12px;line-height:1.15}
+  #wizardReview .wizard-review-actions {position:static}
+  #wizardReview .wizard-review-actions .btn {min-width:0;font-size:13px}
+  .wizard-total,.wizard-review-price {flex-wrap:wrap;gap:4px 10px}
+  .wizard-total strong,.wizard-review-price strong {max-width:100%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  #view-grenke .mode {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .mode .mode-btn {min-width:0;padding:7px 3px;min-height:44px;font-size:14px}
+  .durata-item {
+    display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;gap:4px;padding:3px 8px
+  }
+  .durata-side {display:contents}
+  .durata-item label {min-width:0;min-height:44px;gap:5px;font-size:13px}
+  .durata-item .print-rate {font-size:11px}
+  .durata-item.assistance-driver>label span::after {display:table;margin:2px 0 0;padding:2px 3px;letter-spacing:0}
+  .durata-item .canone {min-width:0;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .view input[type="checkbox"],.view input[type="radio"] {
+    box-sizing:border-box;flex:0 0 18px;width:18px;height:18px;min-width:18px;min-height:18px;
+    margin:0;padding:0
+  }
+  #view-ifis {--leasing-entry-x:0px;--leasing-entry-y:14px}
+  .ifis-custom-row,.ifis-results,.ifis-form-grid {min-width:0}
+  .ifis-custom-row {grid-template-columns:minmax(0,1fr) minmax(68px,32%) auto}
+  .ifis-custom-row strong {display:block}
+  .summary-options .print-option-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:5px}
+  .print-option-row>strong {grid-column:1/-1}
+  .summary-options .checkline {
+    display:flex;align-items:center;justify-content:flex-start;gap:7px;min-width:0;
+    min-height:44px;padding:6px 8px;line-height:1.25;text-align:left;border-radius:10px;overflow-wrap:anywhere
+  }
+  #view-summary>.actions .btn,.agent-quote-actions .btn {min-height:44px}
+}
+@media screen and (max-height:480px) and (orientation:landscape) {
+  .planner-navstrip,body.integrated-suite .planner-navstrip {position:relative}
+}
+@media screen {
+  .archive-by-number summary {cursor:pointer;padding:10px 0;font-weight:700}
+  .archive-by-number form {display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+  .archive-by-number label {flex:1 1 155px;min-width:0}
+  .archive-by-number input {display:block;width:100%;margin-top:4px;font-size:16px}
+}
+
+/* Il testo della finanziaria occupa una riga intera. Le cifre mantengono una propria colonna. */
+.quote-page .quote-table {table-layout:fixed;width:100%}
+.quote-page .quote-table td {overflow-wrap:anywhere}
+.quote-page .quote-table .amount {white-space:normal;font-variant-numeric:tabular-nums}
+.quote-page .quote-table .muted-row td {text-align:left}
+.quote-page .quote-table tr,.quote-page .quote-footer {page-break-inside:avoid;break-inside:avoid}
+.quote-page .quote-footer {position:static}
+@media print {
+  .quote-document .print-page.quote-page {height:auto!important;max-height:none!important;overflow:visible!important;page-break-inside:auto!important;break-inside:auto!important}
+}
 </style>
 </head>
 <body>
-  <div class="planner-navstrip no-print"><div class="mobile-tabs no-print" id="mobileTabs"></div>      <div class="db-status-card db-status-global no-print" aria-live="polite">
+  <div class="planner-navstrip no-print">
+    <button class="planner-home" type="button" id="btnPlannerHome" aria-label="Torna alla schermata iniziale del Planner">← Inizio Planner</button>
+    <div class="mobile-tabs no-print" id="mobileTabs"></div>
+    <div class="db-status-card db-status-global no-print" aria-live="polite">
 
         <details class="planner-tools"><summary>Opzioni Planner</summary><div class="db-status-actions">        <div>
           <strong id="databaseStatusTitle">Seemax Database Online: listino locale</strong>
           <span id="databaseStatusDetail">All'apertura il Planner prova a recuperare prezzi, promo, impostazioni e Patch Notes dal DATABASE SEEMAX.</span>
-        </div><button class="btn ghost" type="button" id="btnPlannerHome">Schermata iniziale</button><button class="btn primary" type="button" id="btnPlannerNewQuote">＋ Nuovo preventivo</button><button class="btn ghost" type="button" id="btnDatabaseRefresh">Aggiorna dati online</button><button class="btn ghost" type="button" id="btnOnlineArchiveLoad">📂 Carica Preventivo</button><button class="btn primary agent-access-ui" type="button" id="btnAgentLogin">LOGIN</button><button class="btn ghost agent-access-ui" type="button" id="btnAgentLogout" style="display:none">LOG OUT</button></div></details>
+        </div><button class="btn ghost" type="button" id="btnTutorialMobile">🎓 Tutorial</button><button class="btn primary" type="button" id="btnPlannerNewQuote">＋ Nuovo preventivo</button><button class="btn ghost" type="button" id="btnDatabaseRefresh">Aggiorna dati online</button><button class="btn ghost" type="button" id="btnOnlineArchiveLoad">📂 Carica Preventivo</button><button class="btn primary agent-access-ui" type="button" id="btnAgentLogin">LOGIN</button><button class="btn ghost agent-access-ui" type="button" id="btnAgentLogout" style="display:none">LOG OUT</button></div></details>
       </div></div>
-  <button class="btn primary tutorial-mobile-launch no-print" type="button" id="btnTutorialMobile">🎓 Tutorial</button>
   <div class="app">
     <aside class="sidebar no-print">
       <div class="brand">
@@ -1456,10 +1563,11 @@
 
       <section class="view active no-print" id="view-welcome" aria-labelledby="plannerWelcomeTitle">
         <div class="planner-welcome">
-          <header class="planner-welcome-hero"><span class="section-kicker">SEEMAX QUOTATION PLANNER</span><h2 id="plannerWelcomeTitle">Seleziona un’opzione per continuare.</h2><p>Prepara una nuova offerta, riprendi il tuo lavoro o apri un calcolatore autonomo.</p></header>
+          <header class="planner-welcome-hero"><span class="section-kicker">SEEMAX QUOTATION PLANNER</span><h2 id="plannerWelcomeTitle" tabindex="-1">Seleziona un’opzione per continuare.</h2><p>Prepara una nuova offerta, riprendi il tuo lavoro o apri un calcolatore autonomo.</p></header>
           <div class="planner-welcome-options">
             <button type="button" class="planner-welcome-option primary-choice" id="btnWelcomeNewQuote"><span class="planner-welcome-icon" aria-hidden="true">＋</span><strong>NUOVO PREVENTIVO</strong><small id="plannerWelcomeNewHelp">Ripulisce il calcolatore, aggiorna i dati e recupera il numero successivo dal database.</small><em>Inizia una nuova offerta →</em></button>
             <button type="button" class="planner-welcome-option" id="btnWelcomeContinue"><span class="planner-welcome-icon" aria-hidden="true">✎</span><strong>CONTINUA A MODIFICARE</strong><small id="plannerContinueHelp">Riprendi il preventivo attualmente memorizzato nella sessione.</small><em>Continua il tuo lavoro →</em></button>
+            <button type="button" class="planner-welcome-option" id="btnWelcomeLoad"><span class="planner-welcome-icon" aria-hidden="true">📂</span><strong>CARICA UN PREVENTIVO</strong><small id="plannerLoadHelp">Apri un preventivo salvato in archivio.</small></button>
             <button type="button" class="planner-welcome-option" id="btnWelcomeQuickRental"><span class="planner-welcome-icon" aria-hidden="true">G</span><strong>CALCOLO RAPIDO NOLEGGIO</strong><small>Apri Grenke e calcola liberamente un valore di noleggio.</small><em>Apri il calcolatore Grenke →</em></button>
             <button type="button" class="planner-welcome-option" id="btnWelcomeQuickLeasing"><span class="planner-welcome-icon" aria-hidden="true">IF</span><strong>CALCOLO RAPIDO LEASING</strong><small>Apri IFIS e calcola liberamente un valore di leasing.</small><em>Apri il calcolatore IFIS →</em></button>
           </div>
@@ -2997,12 +3105,20 @@
       return fields;
     }
 
+    let archiveRequest = 0;
+    function archiveIsOpen(request){
+      const layer = $('onlineArchiveModalLayer');
+      return request === archiveRequest && layer && layer.isConnected && !layer.classList.contains('hidden');
+    }
+
     function closeOnlineArchiveModal(){
+      archiveRequest++;
       const layer = $('onlineArchiveModalLayer');
       if(layer) layer.classList.add('hidden');
     }
 
     function openOnlineArchiveModal(mode){
+      archiveRequest++;
       const layer = $('onlineArchiveModalLayer');
       const panel = $('onlineArchiveModalPanel');
       if(!layer || !panel) return;
@@ -3022,7 +3138,7 @@
     }
 
     function bindOnlineArchiveModal(mode){
-      document.querySelectorAll('[data-close-online-archive]').forEach(el => el.addEventListener('click', closeOnlineArchiveModal));
+      document.querySelectorAll('[data-close-online-archive]').forEach(el => { el.onclick = closeOnlineArchiveModal; });
       const confirmBtn = $('btnOnlineArchiveConfirm');
       if(confirmBtn) confirmBtn.addEventListener('click', async () => {
         if(confirmBtn.classList.contains('is-busy')) return;
@@ -3318,11 +3434,28 @@
       }
     }
 
+    function restoreArchivedQuote(draft, record, id){
+      const data = draft && draft.data;
+      if(!data || !data.anagrafica || typeof data.anagrafica !== 'object' || Array.isArray(data.anagrafica)){
+        throw new Error('Il contenuto salvato non è un preventivo leggibile.');
+      }
+      const fields = {...initialPlannerDraft.data.anagrafica, ...data.anagrafica};
+      // L'archivio personale usa la chiave dell'autore. Le modifiche di un altro
+      // account vengono salvate con un nuovo numero e con la chiave di chi le salva.
+      const onlineQuote = {id:String(record.id_preventivo || id), token:record.foreign_quote ? '' : String(record.save_request_token || '')};
+      const loaded = {...draft, data:{...data, plannerStarted:true, anagrafica:fields, onlineQuote}};
+      applyDraftPayload(loaded, {targetView:'summary', preserveDraftIdentity:false, skipAutoSave:true});
+      savedQuoteFingerprint = quoteFingerprint();
+      refreshSaveAction();
+      persistActivePlannerSession();
+    }
+
     async function loadQuoteOnline(){
+      const request = archiveRequest;
       const valid = validateArchiveFields(false);
       if(!valid) return;
       const proceedLoad = await sqpConfirm('Caricare questo preventivo online? I dati attualmente compilati verranno sostituiti.', {title:'Carica preventivo online', confirmText:'Carica', cancelText:'Annulla'});
-      if(!proceedLoad) return;
+      if(!proceedLoad || !archiveIsOpen(request)) return;
       try{
         showPersistentCalcLoading('Caricamento online', 'Recupero del preventivo dal DATABASE SEEMAX in corso...');
         const record = await jsonpRequest('loadquote', 15000, {id_preventivo:valid.id});
@@ -3330,15 +3463,13 @@
         const plain = await decryptArchivePayload(record.payload_criptato, record.salt, record.iv, valid.password);
         const draft = JSON.parse(plain);
         hideCalcLoading();
-        applyDraftPayload(draft);
-        state.currentOnlineQuoteId = String(record.id_preventivo || valid.id);
-        state.currentOnlineQuoteToken = String(record.save_request_token || '');
-        savedQuoteFingerprint = quoteFingerprint();
-        refreshSaveAction();
+        if(!archiveIsOpen(request)) return;
+        restoreArchivedQuote(draft, record, valid.id);
         closeOnlineArchiveModal();
         showDraftToast('✅ FILE CARICATO CORRETTAMENTE DAL DATABASE · Codice ' + valid.id + '.');
       }catch(err){
         hideCalcLoading();
+        if(!archiveIsOpen(request)) return;
         await sqpAlert('Non riesco a caricare il preventivo. Verifica codice e chiave di sblocco. Dettaglio: ' + (err && err.message ? err.message : err), {title:'Caricamento non riuscito', theme:'lite'});
       }
     }
@@ -3539,7 +3670,7 @@
           <div class="online-archive-actions"><button class="btn ghost" type="button" data-close-online-archive>Annulla</button><button class="btn primary" type="button" id="btnAgentLoginConfirm">Accedi</button></div>
         </div>`;
       layer.classList.remove('hidden');
-      document.querySelectorAll('[data-close-online-archive]').forEach(el => el.addEventListener('click', closeAgentModal));
+      document.querySelectorAll('[data-close-online-archive]').forEach(el => { el.onclick = closeAgentModal; });
       const confirmBtn = $('btnAgentLoginConfirm');
       if(confirmBtn) confirmBtn.addEventListener('click', doAgentLogin);
       setTimeout(() => { const first = $('agentLoginUsername'); if(first) first.focus(); }, 50);
@@ -3598,12 +3729,19 @@
       let id = archiveDefaultId();
       const roleLabel = admin ? 'ADMIN' : 'AGENTE';
       const overwriting = !!(state.currentOnlineQuoteId && String(state.currentOnlineQuoteId) === String(id) && state.currentOnlineQuoteToken);
+      const copySource = state.currentOnlineQuoteId && !state.currentOnlineQuoteToken ? {
+        id:state.currentOnlineQuoteId, number:val('quoteNumber'), manual:state.quoteNumberManual, epoch:state.onlineQuoteEpoch
+      } : null;
       if(!beginQuotationSave()) return;
       let progressId = '';
       let progressRecord = {id_preventivo:id, cliente:archiveClientLabel()};
       showPersistentCalcLoading('Comando ricevuto', 'Preparazione del salvataggio nel DATABASE SEEMAX...');
       try{
         setCalcLoadingText('Verifica numero preventivo', 'Controllo della sequenza ' + roleLabel + '...');
+        if(copySource){
+          state.currentOnlineQuoteId = null;
+          state.quoteNumberManual = false;
+        }
         const fresh = await ensureFreshQuoteNumberBeforeSave();
         if(!fresh){ hideCalcLoading(); endQuotationSave(false); return; }
         id = archiveDefaultId();
@@ -3663,6 +3801,12 @@
         showDraftToast(`✅ PREVENTIVO ${overwriting ? 'AGGIORNATO' : 'SALVATO'} NELL’ARCHIVIO ${roleLabel} · Codice ${id}.`);
         endQuotationSave(true);
       }catch(err){
+        if(copySource && copySource.epoch === state.onlineQuoteEpoch && !state.currentOnlineQuoteId){
+          state.currentOnlineQuoteId = copySource.id;
+          state.quoteNumberManual = copySource.manual;
+          $('quoteNumber').value = copySource.number;
+          updateSummary();
+        }
         hideCalcLoading();
         endQuotationSave(false);
         failQuotationBackgroundProgress(progressId, progressRecord, err);
@@ -3672,7 +3816,7 @@
           return;
         }
         if(response && response.error_code === 'QUOTE_NUMBER_CHANGED'){
-          if($('quoteNumber') && response.next_num) $('quoteNumber').value = String(response.next_num);
+          if(!copySource && $('quoteNumber') && response.next_num) $('quoteNumber').value = String(response.next_num);
           await sqpAlert('Sembra che il numero del preventivo sia variato. Il campo verrà aggiornato automaticamente.', {title:'Numero preventivo aggiornato'});
           updateSideStatus();
           if(state.view === 'summary') updateSummary();
@@ -3760,16 +3904,24 @@
         return `<div class="agent-quote-item"><div class="agent-quote-top"><div><div class="agent-quote-title">${id} · ${cliente}</div><div class="agent-quote-meta">${data ? 'Creato: ' + data + '<br>' : ''}${totale ? 'Totale: ' + totale + ' · ' : ''}${fin ? 'Finanza: ' + fin : ''}</div>${owner}</div></div><div class="agent-quote-actions"><button class="btn primary" type="button" data-agent-load-quote="${id}">Carica</button><button class="btn ghost" type="button" data-agent-delete-quote="${id}">Elimina</button></div></div>`;
       }).join('') : `<div class="notice warn">${agentQuoteArchiveState.filterAgent ? 'Nessun preventivo trovato per l’agente selezionato.' : 'Nessun preventivo trovato in questo archivio.'}</div>`;
       const subtitle = adminView
-        ? `Archivio completo · ${agentQuoteArchiveState.quotes.length} preventiv${agentQuoteArchiveState.quotes.length === 1 ? 'o' : 'i'} registrat${agentQuoteArchiveState.quotes.length === 1 ? 'o' : 'i'}.`
+        ? `Preventivi recenti in elenco · ${agentQuoteArchiveState.quotes.length}`
         : `Archivio di ${safe(agentSession.displayName || agentSession.username)}.`;
       const note = adminView
         ? '<strong>Vista ADMIN:</strong> puoi consultare i preventivi di tutti gli agenti, filtrarli e ordinarli per autore o data di creazione.'
         : '<strong>Accesso S.Q.P. attivo:</strong> scegli un preventivo da caricare oppure elimina definitivamente quelli non necessari.';
       panel.innerHTML = `<div class="draft-modal-head"><div><h3>PREVENTIVI REGISTRATI</h3><p>${subtitle}</p></div><button class="draft-close" type="button" data-close-online-archive aria-label="Chiudi">×</button></div>
         <div class="online-archive-note">${note}</div>
+        <details class="archive-by-number"><summary>Apri con il numero di preventivo</summary>
+          <form id="archiveNumberForm"><label for="archiveLookupNumber">Numero preventivo<input id="archiveLookupNumber" type="text" required maxlength="100" placeholder="Es. 90-${currentYearShort()}" autocomplete="off"></label>
+          <button type="submit" class="btn primary">Apri</button></form></details>
         ${adminTools}
         <div class="agent-quote-list">${listHtml}</div>`;
-      document.querySelectorAll('[data-close-online-archive]').forEach(el => el.addEventListener('click', closeAgentModal));
+      $('archiveNumberForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const code = val('archiveLookupNumber');
+        if(code) loadAgentQuote(/^\d+$/.test(code) ? code + '-' + currentYearShort() : code);
+      });
+      document.querySelectorAll('[data-close-online-archive]').forEach(el => { el.onclick = closeAgentModal; });
       document.querySelectorAll('[data-agent-load-quote]').forEach(btn => btn.addEventListener('click', () => loadAgentQuote(btn.dataset.agentLoadQuote)));
       document.querySelectorAll('[data-agent-delete-quote]').forEach(btn => btn.addEventListener('click', () => deleteAgentQuote(btn.dataset.agentDeleteQuote)));
       const agentFilter = $('adminQuoteAgentFilter');
@@ -3785,18 +3937,20 @@
     }
 
     async function openAgentQuoteListModal(){
+      const request = ++archiveRequest;
       if(!agentLoggedIn()){ openAgentLoginModal(); return; }
       const layer = $('onlineArchiveModalLayer');
       const panel = $('onlineArchiveModalPanel');
       if(!layer || !panel) return;
       panel.innerHTML = `<div class="draft-modal-head"><div><h3>PREVENTIVI REGISTRATI</h3><p>Caricamento archivio personale di ${safe(agentSession.displayName || agentSession.username)}...</p></div><button class="draft-close" type="button" data-close-online-archive aria-label="Chiudi">×</button></div><div class="online-archive-note">Sto recuperando i preventivi dal DATABASE SEEMAX.</div>`;
       layer.classList.remove('hidden');
-      document.querySelectorAll('[data-close-online-archive]').forEach(el => el.addEventListener('click', closeAgentModal));
+      document.querySelectorAll('[data-close-online-archive]').forEach(el => { el.onclick = closeAgentModal; });
       try{
         const nativeApi = nativeQuotationApi();
         const res = nativeApi && typeof nativeApi.listQuotations === 'function'
           ? await nativeApi.listQuotations()
           : await jsonpRequest('listquotes', 15000, {agent_username:agentSession.username, agent_key:agentSession.key});
+        if(!archiveIsOpen(request)) return;
         if(!res || !res.ok) throw new Error((res && res.error) || 'Lista preventivi non disponibile.');
         agentQuoteArchiveState.quotes = Array.isArray(res.quotes) ? res.quotes.slice() : [];
         agentQuoteArchiveState.adminView = !!res.admin_view && admin;
@@ -3805,8 +3959,9 @@
         agentQuoteArchiveState.direction = 'desc';
         renderAgentQuoteArchive(panel);
       }catch(err){
+        if(!archiveIsOpen(request)) return;
         panel.innerHTML = `<div class="draft-modal-head"><div><h3>PREVENTIVI REGISTRATI</h3><p>Archivio non disponibile.</p></div><button class="draft-close" type="button" data-close-online-archive aria-label="Chiudi">×</button></div><div class="notice danger">${safe(err && err.message ? err.message : err)}</div>`;
-        document.querySelectorAll('[data-close-online-archive]').forEach(el => el.addEventListener('click', closeAgentModal));
+        document.querySelectorAll('[data-close-online-archive]').forEach(el => { el.onclick = closeAgentModal; });
       }
     }
 
@@ -3836,11 +3991,12 @@
 
     async function loadAgentQuote(id){
       if(!id || !agentLoggedIn()) return;
+      const request = archiveRequest;
       const selectedQuote = agentQuoteArchiveState.quotes.find(quote => String(quote.id_preventivo || quote.id || '') === String(id));
       const foreignArchive = agentQuoteArchiveState.adminView && selectedQuote && quoteArchiveOwnerKey(selectedQuote) !== String(agentSession.username);
-      const archiveLabel = foreignArchive ? 'dall’archivio di ' + quoteArchiveOwnerLabel(selectedQuote) : 'dal tuo archivio';
-      const ok = await sqpConfirm('Caricare questo preventivo ' + archiveLabel + '? I dati attualmente compilati verranno sostituiti.', {title:'Carica preventivo', confirmText:'Carica', cancelText:'Annulla'});
-      if(!ok) return;
+      const archiveLabel = foreignArchive ? 'dall’archivio di ' + quoteArchiveOwnerLabel(selectedQuote) : selectedQuote ? 'dal tuo archivio' : 'dall’archivio';
+      const ok = await sqpConfirm('Caricare il preventivo ' + id + ' ' + archiveLabel + '? I dati attualmente compilati verranno sostituiti.', {title:'Carica preventivo', confirmText:'Carica', cancelText:'Annulla'});
+      if(!ok || !archiveIsOpen(request)) return;
       try{
         showPersistentCalcLoading('Caricamento preventivo', 'Recupero del preventivo ' + archiveLabel + '...');
         const nativeApi = nativeQuotationApi();
@@ -3858,17 +4014,14 @@
           draft = JSON.parse(plain);
         }
         hideCalcLoading();
-        applyDraftPayload(draft);
-        state.currentOnlineQuoteId = String(record.id_preventivo || id);
-        state.currentOnlineQuoteToken = String(record.save_request_token || '');
-        state.quoteNumberManual = false;
-        savedQuoteFingerprint = quoteFingerprint();
-        refreshSaveAction();
+        if(!archiveIsOpen(request)) return;
+        restoreArchivedQuote(draft, record, id);
         closeAgentModal();
-        const sourceLabel = record.foreign_quote && selectedQuote ? 'DALL’ARCHIVIO DI ' + quoteArchiveOwnerLabel(selectedQuote).toUpperCase() : 'DAL TUO ARCHIVIO';
+        const sourceLabel = record.foreign_quote ? 'DALL’ARCHIVIO DI ' + quoteArchiveOwnerLabel(selectedQuote || record).toUpperCase() : 'DAL TUO ARCHIVIO';
         showDraftToast('✅ FILE CARICATO ' + sourceLabel + ' · Codice ' + id + '.');
       }catch(err){
         hideCalcLoading();
+        if(!archiveIsOpen(request)) return;
         await sqpAlert('Non riesco a caricare il preventivo ' + archiveLabel + '. Dettaglio: ' + (err && err.message ? err.message : err), {title:'Caricamento non riuscito', theme:'lite'});
       }
     }
@@ -6440,6 +6593,8 @@
     function quoteNumberLabel(){
       const raw = val('quoteNumber').trim();
       if(!raw) return quoteCode();
+      const archived = /^(\d+)-\d{2}$/.exec(state.currentOnlineQuoteId || '');
+      if(archived && archived[1] === raw) return archived[0];
       return /-\d{2}$/.test(raw) ? raw : raw + '-' + currentYearShort();
     }
     function quoteDateFile(){
@@ -6531,7 +6686,8 @@
           body.sqp-ios-print .quote-title,body.sqp-ios-print .quote-date,body.sqp-ios-print .quote-client{text-align:left!important}
           body.sqp-ios-print .product-hero{min-height:48mm!important}
           body.sqp-ios-print .product-hero img{max-height:56mm!important;max-width:100%!important;margin:auto!important}
-          body.sqp-ios-print .quote-footer{position:absolute!important;left:12mm!important;right:12mm!important;bottom:6mm!important}
+          body.sqp-ios-print .quote-document .print-page.quote-page{height:auto!important;max-height:none!important;overflow:visible!important;page-break-inside:auto!important;break-inside:auto!important}
+          body.sqp-ios-print .quote-page .quote-footer{position:static!important}
           body.sqp-ios-print .tech-image-inner{min-height:48mm!important}
           body.sqp-ios-print .tech-image-inner img{max-height:56mm!important;max-width:100%!important;margin:auto!important}
           body.sqp-ios-print .ifis-internal-page{padding:18mm 15mm 14mm!important}
@@ -6586,7 +6742,7 @@
       const iosPrint = isIOSPrintDevice();
       const iosWindow = iosPrint ? window.open('', '_blank') : null;
       const styles = Array.from(document.querySelectorAll('style')).map(node => `<style>${String(node.textContent || '').replace(/:host/g, ':root')}</style>`).join('\n');
-      const viewport = iosPrint ? 'width=794, initial-scale=1' : 'width=device-width,initial-scale=1';
+      const viewport = iosPrint ? 'width=794' : 'width=device-width,initial-scale=1';
       const printFileName = suggestedPrintFileName();
       const restoreDocumentTitle = holdPrintDocumentTitle(printFileName);
       const printMarkup = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="${viewport}"><base href="${safe(dedicatedPrintBase())}"><title>${safe(printFileName)}</title>${styles}${iosPrint ? dedicatedPrintStyles() : ''}</head><body class="sqp-native-body integrated-suite management-native${iosPrint ? ' sqp-ios-print' : ''}">${source.outerHTML}</body></html>`;
@@ -6798,7 +6954,7 @@
       const financeRowValue = !showFinancePage ? '' : (provider === 'grenke'
         ? financeLabel + ' · ' + getGrenkePrintDurations().map(d => d + ' mesi').join(' / ')
         : financeLabel + (canone ? ' · ' + fmtEuro(canone) : ''));
-      const financeSummaryRow = showFinancePage ? `<tr class="muted-row"><td>Soluzione finanziaria indicata in allegato</td><td class="amount">${safe(financeRowValue)}</td></tr>` : '';
+      const financeSummaryRow = showFinancePage ? `<tr class="muted-row"><td colspan="2"><strong>Soluzione finanziaria in allegato</strong><br>${safe(financeRowValue)}</td></tr>` : '';
       const firstPageSignature = !showFinancePage ? '<div class="quote-signature first-page-signature"><span>Firma cliente</span></div>' : '';
 
       const ledRows = selectedItems.map((item) => {
@@ -6945,6 +7101,7 @@
           view:state.view,
           plannerStarted:state.plannerStarted,
           wizardStage, resumeView:state.resumeView,
+          suiteClientSource:val('suiteClientSource'),
           anagrafica:{agentName:val('agentName'), agentCompany:val('agentCompany'), quoteNumber:val('quoteNumber'), agentEmail:val('agentEmail'), agentPhone:val('agentPhone'), clientCompany:val('clientCompany'), clientVat:val('clientVat'), clientName:val('clientName'), clientEmail:val('clientEmail'), clientPhone:val('clientPhone'), clientCity:val('clientCity'), projectNotes:val('projectNotes')},
           led:{activeLedQuoteIndex:state.activeLedQuoteIndex, quotes:state.ledQuotes.map(draftQuoteFromState), importedLedAmount:state.importedLedAmount, productMode:state.productMode},
           financeProvider:state.financeProvider,
@@ -6975,6 +7132,12 @@
       state.plannerStarted = data.plannerStarted !== false;
       const a = data.anagrafica || {};
       Object.keys(a).forEach(id => { if($(id)) $(id).value = a[id] || ''; });
+      const clientSource = $('suiteClientSource');
+      if(clientSource){
+        clientSource.value = data.suiteClientSource || '';
+        if(clientSource.selectedIndex < 0) clientSource.value = '';
+        $('projectNotes').dataset.managementClientId = clientSource.value;
+      }
       if($('agentCompany')) $('agentCompany').value = 'LED LAB COMPANY - SEEMAX DISPLAY';
       const draftQuotes = data.led && Array.isArray(data.led.quotes) && data.led.quotes.length ? data.led.quotes.slice(0,3) : [createLedQuote()];
       state.ledQuotes = draftQuotes.map(normalizeDraftQuote);
@@ -7294,62 +7457,16 @@
     }
 
 
-    function isRealMobileViewport(){
-      const ua = navigator.userAgent || '';
-      const coarse = window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches);
-      return window.innerWidth <= 1120 || coarse || /Android|iPhone|iPad|iPod|Mobile|Mobi/i.test(ua);
-    }
-
-    function ensureTutorialButtonVisible(){
-      const statusCard = document.querySelector('.quick-status-card');
-      if(statusCard && !$('btnTutorial')){
-        const slot = document.createElement('div');
-        slot.className = 'tutorial-side-actions';
-        slot.id = 'tutorialButtonSlot';
-        slot.innerHTML = '<button class="btn tutorial-launch" type="button" id="btnTutorial" aria-label="Avvia tutorial guidato">🎓 AVVIA TUTORIAL GUIDATO</button><small class="tutorial-hint">Guida passo-passo l’utente nella scheda in cui si trova.</small>';
-        const title = statusCard.querySelector('h2');
-        if(title) title.insertAdjacentElement('afterend', slot);
-        else statusCard.insertBefore(slot, statusCard.firstChild);
-      }
-      const btn = $('btnTutorial');
-      if(btn){
-        btn.style.display = 'flex';
-        btn.style.visibility = 'visible';
-        btn.style.opacity = '1';
-        btn.style.width = '100%';
-      }
-
-      let mobileBtn = $('btnTutorialMobile');
-      if(!mobileBtn){
-        mobileBtn = document.createElement('button');
-        mobileBtn.className = 'btn primary tutorial-mobile-launch no-print';
-        mobileBtn.type = 'button';
-        mobileBtn.id = 'btnTutorialMobile';
-        mobileBtn.textContent = '🎓 Tutorial';
-        document.body.appendChild(mobileBtn);
-      }
-      if(mobileBtn){
-        const showMobile = isRealMobileViewport();
-        mobileBtn.style.display = showMobile ? 'inline-flex' : 'none';
-        mobileBtn.style.visibility = showMobile ? 'visible' : 'hidden';
-        mobileBtn.style.opacity = showMobile ? '1' : '0';
-        mobileBtn.style.position = 'fixed';
-        mobileBtn.style.zIndex = '2147483647';
-        mobileBtn.style.right = 'calc(14px + env(safe-area-inset-right, 0px))';
-        mobileBtn.style.bottom = 'calc(18px + env(safe-area-inset-bottom, 0px))';
-        mobileBtn.style.pointerEvents = 'auto';
-        mobileBtn.style.minHeight = '52px';
-      }
-    }
-
     function setupTutorial(){
-      ensureTutorialButtonVisible();
       const startButtons = Array.from(new Set([$('btnTutorial'), $('btnTutorialMobile'), ...document.querySelectorAll('[data-start-tutorial]')].filter(Boolean)));
-      startButtons.forEach(btn => btn.addEventListener('click', () => startTutorial(state.view)));
-      window.addEventListener('resize', () => { ensureTutorialButtonVisible(); if(tutorialState.active) positionTutorial(); });
-      window.addEventListener('orientationchange', () => setTimeout(() => { ensureTutorialButtonVisible(); if(tutorialState.active) positionTutorial(); }, 250));
+      startButtons.forEach(btn => btn.addEventListener('click', () => {
+        document.querySelector('.planner-tools').open = false;
+        startTutorial(state.view);
+      }));
+      window.addEventListener('resize', () => { if(tutorialState.active) positionTutorial(); });
+      window.addEventListener('orientationchange', () => setTimeout(() => { if(tutorialState.active) positionTutorial(); }, 250));
       if(window.visualViewport){
-        window.visualViewport.addEventListener('resize', () => { ensureTutorialButtonVisible(); if(tutorialState.active) positionTutorial(); });
+        window.visualViewport.addEventListener('resize', () => { if(tutorialState.active) positionTutorial(); });
       }
       window.addEventListener('scroll', () => { if(tutorialState.active) positionTutorial(); }, {passive:true});
       document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && tutorialState.active) endTutorial(); });
@@ -7841,7 +7958,7 @@
       wizardReview:['0px','34px',1],
       'view-summary':['0px','30px',1],
       'view-grenke':['-18px','0px',.99],
-      'view-ifis':['16px','0px',.99]
+      'view-ifis':['var(--leasing-entry-x,16px)','var(--leasing-entry-y,0px)',.99]
     };
     function animatePlannerSection(element,effect){
       if(!element || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
@@ -8128,7 +8245,7 @@
       setView(provider);
       document.querySelectorAll('[data-finance-summary]').forEach(button => button.hidden = true);
       ['btnImportAgain','btnIfisImportLed'].forEach(id => $(id).hidden = true);
-      document.querySelectorAll('[data-finance-back]').forEach(button => button.textContent = '← Torna alle opzioni');
+      document.querySelectorAll('[data-finance-back]').forEach(button => button.textContent = '← Inizio Planner');
     }
     function leaveQuickFinance(navigate=true){
       if(!quickFinanceDraft) return;
@@ -8147,14 +8264,15 @@
         const clean = Object.assign({},q); delete clean.solutionChoice; delete clean.familyDrafts; delete clean.showPotentialSolutions; delete clean.quickProductId;
         return clean;
       });
-      return JSON.stringify({anagrafica:d.anagrafica,quotes,financeProvider:d.financeProvider,assistance:d.assistance,grenke:d.grenke,ifis:d.ifis,print:d.print});
+      return JSON.stringify({anagrafica:d.anagrafica,suiteClientSource:d.suiteClientSource || undefined,quotes,financeProvider:d.financeProvider,assistance:d.assistance,grenke:d.grenke,ifis:d.ifis,print:d.print});
     }
     function refreshSaveAction(){
       const button = $('btnOnlineArchiveSave');
       if(!button || quotationSaveBusy || state.quickFinance) return;
       const saved = !!state.currentOnlineQuoteId && !!savedQuoteFingerprint;
       const unchanged = saved && quoteFingerprint() === savedQuoteFingerprint;
-      button.textContent = unchanged ? 'ALTRE OPZIONI' : saved ? 'SOVRASCRIVI PREVENTIVO' : 'SALVA PREVENTIVO';
+      const saveLabel = saved && agentLoggedIn() && !state.currentOnlineQuoteToken ? 'SALVA UNA COPIA' : saved ? 'SOVRASCRIVI PREVENTIVO' : 'SALVA PREVENTIVO';
+      button.textContent = unchanged ? 'ALTRE OPZIONI' : saveLabel;
       button.dataset.saveState = unchanged ? 'saved' : saved ? 'dirty' : 'new';
       button.disabled = !state.plannerStarted;
     }
@@ -8266,7 +8384,10 @@
       $('plannerContinueHelp').textContent = state.plannerStarted ? 'Riprendi il preventivo aperto.' : 'Nessun preventivo aperto.';
       ['btnWelcomeNewQuote','btnPlannerNewQuote','btnWelcomeQuickRental','btnWelcomeQuickLeasing'].forEach(id => { if($(id)) $(id).disabled = busy; });
       $('btnWelcomeContinue').disabled = busy || !state.plannerStarted;
-      if($('btnOnlineArchiveLoad')) $('btnOnlineArchiveLoad').disabled = busy || plannerOffline();
+      const archiveDisabled = busy || plannerOffline();
+      $('btnWelcomeLoad').disabled = archiveDisabled;
+      $('plannerLoadHelp').textContent = plannerOffline() ? 'Collegati a Internet e accedi alla Suite online per aprire l’archivio.' : 'Apri un preventivo salvato in archivio.';
+      if($('btnOnlineArchiveLoad')) $('btnOnlineArchiveLoad').disabled = archiveDisabled;
       if($('btnOfflinePrint')) $('btnOfflinePrint').hidden = !plannerOffline();
     }
 
@@ -8370,10 +8491,17 @@
         initialPlannerDraft.data.ifis.dirty = false;
       }
       ['btnWelcomeNewQuote','btnPlannerNewQuote'].forEach(id => $(id).addEventListener('click', () => { void startNewQuotation(); }));
+      $('btnWelcomeLoad').addEventListener('click',chooseExistingQuotation);
       $('btnWelcomeContinue').addEventListener('click',() => { if(state.plannerStarted) setView(state.resumeView || 'anagrafica'); });
       $('btnWelcomeQuickRental').addEventListener('click',() => openQuickFinance('grenke'));
       $('btnWelcomeQuickLeasing').addEventListener('click',() => openQuickFinance('ifis'));
-      $('btnPlannerHome').addEventListener('click',() => { if(state.quickFinance) leaveQuickFinance(); else setView('welcome'); });
+      $('btnPlannerHome').addEventListener('click',() => {
+        if(quotationSaveBusy || newQuotationPromise) return;
+        setView('welcome');
+        persistActivePlannerSession();
+        $('plannerWelcomeTitle').focus({preventScroll:true});
+        $('plannerWelcomeTitle').scrollIntoView({block:'nearest'});
+      });
       window.addEventListener('online', () => updatePlannerWelcome(!!newQuotationPromise));
       window.addEventListener('offline', () => updatePlannerWelcome(!!newQuotationPromise));
       updatePlannerWelcome();

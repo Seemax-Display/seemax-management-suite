@@ -1,6 +1,12 @@
-# Seemax Management Suite 2.31.0
+# Seemax Management Suite 2.31.1
 
-Questo pacchetto contiene la Suite completa, il Quotation Planner, Pixel Lab, le risorse offline e il progetto Apps Script. Le istruzioni per pubblicare la versione 2.31.0 su GitHub Pages e sul deployment Apps Script esistente sono in **ISTRUZIONI.txt**, alla radice dello ZIP.
+Il PACK contiene la Suite, il Quotation Planner, Pixel Lab, le risorse offline e Apps Script. Le istruzioni per pubblicare l’aggiornamento sono in **ISTRUZIONI.txt** alla radice dello ZIP.
+
+## Quotation Planner
+
+- Dalla schermata iniziale scegli **Carica un preventivo**, seleziona un preventivo registrato e conferma con **Carica**. L’archivio richiede il collegamento al database.
+- **← Inizio Planner** riporta alla scelta iniziale. **Continua a modificare** riprende il preventivo aperto nella sessione, anche dopo un calcolo rapido Grenke o IFIS.
+- Su telefono le fasi, le modalità di consegna, i canoni e le scelte di stampa si adattano allo spazio disponibile. Trovi il **Tutorial** in **Opzioni Planner**.
 
 ## Classifiche e foto profilo
 

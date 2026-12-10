@@ -100,6 +100,7 @@
       existing.innerHTML = options;
       existing.__seemaxClients = clients;
       existing.value = selected;
+      if (existing.selectedIndex < 0) existing.value = "";
       return;
     }
     const field = document.createElement("div");
@@ -109,7 +110,10 @@
     field.querySelector("select").__seemaxClients = clients;
     field.querySelector("select").addEventListener("change", (event) => {
       const client = (event.target.__seemaxClients || []).find((item) => String(item.id) === event.target.value);
-      if (!client) return;
+      if (!client) {
+        delete shadow.getElementById("projectNotes").dataset.managementClientId;
+        return;
+      }
       const values = {
         clientCompany: first(client, "ragioneSociale", "nome"),
         clientVat: first(client, "piva", "codice_fiscale"),
@@ -169,7 +173,11 @@
         .grenke-selection-note{padding:8px 2px 2px;line-height:1.45}
         .grenke-shell .aside-stack,.ifis-shell .aside-stack{min-width:0;height:100%}
         @media(max-width:1040px){.grenke-shell,.ifis-shell{grid-template-columns:minmax(0,1fr) 290px!important}}
-        @media(max-width:760px){.view#view-grenke.active,.view#view-ifis.active{padding:12px 8px 28px!important}.grenke-shell,.ifis-shell{grid-template-columns:1fr!important;padding:8px!important;gap:12px!important;border-radius:19px}.grenke-panel .gp-body,.ifis-panel .ifis-body{padding:15px!important}}
+        @media(max-width:900px){
+          .view#view-grenke.active,.view#view-ifis.active{padding:4px 0 12px!important}
+          .grenke-shell,.ifis-shell{grid-template-columns:minmax(0,1fr)!important;padding:4px!important;gap:8px!important;border-radius:16px}
+          .grenke-panel .gp-body,.ifis-panel .ifis-body{padding:clamp(10px,2.5vw,16px)!important}
+        }
         .suite-client-import{border:1px solid #93c5fd;border-radius:16px;padding:14px;background:#eff6ff}
         .suite-client-choice{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1.4fr);gap:12px;align-items:center}
         .suite-client-choice span{font-size:13px;line-height:1.45;color:#475569}
@@ -211,6 +219,8 @@
         completeQuotationProgress: (id, record) => window.SeemaxBackgroundOperations && window.SeemaxBackgroundOperations.complete(id, record),
         failQuotationProgress: (id, record, error) => window.SeemaxBackgroundOperations && window.SeemaxBackgroundOperations.fail(id, record, error)
       };
+      const importer = () => installClientImporter(shadow, context.clients || []);
+      importer();
       const execute = new Function("document", "window", "location", "history", applicationScript);
       execute(scopedDocument, windowProxy(scopedDocument, locationState, listeners, container), locationState, scopedHistory);
       const plannerRuntime = window.SEEMAX_PLANNER_RUNTIME || null;
@@ -249,8 +259,6 @@
         lifecycle.disconnect();
       });
       lifecycle.observe(document.body, { childList: true, subtree: true });
-      const importer = () => installClientImporter(shadow, context.clients || []);
-      queueMicrotask(importer);
       setTimeout(importer, 150);
       setTimeout(importer, 900);
     } catch (error) {
