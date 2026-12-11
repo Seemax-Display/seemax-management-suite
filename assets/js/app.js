@@ -1581,44 +1581,31 @@
     try { if (localStorage.getItem(rankingLayoutKey()) === "cards") rankingLayout = "cards"; } catch (_) { /* La memoria locale è facoltativa. */ }
     resetListingStateForSession();
     $("loginScreen").classList.add("is-hidden");
-    $("app").classList.remove("is-hidden");
+    if (!options.opening) $("app").classList.remove("is-hidden");
     setUser();
     renderNav();
-    /* Anche durante un refresh manuale proviamo prima il database. La copia
-       locale resta però disponibile come rete di sicurezza: un rallentamento
-       momentaneo di Apps Script non deve lasciare l'utente davanti a una
-       schermata vuota. */
-    const fallbackCached = !config.demoMode && api.cachedBootstrap ? api.cachedBootstrap() : null;
-    /* La cache validata viene mostrata subito anche dopo F5. Il refresh reale
-       prosegue in background e non blocca l'accesso né ricostruisce un modulo
-       che l'utente abbia già iniziato a compilare. */
-    const cached = fallbackCached;
-    let openingCheck;
+    const cached = !config.demoMode && api.cachedBootstrap ? api.cachedBootstrap() : null;
     try {
-      if (!cached) {
-        await loadAll(true, { force: !!options.forceFresh });
-        go(location.hash.replace("#", "") || "dashboard", false);
-      } else {
+      if (cached) {
         applyWorkspaceSnapshot(cached);
-        go(location.hash.replace("#", "") || "dashboard", false);
-        /* Non attendiamo il bootstrap remoto: la schermata di accesso puo
-           chiudersi subito usando la cache validata. La sincronizzazione
-           prosegue davvero in background e aggiorna la vista soltanto quando
-           non esiste un modulo attivo. */
-        openingCheck = loadAll(false, { force: !!options.forceFresh, recovery: true }).then(() => {
-          requestRouteRender();
-          return true;
+        // Il gestionale è già utilizzabile. Il riallineamento dei dati è indipendente dalla sigla.
+        void loadAll(false, { force: !!options.forceFresh, recovery: true }).then(() => {
+          if (!$("app").classList.contains("is-hidden")) requestRouteRender();
         }).catch(() => {
           setConnectionState();
           toast("Dati locali disponibili. Il database verrà aggiornato al prossimo collegamento.", "warning");
-          return false;
         });
+      } else {
+        await loadAll(true, { force: !!options.forceFresh });
       }
-      if (options.opening) await window.SeemaxLaunchIntro?.playOnce(openingCheck);
+      if (options.opening) await window.SeemaxLaunchIntro?.playOnce();
+      $("app").classList.remove("is-hidden");
+      go(location.hash.replace("#", "") || "dashboard", false);
       scheduleStartupExperience();
     } catch (error) {
-      if (fallbackCached && String(error.code || "") !== "BACKEND_VERSION_MISMATCH") {
-        applyWorkspaceSnapshot(fallbackCached);
+      $("app").classList.remove("is-hidden");
+      if (cached && String(error.code || "") !== "BACKEND_VERSION_MISMATCH") {
+        applyWorkspaceSnapshot(cached);
         go(location.hash.replace("#", "") || "dashboard", false);
         toast(`Database temporaneamente non raggiungibile. Stai visualizzando l'ultima copia locale: ${error.message}`, "warning");
       } else {
@@ -4931,8 +4918,8 @@
     if (!ready) return;
     window.SeemaxSuite = { requestPracticeImport };
     if (isInstalledApp() && navigator.onLine === false) {
-      openOfflinePlanner();
       await window.SeemaxLaunchIntro?.playOnce();
+      openOfflinePlanner();
       return;
     }
     const navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
@@ -4940,8 +4927,8 @@
     if (api.getSession()) {
       await showApp({ forceFresh: manualReload, opening: true });
     } else {
-      showLogin();
       await window.SeemaxLaunchIntro?.playOnce();
+      showLogin();
     }
   }
 

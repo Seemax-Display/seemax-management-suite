@@ -45,4 +45,5 @@
   overflow: hidden;
   background: transparent;
 }
+.suite-launch-intro[open] { display: block; z-index: 2147483640; }
 .suite-launch-intro::backdrop { background: transparent; }

@@ -26,7 +26,7 @@
         credit: ''
       },options);
       this.duration=Math.max(500,Math.min(4000,this.options.duration));
-      this.reduced=this.options.honorReducedMotion && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.reduced=this.options.honorReducedMotion && global.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       this.time=0; this.raf=0; this.finished=false; this.destroyed=false; this.startStamp=0;
       this.root=document.createElement('section');
       this.root.className='sms-splash';
@@ -35,8 +35,9 @@
       this.root.style.setProperty('--sms-bg',this.options.background);
       this.root.style.setProperty('--sms-accent',this.options.accent);
       this.root.innerHTML='<canvas class="sms-splash__canvas" aria-hidden="true"></canvas><div class="sms-splash__brand"><div class="sms-splash__symbol"><img alt="" decoding="async"></div><h1 class="sms-splash__name">SEEMAX</h1><p class="sms-splash__descriptor">MANAGEMENT SUITE</p><div class="sms-splash__rule" aria-hidden="true"></div></div><p class="sms-splash__credit"></p>';
-      this.canvas=this.root.querySelector('canvas');this.ctx=this.canvas.getContext('2d',{alpha:false});
-      if (!this.ctx) throw new Error('Canvas 2D non disponibile');
+      this.canvas=this.root.querySelector('canvas');
+      try { this.ctx=this.canvas.getContext('2d',{alpha:false}); }
+      catch (_) { this.ctx=null; } // Il logo e le scritte si animano anche senza particelle.
       this.brand=this.root.querySelector('.sms-splash__brand');
       this.symbol=this.root.querySelector('.sms-splash__symbol');
       this.logo=this.root.querySelector('img');
@@ -47,7 +48,12 @@
       this.credit.textContent=this.options.credit;
       this.options.container.appendChild(this.root);
       this.resize=this.resize.bind(this);
-      this.resizeObserver=new ResizeObserver(this.resize);this.resizeObserver.observe(this.root);
+      if (global.ResizeObserver) {
+        this.resizeObserver=new global.ResizeObserver(this.resize);
+        this.resizeObserver.observe(this.root);
+      } else {
+        global.addEventListener('resize',this.resize);
+      }
       this.resize();
       this.ready=new Promise(resolve=>{
         let resolved=false;
@@ -73,11 +79,11 @@
       this.dpr=Math.min(global.devicePixelRatio||1,2);
       this.canvas.width=Math.round(this.width*this.dpr);this.canvas.height=Math.round(this.height*this.dpr);
       this.canvas.style.width=this.width+'px';this.canvas.style.height=this.height+'px';
-      this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
+      this.ctx?.setTransform(this.dpr,0,0,this.dpr,0,0);
       if(this.brand)this.renderAt(this.time);
     }
     sampleLogo(){
-      this.pixels=[]; if(!this.logo.naturalWidth)return;
+      this.pixels=[]; if(!this.ctx || !this.logo.naturalWidth)return;
       try {
         const side=44, off=document.createElement('canvas');off.width=side;off.height=side;
         const g=off.getContext('2d',{willReadFrequently:true});
@@ -100,14 +106,6 @@
       const scale=Math.min(w/1440,h/900); const unit=Math.max(.56,Math.min(1.3,scale));
       const fade=this.reduced?1:1-smooth((this.duration-430)/1000,this.duration/1000,t);
       this.root.style.opacity=String(fade);this.root.hidden=false;
-      ctx.fillStyle=this.options.background;ctx.fillRect(0,0,w,h);
-      const glow=ctx.createRadialGradient(w/2,h*.46,0,w/2,h*.46,Math.max(w,h)*.6);
-      glow.addColorStop(0,'rgba('+rgb+',0.10)');glow.addColorStop(.52,'rgba('+rgb+',0.018)');glow.addColorStop(1,'rgba('+rgb+',0)');
-      ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
-      const rootBox=this.root.getBoundingClientRect();
-      const logoBox=this.symbol.getBoundingClientRect();
-      const cx=logoBox.left-rootBox.left+logoBox.width/2,cy=logoBox.top-rootBox.top+logoBox.height/2;
-      const ls=logoBox.width;
       const reveal=this.reduced?1:smooth(1.08,1.88,t);
       const letters=this.reduced?1:smooth(1.55,2.2,t);
       const subtitle=this.reduced?1:smooth(1.95,2.5,t);
@@ -117,6 +115,15 @@
       this.descriptor.style.opacity=String(subtitle);this.descriptor.style.transform='translateY('+((1-subtitle)*8)+'px)';
       this.rule.style.opacity=String(subtitle*.8);this.rule.style.transform='scaleX('+subtitle+')';
       this.credit.style.opacity=String(subtitle*.35);
+      if(!ctx)return;
+      ctx.fillStyle=this.options.background;ctx.fillRect(0,0,w,h);
+      const glow=ctx.createRadialGradient(w/2,h*.46,0,w/2,h*.46,Math.max(w,h)*.6);
+      glow.addColorStop(0,'rgba('+rgb+',0.10)');glow.addColorStop(.52,'rgba('+rgb+',0.018)');glow.addColorStop(1,'rgba('+rgb+',0)');
+      ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+      const rootBox=this.root.getBoundingClientRect();
+      const logoBox=this.symbol.getBoundingClientRect();
+      const cx=logoBox.left-rootBox.left+logoBox.width/2,cy=logoBox.top-rootBox.top+logoBox.height/2;
+      const ls=logoBox.width;
       if(this.reduced)return;
       const grid=Math.max(24,36*unit), gridAlpha=.2*smooth(0,.5,t)*(1-smooth(1.65,2.5,t))+.04;
       ctx.fillStyle='rgba('+rgb+','+gridAlpha+')';
@@ -155,9 +162,11 @@
     play(){
       if(this.destroyed)return this;
       cancelAnimationFrame(this.raf);this.finished=false;this.root.hidden=false;this.time=0;this.resize();
-      this.startStamp=performance.now();
+      this.startStamp=null;
       const playDuration=this.reduced?600:this.duration;
       const step=now=>{
+        if(this.destroyed || this.finished)return;
+        if(this.startStamp===null)this.startStamp=now;
         const elapsed=now-this.startStamp;this.renderAt(this.reduced?2200:elapsed);
         if(elapsed<playDuration)this.raf=requestAnimationFrame(step);else this.finish();
       };
@@ -169,100 +178,89 @@
       this.root.dispatchEvent(new CustomEvent('sms:splash-finished',{bubbles:true}));
       if(typeof this.options.onComplete==='function')this.options.onComplete(this);
     }
-    destroy(){this.destroyed=true;this.finished=true;cancelAnimationFrame(this.raf);clearTimeout(this.assetTimeout);this.resizeObserver.disconnect();this.root.remove();}
+    destroy(){this.destroyed=true;this.finished=true;cancelAnimationFrame(this.raf);clearTimeout(this.assetTimeout);this.resizeObserver?.disconnect();global.removeEventListener('resize',this.resize);this.root.remove();}
   }
 
-  // sessionStorage segue la finestra della Suite, anche durante un ricaricamento.
-  // Registriamo l'apertura prima dei controlli, anche quando portano alla manutenzione.
-  function isNewOpening() {
-    const key = "seemax.suite.open:" + new URL("../../", assetUrl).pathname;
-    const nav = performance.getEntriesByType?.("navigation")[0];
-    const restored = document.wasDiscarded || nav?.type === "reload" || nav?.type === "back_forward"
-      || (!nav && [1, 2].includes(performance.navigation?.type));
-    try {
-      const alreadyOpen = sessionStorage.getItem(key) === "1";
-      sessionStorage.setItem(key, "1");
-      return !restored && !alreadyOpen;
-    } catch (_) {
-      // Con memoria di sessione indisponibile, i ritorni da una pagina della Suite sono riprese.
-      const suiteUrl = new URL("../../", assetUrl);
-      return !restored && !document.referrer.startsWith(suiteUrl.href);
-    }
-  }
+  // L'avvio appartiene a questo documento. Login, cache e dati della scheda
+  // possono sopravvivere alla chiusura dell'app installata.
+  let opening;
 
-  let eligible = isNewOpening();
-  let active = null;
+  function playOnce() {
+    if (opening) return opening;
+    if (document.body.classList.contains("checking-maintenance") || global.SeemaxMaintenance?.blocking()) return;
 
-  function playOnce(openingCheck) {
-    if (active) return active;
-    if (!eligible) return;
-    eligible = false;
-    if (document.hidden || document.body.classList.contains("checking-maintenance")
-        || global.SeemaxMaintenance?.blocking()) return;
-
-    active = new Promise(resolve => {
+    opening = new Promise(resolve => {
       const dialog = document.createElement("dialog");
       dialog.className = "suite-launch-intro";
       dialog.setAttribute("aria-label", "Apertura di Seemax Management Suite");
+      let frame = null;
       let splash;
-      let ended = false;
       let timeout;
+      let finished = false;
 
-      function stopWatchingInput() {
-        document.removeEventListener("pointerdown", finish, true);
-        document.removeEventListener("keydown", finish, true);
-      }
       function finish() {
-        if (ended) return;
-        ended = true;
+        if (finished) return;
+        finished = true;
+        cancelAnimationFrame(frame);
         clearTimeout(timeout);
-        stopWatchingInput();
         document.removeEventListener("visibilitychange", onVisibility);
-        global.removeEventListener("pagehide", finish);
+        document.removeEventListener("prerenderingchange", onVisibility);
+        global.removeEventListener("pageshow", onVisibility);
+        global.removeEventListener("pagehide", onPageHide);
         dialog.removeEventListener("cancel", onCancel);
         splash?.destroy();
-        if (dialog.open) dialog.close();
+        if (dialog.open && typeof dialog.close === "function") dialog.close();
         dialog.remove();
         resolve();
-      }
-      function onVisibility() {
-        if (document.hidden) finish();
       }
       function onCancel(event) {
         event.preventDefault();
         finish();
       }
-      function show(available) {
-        if (ended) return;
-        stopWatchingInput();
-        if (!available || document.hidden || global.SeemaxMaintenance?.blocking()) {
+      function start() {
+        frame = null;
+        if (finished || document.hidden || document.prerendering) return;
+        if (global.SeemaxMaintenance?.blocking()) {
           finish();
           return;
         }
         try {
-          timeout = setTimeout(finish, 5500);
           document.body.appendChild(dialog);
           dialog.addEventListener("cancel", onCancel);
-          dialog.showModal();
+          try { dialog.showModal(); }
+          catch (_) { dialog.setAttribute("open", ""); }
+          // Il tempo parte con il primo fotogramma visibile, anche in una PWA mobile.
+          timeout = setTimeout(finish, 6500);
           splash = new SeemaxSplash({ container: dialog, onComplete: finish });
           splash.ready.catch(finish);
         } catch (_) {
           finish();
         }
       }
+      function onVisibility() {
+        if (document.hidden || document.prerendering) {
+          cancelAnimationFrame(frame);
+          frame = null;
+          if (splash) finish();
+        } else if (!finished && !splash && frame === null) {
+          frame = requestAnimationFrame(start);
+        }
+      }
+      function onPageHide(event) {
+        if (splash || !event.persisted) finish();
+        else {
+          cancelAnimationFrame(frame);
+          frame = null;
+        }
+      }
 
       document.addEventListener("visibilitychange", onVisibility);
-      global.addEventListener("pagehide", finish);
-      if (openingCheck) {
-        // La cache è subito utilizzabile. Una risposta lenta non deve interrompere il lavoro già iniziato.
-        document.addEventListener("pointerdown", finish, { capture: true, passive: true });
-        document.addEventListener("keydown", finish, true);
-        openingCheck.then(show, finish);
-      } else {
-        show(true);
-      }
+      document.addEventListener("prerenderingchange", onVisibility);
+      global.addEventListener("pageshow", onVisibility);
+      global.addEventListener("pagehide", onPageHide);
+      onVisibility();
     });
-    return active;
+    return opening;
   }
 
   global.SeemaxLaunchIntro = { playOnce };

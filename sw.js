@@ -1,16 +1,16 @@
-const CACHE = "seemax-management-v2-32-0-brand";
+const CACHE = "seemax-management-v2-32-1-launch";
 const CORE = [
   "./maintenance.html", "./assets/css/maintenance.css", "./assets/js/maintenance.js",
   "./", "./index.html", "./assets/css/app.css", "./assets/js/config.js",
   "./assets/css/responsive.css", "./assets/js/viewport.js",
   "./assets/js/seed.js", "./assets/js/store.js", "./assets/js/api.js",
-  "./assets/js/app.js", "./assets/js/client-tools.js", "./assets/js/planner-native.js", "./assets/js/work-order.js",
+  "./assets/js/app.js?v=2.32.1", "./assets/js/client-tools.js", "./assets/js/planner-native.js", "./assets/js/work-order.js",
   "./assets/js/pixel-lab.js", "./assets/js/pixel-lab-engine.js", "./assets/js/pixel-lab-app.js",
   "./assets/js/p391-layout.js",
   "./assets/css/pixel-lab-launch.css", "./assets/css/pixel-lab.css",
   "./pixel-lab/index.html", "./assets/pixel-lab/default-marina.png",
   "./assets/icons/icon.svg", "./manifest.webmanifest",
-  "./assets/css/launch-intro.css", "./assets/js/launch-intro.js",
+  "./assets/css/launch-intro.css?v=2.32.1", "./assets/js/launch-intro.js?v=2.32.1",
   "./assets/brand/seemax-emblem.webp", "./assets/brand/suite-on-light.webp", "./assets/brand/suite-on-dark.webp",
   "./assets/icons/seemax-32.png", "./assets/icons/seemax-192.png", "./assets/icons/seemax-512.png",
   "./assets/icons/seemax-maskable-512.png", "./assets/icons/seemax-apple-180.png",
@@ -32,7 +32,7 @@ const CORE = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE.map(path => path === './' || /\.(?:js|css|html|webmanifest|svg)$/.test(path) ? new Request(path, { cache: 'reload' }) : path))).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE.map(path => path === './' || /\.(?:js|css|html|webmanifest|svg)(?:\?|$)/.test(path) ? new Request(path, { cache: 'reload' }) : path))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
